@@ -15,11 +15,11 @@ export type SiteSettings = SiteSettingsShape;
 
 // CHANGE: 2026-11-16 — real destinations, inlined so the SERVER HTML already carries working
 // links (no "#" flash, and they still work if /api/settings is slow or JS is off).
-// Facebook: the previous value (facebook.com/sarvadnyainfotech) resolves to an error page;
-// the owner's live profile is the pfbid URL below. Keep this in sync with .env.
+// CHANGE: 2026-11-30 — owner supplied the official company profiles; supersedes both the
+// dead facebook.com/sarvadnyainfotech page and the pfbid URL. Keep this in sync with .env.
 const SOCIAL_FALLBACK = {
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/people/Suman-Sawant/pfbid02fQZB9QyH59fPFffaWDfHKWhpp9mZjBSKN5x3T2zYUbgcpWW49LDAAy8Eiutqfs97l/',
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/sarvadnya_infotech/',
+    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/people/Sarvadnya-Infotech-LLP/61597197892990/',
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || 'https://www.instagram.com/sarvadnyainfotech',
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/company/sarvadnya-infotech-llp/',
     youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL || 'https://www.youtube.com/@sarvadnyainfotechtally',
 };

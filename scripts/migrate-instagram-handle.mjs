@@ -1,3 +1,6 @@
+// SUPERSEDED 2026-11-30 by scripts/migrate-social-urls.mjs (covers Instagram AND
+// Facebook). Kept runnable and pointed at the new canonical values so an accidental
+// re-run cannot roll Instagram back to the old handle.
 // CHANGE: 2026-11-26 — Owner: "update insta as sarvadnya_infotech everywhere".
 // WHY A SCRIPT: every live reader is `settingsMap[key] || process.env[key] || fallback`,
 // so the DB value WINS over the repo files. Updating code/.env alone would leave the
@@ -21,14 +24,20 @@ const envPath = process.env.MIGRATION_ENV_PATH
 dotenv.config({ path: envPath, override: true });
 console.log(`Using env file: ${envPath}`);
 
+// CHANGE: 2026-11-30 — retargeted to the owner's current profile so this legacy
+// script can never write the 2026-11-26 value back into the live settings.
 const TARGETS = {
   NEXT_PUBLIC_INSTAGRAM_URL: {
-    next: 'https://www.instagram.com/sarvadnya_infotech/',
-    legacy: ['https://www.instagram.com/sarvadnya.infotech/', 'https://instagram.com/sarvadnyainfotech'],
+    next: 'https://www.instagram.com/sarvadnyainfotech',
+    legacy: [
+      'https://www.instagram.com/sarvadnya_infotech/',
+      'https://www.instagram.com/sarvadnya.infotech/',
+      'https://instagram.com/sarvadnyainfotech',
+    ],
   },
   NEXT_PUBLIC_INSTAGRAM_HANDLE: {
-    next: '@sarvadnya_infotech',
-    legacy: ['@sarvadnya.infotech'],
+    next: '@sarvadnyainfotech',
+    legacy: ['@sarvadnya_infotech', '@sarvadnya.infotech'],
   },
 };
 

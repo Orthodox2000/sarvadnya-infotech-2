@@ -7,7 +7,7 @@ One home for every email template used by Sarvadnya Infotech. Everything here is
 | File | What it is |
 | :--- | :--- |
 | `email-signature.html` | Standalone copy/paste Gmail/Outlook signature. Not imported by the app — open it in a browser and paste the table into the mail client. Per-sender `[bracketed]` placeholders stay as-is. Same **classic Tally table settings** as the expiry email (2026-11-20) but **white background and left aligned** (owner correction): full-width `#FFFFFF` outer table with **real 24px spacer rows and 12px gutter cells** (2026-11-20 scrollbar fix — never put padding on the 100%-width cell), and a borderless white `width="100%" align="left"` / `width:100%` card (**2026-11-25:** the 600px cap was dropped so the footer fills the desktop width instead of cutting off at 600px). No `<style>` block and no `overflow-x:hidden` on `<body>`; all 27 links carry inline `text-decoration:none`. Internal two-column layout, strips, icons and placeholders unchanged; the "Tally Certified Partner · Trusted Since 2008" text line was dropped (certificate image keeps it in `alt`). **2026-11-25:** heading is "Our Services", and all 17 site links carry the short `?utm_source=email_footer` tag (external social/Maps/tel/mailto links left untagged). |
-| `license-expiry-email-copy-paste.html` | **Browser copy/paste version** of `license-expiry-email.html` for manual sending: open in a browser, Ctrl+A / Ctrl+C, paste into Gmail/Outlook compose. Uses the owner's **Gmail-safe** `#eef3f3` shell: outer table `border-collapse:collapse` with explicit **top and bottom spacer rows** (`height="32"`, `height/line-height:32px`, `&nbsp;`) — Gmail drops vertical padding on pasted wrappers, so real spacer rows force the gap. The content `<td>` keeps only `padding-left/right:16px`; the 600px white card keeps `border-radius:6px` and its content cell keeps `padding:32px 24px`. All styling inline (no `<style>` block) so it survives the paste; nested masthead/sender/legal/CTA bands stay flat. Same copy, 10% only, "Team Sarvadnya", unlinked Facebook icon. |
+| `license-expiry-email-copy-paste.html` | **Browser copy/paste version** of `license-expiry-email.html` for manual sending: open in a browser, Ctrl+A / Ctrl+C, paste into Gmail/Outlook compose. Uses the owner's **Gmail-safe** `#eef3f3` shell: outer table `border-collapse:collapse` with explicit **top and bottom spacer rows** (`height="32"`, `height/line-height:32px`, `&nbsp;`) — Gmail drops vertical padding on pasted wrappers, so real spacer rows force the gap. The content `<td>` keeps only `padding-left/right:16px`; the 600px white card keeps `border-radius:6px` and its content cell keeps `padding:32px 24px`. All styling inline (no `<style>` block) so it survives the paste; nested masthead/sender/legal/CTA bands stay flat. Same copy, 10% only, "Team Sarvadnya", linked Facebook icon (2026-11-30). |
 | `diwali-email.html` | Diwali greeting email added by the owner as `test.html` on 2026-11-20 and renamed to a descriptive name. 480px banner + greeting, `$contact_first_name$` merge field, real social icons. |
 | `license-expiry-email.html` | Our branded TallyPrime **rental licence expiring today** reminder (owner-supplied copy, 2026-11-20). **classic Tally table pattern, no `<style>` block**: full-width teal `#E8F0F0` outer table, a `<td align="center" valign="top" style="padding:24px 12px;">` supplying the top/bottom gap, and a centred white card with `width="600"` + `style="max-width:600px;width:100%;"` and a `1pt solid #dddddd` border. No `nowrap`; every `<a>` carries inline `text-decoration:none` because the global `<style>` block was removed and Gmail would otherwise underline links. Brand masthead + contact, single "Renew Now" CTA to `/products`, sign-off "Team Sarvadnya". **No prices** — only the 10% annual-subscription offer. Merge field: `$contact_first_name$` in the greeting (same token as `diwali-email.html`); the four body paragraphs are the owner's supplied expiry copy. |
 | `tally-rental-expiry-actual.html` | Copy of the **actual Tally eDM** the owner pasted on 2026-11-20. Wording, order, colours and vtrack links retained; Gmail proxy URLs/attributes stripped, mobile sizing added, and owner corrections applied — no ₹900 in the button alt, sign-off "Team Sarvadnya". Reference copy — our send-ready version is `license-expiry-email.html`. |
@@ -19,7 +19,7 @@ One home for every email template used by Sarvadnya Infotech. Everything here is
 
 `email-signature.html`, `license-expiry-email.html`,
 `license-expiry-email-copy-paste.html` and `diwali-email.html` no longer own their
-social destinations. The four linked icons carry `data-social="<key>"`; a script
+social destinations. The five linked icons carry `data-social="<key>"`; a script
 at the end of each file (outside the copyable table) fetches the fixed route
 **`/api/social-links`** when the file is opened in a browser and rewrites those
 `href`s from server settings before the table is copied.
@@ -41,8 +41,9 @@ at the end of each file (outside the copyable table) fetches the fixed route
 - `/api/social-links` is public/read-only, CORS + CORP relaxed in `next.config.js`
   (a locally-opened file has origin `null`) and edge-cached 5 minutes so an admin
   edit reaches the next copy quickly.
-- Facebook stays **unlinked** in all templates per the 2026-11-20 owner ruling —
-  the API serves its value for future use, but no template turns it into an `<a>`.
+- **2026-11-30 (supersedes 2026-11-20):** the owner supplied the correct company page,
+  so Facebook is now a **linked** `data-social="facebook"` anchor in all four templates.
+  The API serves the same value, so a copied signature picks up the admin-managed URL.
 
 ## Conventions (unchanged by the 2026-11-20 move)
 
@@ -95,13 +96,19 @@ Owner, 2026-11-20: *"email signature i still get scroll bar for some reason"* �
 - Do not "tidy" the spacer rows/gutter cells back into cell padding — that restores the
   scrollbar. The same rule applies to any other full-width email wrapper.
 
-## Facebook icon kept, never linked
+## Facebook icon — linked again from 2026-11-30
 
-Owner ruling, 2026-11-20 (corrected the same day): *"add facebook tag in social media,
-just dont link facebook."* The Facebook **image tag** is present in `email-signature.html`,
-`license-expiry-email.html` and `diwali-email.html`, but its `<td>` contains **no `<a>` and
-no href**. Do not "fix" it by putting the old `facebook.com/sarvadnyainfotech` URL back.
-The actual Tally eDM never contained Facebook.
+History: the 2026-11-20 owner ruling (*"add facebook tag in social media, just dont link
+facebook"*) existed only because the profile URL then available was wrong —
+`facebook.com/sarvadnyainfotech` is a dead page. Do not put that URL back.
+
+**Current ruling, 2026-11-30:** the owner supplied the official company page —
+`https://www.facebook.com/people/Sarvadnya-Infotech-LLP/61597197892990/` — with the
+instruction to use it "everywhere". That resolves the reason for the old ruling, so all
+four templates now wrap the icon in `<a data-social="facebook" href="…">`. The `<a>` is
+outside the copyable table only in the sense that the script sits outside; the anchor
+itself **is** inside the table and is pasted into the email like the other four icons.
+The actual Tally eDM never contained Facebook — that reference copy is unchanged.
 
 Twitter/X is also absent — no profile URL exists in this repo or `.env`.
 

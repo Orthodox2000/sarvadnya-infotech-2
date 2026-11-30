@@ -185,11 +185,11 @@ export function orgJsonLd(): JsonLd {
     telephone: SITE_CONTACT.phone,
     address: { '@type': 'PostalAddress', streetAddress: '73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur', addressLocality: 'Navi Mumbai', addressRegion: 'MH', addressCountry: 'IN' },
     sameAs: [
-      // CHANGE: 2026-11-16 — facebook.com/sarvadnyainfotech is a dead page (error page); the live
-      // profile is the owner's pfbid URL. Keep in sync with Footer + the settings collection.
-      'https://www.facebook.com/people/Suman-Sawant/pfbid02fQZB9QyH59fPFffaWDfHKWhpp9mZjBSKN5x3T2zYUbgcpWW49LDAAy8Eiutqfs97l/',
-      // CHANGE: 2026-11-26 — owner: Instagram is now @sarvadnya_infotech everywhere.
-      'https://www.instagram.com/sarvadnya_infotech/',
+      // CHANGE: 2026-11-30 — owner supplied the official company profiles. Supersedes the
+      // 2026-11-16 pfbid URL and the 2026-11-26 @sarvadnya_infotech handle. Keep in sync with
+      // Footer + the settings collection.
+      'https://www.facebook.com/people/Sarvadnya-Infotech-LLP/61597197892990/',
+      'https://www.instagram.com/sarvadnyainfotech',
       'https://linkedin.com/company/sarvadnyainfotech',
       'https://www.youtube.com/@sarvadnyainfotechtally',
     ],
@@ -216,9 +216,10 @@ export function localBusinessJsonLd(): JsonLd {
     // nodes can never disagree about which accounts are ours. `foundingDate` is the year the
     // site states everywhere ("Tally Certified Partner Since 2008").
     sameAs: [
-      'https://www.facebook.com/people/Suman-Sawant/pfbid02fQZB9QyH59fPFffaWDfHKWhpp9mZjBSKN5x3T2zYUbgcpWW49LDAAy8Eiutqfs97l/',
-      // CHANGE: 2026-11-26 — owner: Instagram is now @sarvadnya_infotech everywhere.
-      'https://www.instagram.com/sarvadnya_infotech/',
+      // CHANGE: 2026-11-30 — same four canonical profiles as orgJsonLd(), so the two
+      // structured-data nodes can never disagree.
+      'https://www.facebook.com/people/Sarvadnya-Infotech-LLP/61597197892990/',
+      'https://www.instagram.com/sarvadnyainfotech',
       'https://linkedin.com/company/sarvadnyainfotech',
       'https://www.youtube.com/@sarvadnyainfotechtally',
     ],

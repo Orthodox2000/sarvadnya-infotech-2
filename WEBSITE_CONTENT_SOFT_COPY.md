@@ -581,7 +581,7 @@ INFOTECH LLP
 Sarvadnya Infotech
 - Instagram
 
-@sarvadnya_infotech
+@sarvadnyainfotech
 - LinkedIn
 
 Sarvadnya Infotech LLP

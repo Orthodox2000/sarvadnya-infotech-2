@@ -247,13 +247,16 @@
               </a>
               </td>
               <td style="padding:0 10px 0 0;font-size:0;line-height:0;">
-              <a data-social="instagram" href="https://www.instagram.com/sarvadnya_infotech/" title="Instagram" target="_blank" rel="noopener noreferrer" style="display:block;line-height:0;text-decoration:none;">
+              <a data-social="instagram" href="https://www.instagram.com/sarvadnyainfotech" title="Instagram" target="_blank" rel="noopener noreferrer" style="display:block;line-height:0;text-decoration:none;">
               <img src="https://sarvadnyainfotech.com/email-signature/social/instagram.png" width="20" height="20" alt="Instagram" style="display:block;width:20px;height:20px;border:0;outline:none;text-decoration:none;">
               </a>
               </td>
-              <!-- CHANGE: 2026-11-20 — Facebook icon kept, but NO link: the URL is wrong (owner). -->
+              <!-- CHANGE: 2026-11-30 — owner supplied the correct company page, so the 2026-11-20
+                   "icon but no link" ruling is lifted. Same data-social resolver as the other icons. -->
               <td style="padding:0 10px 0 0;font-size:0;line-height:0;">
+              <a data-social="facebook" href="https://www.facebook.com/people/Sarvadnya-Infotech-LLP/61597197892990/" title="Facebook" target="_blank" rel="noopener noreferrer" style="display:block;line-height:0;text-decoration:none;">
               <img src="https://sarvadnyainfotech.com/email-signature/social/facebook.png" width="20" height="20" alt="Facebook" title="Facebook" style="display:block;width:20px;height:20px;border:0;outline:none;text-decoration:none;">
+              </a>
               </td>
               <td style="padding:0;font-size:0;line-height:0;">
               <a data-social="youtube" href="https://www.youtube.com/@sarvadnyainfotechtally" title="YouTube" target="_blank" rel="noopener noreferrer" style="display:block;line-height:0;text-decoration:none;">
@@ -375,7 +378,7 @@
 <!-- CHANGE: 2026-11-26 — SOCIAL LINKS ARE LIVE, NOT HARD-CODED IN THE SENT MAIL.
      This runs in the BROWSER when the template file is opened, BEFORE you select
      the table and paste it. It reads /api/social-links (server settings) and
-     rewrites the four data-social anchors' href. The script is OUTSIDE the
+     rewrites the five data-social anchors' href. The script is OUTSIDE the
      signature table, so no executable code reaches Gmail/Outlook — the pasted
      mail carries plain https URLs, which every mail client supports. If the API
      is down or the file is opened offline, the baked-in hrefs above stay put. -->

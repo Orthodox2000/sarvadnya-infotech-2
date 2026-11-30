@@ -47,8 +47,9 @@ export const SOCIAL_LINK_FALLBACKS: Readonly<SocialLinks> = Object.freeze({
   whatsapp: whatsappUrl(STATIC_SITE_SETTINGS.whatsapp_phone) || 'https://wa.me/919870942557',
   linkedin: safeUrl(STATIC_SITE_SETTINGS.linkedin_url),
   instagram: safeUrl(STATIC_SITE_SETTINGS.instagram_url),
-  // The email templates deliberately keep the Facebook icon UNLINKED (owner ruling,
-  // 2026-11-20). The value is still served so it is available if that changes.
+  // CHANGE: 2026-11-30 — owner supplied the correct company page, so the 2026-11-20
+  // "icon only, never linked" ruling is lifted; all four templates now carry a
+  // data-social="facebook" anchor driven by this value.
   facebook: safeUrl(STATIC_SITE_SETTINGS.facebook_url),
   youtube: safeUrl(STATIC_SITE_SETTINGS.youtube_url),
 });
