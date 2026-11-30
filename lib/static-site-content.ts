@@ -26,7 +26,21 @@ export type TickerNews = Pick<NewsItem, 'title' | 'description' | 'slug' | 'date
 // document-management items are the performers and stay). The two ticker slots those posts held
 // now carry the new bank-statement-import and Excel-to-Tally guides, which link to the existing
 // /shop deep links. Keep slugs here in step with scripts/seed_news.mjs.
+// CHANGE: 2026-11-30 — two sales-priority headlines lead the ticker: TallyPrime Server and Tally
+// HRMS. Their slugs are seeded by scripts/seed_news.mjs, so the ticker never points at a dead URL.
 export const STATIC_NEWS: TickerNews[] = [
+    {
+        slug: 'tallyprime-server-for-msme-teams',
+        title: 'TallyPrime Server for MSMEs: Concurrent Access Without Downtime',
+        date: 'November 30, 2026',
+        description: 'True concurrent access, zero downtime and hidden data files - installed on a computer you already have. No dedicated physical server needed.',
+    },
+    {
+        slug: 'tally-hrms-software-for-msme',
+        title: 'Tally HRMS Software for MSMEs: PF, Salary Slips and GPS Attendance',
+        date: 'November 30, 2026',
+        description: 'PF after 20 employees, automated salary slips from attendance, GPS sales visits and geofenced check-ins - fully integrated with TallyPrime.',
+    },
     {
         slug: 'tally-custom-modules-supply-chain',
         title: 'Tally Custom Modules for Supply Chain: What a TDL Module Can Do',

@@ -27,6 +27,10 @@
 // import articles that link to the existing /shop deep links. The retired objects are kept in
 // ALL_POSTS for the record but filtered out of `posts`, and their slugs are sent to REMOVE_SLUGS
 // when the seed runs so the live collection and the 301s in next.config.js stay in step.
+// CHANGE: 2026-11-30 - added two MSME-focused articles for the sales push: TallyPrime Server
+// (facts taken only from the live /products/server page - no price and no rating invented) and
+// Tally HRMS software (owner-supplied PF, salary-slip, GPS-visit and geofencing requirements).
+// Both slugs are also in the committed news ticker snapshot in lib/static-site-content.ts.
 //
 // Run:  node scripts/seed_news.mjs   (MONGODB_URI from .env)
 
@@ -454,6 +458,127 @@ What to consider when comparing:
 - If you stop subscribing, are data exports open and simple?
 
 Sarvadnya Infotech offers an HRMS solution that covers payroll, attendance and employee management with Tally connectivity - deployed for businesses across Mumbai and Navi Mumbai, with training and support included. If your team still builds payslips in Excel, it is worth a demo.`,
+  },
+  {
+    // CHANGE: 2026-11-30 — owner: HRMS is completely integrated in Tally. Every operational
+    // claim below is from the owner's brief or the live /hrms page. ASCII-only per house rule.
+    slug: 'tally-hrms-software-for-msme',
+    title: 'Tally HRMS Software for MSMEs: PF, Salary Slips and GPS Attendance',
+    seoTitle: 'Tally HRMS Software for MSMEs',
+    date: 'November 30, 2026',
+    category: 'HRMS',
+    description: 'How integrated Tally HRMS software handles PF at 20+ employees, automated salary slips, GPS sales visits and geofenced check-ins for MSMEs.',
+    tags: ['tally hrms', 'tally hr software', 'tally hr', 'hrms software', 'tally hrms tdl', 'hrms tdl', 'payroll features in tally prime', 'tally payroll software', 'employee cash advances with tally integration', 'labour law compliance hrms', 'PF registration payroll', 'GPS attendance software', 'sales visit tracking software', 'Sarvadnya Technologies'],
+    link: '/hrms',
+    author: 'Sarvadnya Infotech LLP',
+    content: `How many employees before PF registration is needed? Once a business has more than 20 employees, PF registration becomes mandatory. For an MSME still running payroll in Excel, that one rule creates a long list of manual work - deductions, salary slips, attendance and records that have to match.
+
+The HR operations that usually break first:
+
+- Maintaining attendance for office staff, shifts and field staff
+- Tracking sales employee visits and keeping travel or conveyance claims separate from salary
+- Calculating payroll every month with PF and other deductions
+- Inconsistent attendance tracking that makes salary slips hard to trust
+
+Our HRMS software is completely integrated in TallyPrime. It calculates PF and other deductions automatically and presents automated salary slips based on attendance, so payroll figures do not have to be retyped into Tally.
+
+Attendance and field visits:
+
+- Show attendance clearly for every employee
+- Track sales visits by GPS tagging
+- Tackle false attendance with geofencing of the office area - check-in and check-out must happen from the same location
+
+Compliance without the worry:
+
+- The software stays aligned with the latest labour laws, so you do not have to track every rule change yourself
+- Statutory deductions and payroll records are prepared from the same employee data
+
+Built for small and mid-size businesses:
+
+- No separate HR register to maintain alongside Tally
+- Payroll, attendance, expenses and employee records in one place
+- A setup shaped around the way your business actually works
+
+If your team has crossed 20 employees, or if salary slips still depend on an Excel sheet, talk to Sarvadnya Infotech about Tally HRMS. We will review your current process and show how PF, attendance-based salary slips, GPS sales visits and geofenced check-ins work with your TallyPrime data. Employee cash advances with Tally integration can also be discussed for your setup.`,
+    faqs: [
+      {
+        q: 'When does PF registration become mandatory?',
+        a: 'Once a business has more than 20 employees, PF registration becomes mandatory. An integrated HRMS calculates PF and other deductions automatically from the same employee and attendance data.',
+      },
+      {
+        q: 'Is this HRMS integrated with TallyPrime?',
+        a: 'Yes. The HRMS is completely integrated in TallyPrime. Payroll figures flow into Tally without being retyped, and payroll features in TallyPrime work from the same employee data.',
+      },
+      {
+        q: 'Can salary slips be generated from attendance?',
+        a: 'Yes. Automated salary slips are presented based on attendance. PF and other deductions are calculated automatically, so the slip is not built by hand in Excel.',
+      },
+      {
+        q: 'How do you stop false attendance?',
+        a: 'Geofencing applies an office-area boundary to check-in and check-out. When both actions must happen from the same location, proxy or false attendance is tackled at the source.',
+      },
+      {
+        q: 'Can sales employee visits be tracked?',
+        a: 'Yes. Sales visits are tracked with GPS tagging, so field movement is recorded separately from office attendance and expense claims can be handled with Tally integration.',
+      },
+      {
+        q: 'Is the software compliant with the latest labour laws?',
+        a: 'Yes. The HRMS remains aligned with the latest labour laws, so businesses do not have to worry about tracking every change on their own.',
+      },
+    ],
+  },
+  {
+    // CHANGE: 2026-11-30 — owner: use ONLY facts published on /products/server for this post.
+    // No price, no rating and no invented feature. ASCII-only per house rule.
+    slug: 'tallyprime-server-for-msme-teams',
+    title: 'TallyPrime Server for MSMEs: Concurrent Access Without Downtime',
+    seoTitle: 'TallyPrime Server for MSME Teams',
+    date: 'November 30, 2026',
+    category: 'Tally Prime',
+    description: 'How TallyPrime Server gives growing MSME teams true concurrent access, zero downtime, admin control and hidden data files without a dedicated physical server.',
+    tags: ['tallyprime server', 'tally prime server', 'tally server', 'tallyprime server for MSME', 'tally server for small business', 'tally concurrent access', 'tally zero downtime', 'tally TVU', 'tally activity log', 'Sarvadnya Infotech LLP'],
+    link: '/products/server',
+    author: 'Sarvadnya Infotech LLP',
+    content: `Several people need to work in Tally at the same time. On a shared folder, one heavy report or backup can slow everyone else down. TallyPrime Server changes the way data is served: every user gets their own thread with equal priority, so requests are processed in parallel, not in queues.
+
+What TallyPrime Server does:
+
+- True concurrent access: server-based data management instead of Gold's folder-sharing model. Every user gets a thread with equal priority
+- Zero system downtime: backups, large financial reports and year-end processes run while the rest of the team continues billing
+- Advanced monitoring and control: administrators see active users, real-time activity and data access from a dedicated console
+- Data reliability: if network connectivity is lost or a client system crashes, the crash is isolated to that client and the server data stays consistent
+- Data security by design: physical data files are hidden, and employees only need the server name to log in
+- Simple deployment: one-step installation that takes less than an hour on an existing computer in your network. No dedicated physical server is required, and no extra training is needed for your team
+
+Where the limits still apply:
+
+- TallyPrime Gold supports unlimited users on a local area network. The constraint appears in virtual environments
+- On Cloud, RDP or Citrix, TallyPrime Gold comes with 10 free Tally Virtual Users. More than 10 virtual users requires additional TVU subscription packs from Tally
+- A TVU is the licence consumed by each concurrent virtual desktop connection
+
+For small and mid-size businesses, the decision is practical: if your team waits on each other during billing, reporting or year-end work, review the server edition. It is installed on a computer you already have - no separate physical server to buy and no learning curve for staff. Ask Sarvadnya Infotech for a custom quote for your team.`,
+    faqs: [
+      {
+        q: 'What is TallyPrime Server?',
+        a: 'TallyPrime Server is an enterprise-class product that converts peer-to-peer data access (like Gold folder sharing) to true server-based data management. It enhances concurrency, delivers faster performance with multi-threaded architecture, provides a detailed activity log and strengthens data security by hiding physical data files.',
+      },
+      {
+        q: 'Do I need a physical server to use TallyPrime Server?',
+        a: 'No. TallyPrime Server is installed on any existing computer in your network. It does not require a dedicated physical server - a standard office PC with a good network connection is sufficient.',
+      },
+      {
+        q: 'Can backups and reports run while my team keeps billing?',
+        a: 'Yes. Backups, large financial reports and year-end processes can run while the rest of the team continues billing. No one has to stop working.',
+      },
+      {
+        q: 'How is Server different from TallyPrime Gold on a LAN?',
+        a: 'Gold uses folder sharing for multiple users and supports unlimited users on a LAN. Server provides true concurrent access with multi-threaded architecture, hides data files, and gives administrators real-time monitoring and a complete activity log.',
+      },
+      {
+        q: 'How many Tally Virtual Users are included on Cloud, RDP or Citrix?',
+        a: 'TallyPrime Gold comes with 10 free Tally Virtual Users on Cloud, RDP or Citrix. If you need more than 10 virtual users, you must purchase additional TVU subscription packs from Tally.',
+      },
+    ],
   },
   {
     slug: 'tally-tss-expiry-meaning',

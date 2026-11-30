@@ -75,6 +75,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/news',
     '/privacy',
     '/products',
+    // CHANGE: 2026-11-30 — new Products destination; it is a real indexable page.
+    '/products/crm',
     '/products/silver',
     '/products/gold',
     '/products/server',
@@ -84,6 +86,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/services',
     '/services/amc',
     '/services/corporate-training',
+    // CHANGE: 2026-11-30 — new premium consulting service page.
+    '/services/expert-advice',
     '/services/mobile-app-biz',
     '/services/tally-on-whatsapp',
     '/services/tdl',
@@ -99,11 +103,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/tools/tss-expiry-checker',
   ];
 
+  // CHANGE: 2026-11-30 — sitemap accuracy pass. Static routes have no reliable per-URL
+  // modified date, so stamping `new Date()` on every build was fake freshness. Omit it.
+  // Commercial targets the owner is pushing get 0.9; home stays 1 and the rest 0.8.
+  const priorityRoutes = new Set([
+    '/products',
+    '/products/server',
+    '/products/crm',
+    '/hrms',
+    '/services',
+    '/services/expert-advice',
+  ]);
   const staticEntries = routes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : 0.8,
+    priority: route === '' ? 1 : priorityRoutes.has(route) ? 0.9 : 0.8,
   }));
 
   let articleEntries: MetadataRoute.Sitemap = [];
@@ -115,7 +129,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const iso = parseDateIso((n as any).dateIso || n.date);
         return {
           url: `${baseUrl}/news/${n.slug}`,
-          lastModified: iso ? new Date(iso) : new Date(),
+          // CHANGE: 2026-11-30 — no `new Date()` fallback: an article without a real
+          // publish date must not claim it was modified on every crawl.
+          lastModified: iso ? new Date(iso) : undefined,
           changeFrequency: 'weekly' as const,
           priority: 0.7,
         };
@@ -130,7 +146,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // (e.g. "tally prime shortcuts"), while a lesson targets the long-tail query.
   const sectionEntries: MetadataRoute.Sitemap = SECTIONS.map((section) => ({
     url: `${baseUrl}/tally-insights/${section.id}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }));
@@ -138,7 +153,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // CHANGE: 2026-10-22 — every Tally Insights lesson URL, generated from the static curriculum.
   const lessonEntries: MetadataRoute.Sitemap = getAllLessonSlugs().map(({ section, slug }) => ({
     url: `${baseUrl}/tally-insights/${section}/${slug}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));
@@ -148,7 +162,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // topic appears here the moment it is added to that file).
   const guideEntries: MetadataRoute.Sitemap = getAllSaraGuideSlugs().map((slug) => ({
     url: `${baseUrl}/learn-sara/${slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));

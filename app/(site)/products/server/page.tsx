@@ -5,9 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../../components/Footer';
 import UnifiedContactModal, { FormType } from '../../../components/UnifiedContactModal';
-// CHANGE: 2026-10-07 — Product JSON-LD (P1 rich results). Server page has NO priced rows
-// (Contact Sales) so the Offer is deliberately omitted — never invent a price.
-import { productJsonLd, SITE_URL } from '@/lib/seo';
+// CHANGE: 2026-11-30 — Product markup removed on this page (see serverFaqLd note below).
+import { breadcrumbJsonLd, faqPageJsonLd } from '@/lib/seo';
 
 // CHANGE: 2026-09-16 — consistent bg-slate-100 background and silver-page style/token cleanup.
 
@@ -186,27 +185,23 @@ export default function TallyServerPage() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // CHANGE: 2026-10-07 — Product JSON-LD (P1 rich results). NO Offer on purpose: this page
-  // has no priced rows (Contact Sales), so inventing an Offer would be unfair markup.
-  // CHANGE: 2026-10-26 — `aggregateRating` (was 4.7/85) REMOVED: a hand-typed figure with no
-  // per-product review records behind it is fake social proof. See lib/rating-summary.mjs for
-  // the one rating this site may display (computed from real reviews).
-  const serverLd = productJsonLd({
-    name: 'TallyPrime Server (Client-Server)',
-    description: 'TallyPrime Server provides true server-based, multi-user access to TallyPrime with concurrent processing, zero downtime, advanced monitoring and data security by design.',
-    url: '/products/server',
-    image: `${SITE_URL}/PartnerBrands/Tally-Software.png`,
-    sku: 'tallyprime-server',
-  });
+  // CHANGE: 2026-11-30 — GSC Product-snippet error fixed honestly. Google requires a Product
+  // node to carry offers, review or aggregateRating. Server is Contact-Sales only (no published
+  // price) and there are no real per-product reviews, so we do NOT invent one — the old bare
+  // Product node was the error. The visible FAQs and breadcrumb now carry the structured data;
+  // restore Product markup only with a real price or real, attributable product reviews.
+  const serverFaqLd = faqPageJsonLd(faqs);
+  const serverBreadcrumbLd = breadcrumbJsonLd([
+    { name: 'Home', path: '' },
+    { name: 'Products', path: '/products' },
+    { name: 'TallyPrime Server', path: '/products/server' },
+  ]);
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 font-sans">
-      {/* CHANGE: 2026-10-07 — Product JSON-LD (P1 rich results). No Offer (Contact Sales —
-          the page displays no price, so markup never invents one). */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serverLd) }}
-      />
+      {/* CHANGE: 2026-11-30 — truthful FAQ + breadcrumb markup; no fake price/rating. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serverFaqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serverBreadcrumbLd) }} />
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">

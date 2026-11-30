@@ -178,6 +178,10 @@ const nextConfig = {
         // CHANGE: 2026-11-24 — explicit 301 (not `permanent: true`, which Next emits as 308).
         statusCode: 301,
       },
+      // CHANGE: 2026-11-30 — SEO redirect audit for the Server/HRMS push: no new redirect was
+      // needed. The known legacy Server URL is already covered above (/tally-server-9-2 ->
+      // /products/server), and no old HRMS route exists in this repo. The two new news slugs
+      // are new URLs, not replacements, so old articles keep their own 301s untouched.
       // NOTE 2026-10-07 — trailing-slash variants (/tally-prime/, /blog/, /about-us/, …) are NOT
       // listed here and CANNOT be collapsed to a single hop on this stack: Next's own trailing-slash
       // 308 fires before BOTH middleware AND this table (verified in dev + live: /foo/ → /foo → target

@@ -19,16 +19,58 @@ export const productItems: ProductItem[] = [
     label: "Products",
     href: "/products",
     subItems: [
+      // CHANGE: 2026-11-30 — owner sales priority. Server leads the Products menu so the
+      // enterprise product gets the strongest position; it is no longer buried under a group.
+      {
+        id: "tp-server",
+        label: "TallyPrime Server",
+        href: "/products/server",
+        description: "Enterprise-grade, true concurrent access with zero downtime.",
+      },
       {
         id: "tp-products",
         label: "TallyPrime Products",
-        href: "/products#compare",
+        href: "/products",
         description: "Core business management software.",
         subItems: [
           { id: "tp-silver", label: "TallyPrime Silver", href: "/products/silver" },
           { id: "tp-gold", label: "TallyPrime Gold", href: "/products/gold" },
-          { id: "tp-server", label: "TallyPrime Server", href: "/products/server" },
         ]
+      },
+      // CHANGE: 2026-11-30 — moved from Services to Products at the owner's request.
+      {
+        id: "p-tss",
+        label: "TSS Renewal",
+        href: "/services/tss",
+        description: "Stay updated with latest statutory and product releases.",
+      },
+      // CHANGE: 2026-11-30 — moved from Services to Products at the owner's request.
+      {
+        id: "p-mobile",
+        label: "Tally on Mobile",
+        href: "/services/mobile-app-biz",
+        description: "Access real-time Tally reports from your smartphone.",
+      },
+      // CHANGE: 2026-11-30 — promoted out of "Do More with Tally" to a first-class product.
+      {
+        id: "p-hrms",
+        label: "HRMS Solution",
+        href: "/hrms",
+        description: "Payroll, attendance and HR reports for your TallyPrime team.",
+      },
+      // CHANGE: 2026-11-30 — new Products entry for the CRM line the owner is moving into.
+      {
+        id: "p-crm",
+        label: "CRM Solution",
+        href: "/products/crm",
+        description: "Manage leads, customers and follow-ups alongside TallyPrime.",
+      },
+      // CHANGE: 2026-11-30 — Customized Ready modules called out for the sales push.
+      {
+        id: "p-ready-modules",
+        label: "Customized Ready Modules",
+        href: "/shop",
+        description: "Ready TDL modules, Excel importers and business boosters.",
       },
       {
         id: "tp-do-more",
@@ -39,7 +81,6 @@ export const productItems: ProductItem[] = [
           { id: "tp-cloud", label: "Tally Cloud Access", href: "/cloud/tallycloudaccess" },
           { id: "tallydrive", label: "TallyDrive Backup", href: "/products/tallydrive" },
           { id: "tp-backup", label: "Backup for TallyPrime", href: "/cloud/backup-for-tally" },
-          { id: "tp-hrms", label: "HRMS Solution", href: "/hrms" },
           { id: "tp-capital", label: "TallyCapital", href: "/products/tallycapital" },
         ]
       },
@@ -96,12 +137,7 @@ export const productItems: ProductItem[] = [
     label: "Services",
     href: "/services",
     subItems: [
-      {
-        id: "s-tss",
-        label: "TSS Renewal",
-        href: "/services/tss",
-        description: "Stay updated with latest statutory and product releases.",
-      },
+      // CHANGE: 2026-11-30 — TSS Renewal moved to Products; the URL is unchanged.
       {
         id: "s-amc",
         label: "AMC",
@@ -120,17 +156,20 @@ export const productItems: ProductItem[] = [
         href: "/services/tdl",
         description: "Bespoke Tally features developed to fit your workflow.",
       },
-      {
-        id: "s-mobile",
-        label: "Tally on Mobile",
-        href: "/services/mobile-app-biz",
-        description: "Access real-time Tally reports from your smartphone.",
-      },
+      // CHANGE: 2026-11-30 — Tally on Mobile moved to Products; the URL is unchanged.
       {
         id: "s-whatsapp",
         label: "Tally to WhatsApp",
         href: "/services/tally-on-whatsapp",
         description: "Send invoices and alerts directly to customers on WhatsApp.",
+      },
+      // CHANGE: 2026-11-30 — premium consulting service. No standard price by design:
+      // scope and fee are designed from the customer's requirement and shared scenario.
+      {
+        id: "s-expert-advice",
+        label: "Expert Advice on Optimum Tally Usage",
+        href: "/services/expert-advice",
+        description: "Premium consultant-led review, tailored to your business — no standard pricing.",
       },
     ],
   },

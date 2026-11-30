@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 // CHANGE: 2026-11-26 — production port of the owner-approved /demo two-bar chrome. It replaces
 // NewsFeed + Navbar + Productbar in app/(site)/layout.tsx. The hover panels replace the old
 // teal product bar; every destination from that bar is still reachable here. The demo-only
@@ -66,7 +66,9 @@ const itemMatches = (item: Item, needle: string): boolean =>
   (item.children || []).some((child) => itemMatches(child, needle));
 
 const NAV_SECTIONS: Section[] = [
-  { label: 'Products', columns: [{ heading: 'Core Tally Products', items: toItems(safeSubItems('Products')) }] },
+  // CHANGE: 2026-11-30 — heading follows the widened Products menu (Server, TSS, Mobile,
+  // HRMS, CRM and ready modules are now first-class entries, not all under one group).
+  { label: 'Products', columns: [{ heading: 'Products & Solutions', items: toItems(safeSubItems('Products')) }] },
   { label: 'Modules', columns: [{ heading: 'Modules & Solutions', items: toItems([...(byLabel('Modules')?.subItems || []), ...solutionSubItems]) }] },
   { label: 'AI & Learning', columns: [
     { heading: 'AI Automation', items: toItems(aiSubItems) },
@@ -167,6 +169,12 @@ const CHROME_STYLES = `
   /* CHANGE: 2026-11-26 — 25px news bar (live NewsFeed is 20px) and a local stacking context so
      the absolute right badge paints above the marquee. Shared NewsFeed.tsx is untouched. */
   .site-chrome [data-news-rail] > div:first-child { height: 25px !important; z-index: 0 !important; }
+  /* CHANGE: 2026-11-30 — the drawer needs a VISIBLE scrollbar. The global .custom-scrollbar
+     thumb is white-on-white here, so it looked unscrollable on phones. */
+  .mobile-nav-scroll { scrollbar-width: thin; scrollbar-color: #006569 #E5F4F4; -webkit-overflow-scrolling: touch; }
+  .mobile-nav-scroll::-webkit-scrollbar { width: 6px; }
+  .mobile-nav-scroll::-webkit-scrollbar-track { background: #E5F4F4; border-radius: 9999px; }
+  .mobile-nav-scroll::-webkit-scrollbar-thumb { background: #006569; border-radius: 9999px; }
 `;
 
 export default function SiteChrome() {
@@ -180,6 +188,18 @@ export default function SiteChrome() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<Section | null>(null);
   const [menuQuery, setMenuQuery] = useState('');
+  // CHANGE: 2026-11-30 — hover intent. The centred panel is narrower than the header, so
+  // travelling diagonally from the right-hand "About Us" trigger could leave the header
+  // before reaching the panel; the old immediate onMouseLeave wiped the panel mid-journey.
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelPanelClose = () => {
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+  };
+  const schedulePanelClose = () => {
+    cancelPanelClose();
+    closeTimer.current = setTimeout(() => { setActiveSection(null); setMenuQuery(''); }, 180);
+  };
+  useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -187,6 +207,7 @@ export default function SiteChrome() {
         e.preventDefault();
         setSearchOpen(true);
       } else if (e.key === 'Escape') {
+        if (closeTimer.current) clearTimeout(closeTimer.current);
         setSearchOpen(false);
         setActiveSection(null);
         setMenuQuery('');
@@ -224,7 +245,7 @@ export default function SiteChrome() {
       className="site-chrome relative w-full border-b border-slate-200/80 text-slate-900 shadow-sm"
       style={{ backgroundColor: '#FFFFFF', backgroundImage: 'linear-gradient(90deg, rgba(254,254,252,1) 0%, rgba(251,250,246,1) 53%, rgba(248,247,240,1) 100%)' }}
       aria-label="Site chrome"
-      onMouseLeave={() => { setActiveSection(null); setMenuQuery(''); }}
+      onMouseLeave={schedulePanelClose}
     >
       <style dangerouslySetInnerHTML={{ __html: CHROME_STYLES }} />
 
@@ -303,8 +324,8 @@ export default function SiteChrome() {
                   <li
                     key={section.label}
                     className="shrink-0"
-                    onMouseEnter={() => { setActiveSection(section); setMenuQuery(''); }}
-                    onFocus={() => { setActiveSection(section); setMenuQuery(''); }}
+                    onMouseEnter={() => { cancelPanelClose(); setActiveSection(section); setMenuQuery(''); }}
+                    onFocus={() => { cancelPanelClose(); setActiveSection(section); setMenuQuery(''); }}
                   >
                     <button type="button" aria-expanded={isActive} className={`nav-link-underline flex cursor-pointer items-center gap-0.5 py-2 text-[12px] font-bold tracking-tight transition-colors xl:gap-1 xl:text-[14px] ${isActive ? 'text-[#006569]' : 'text-slate-700 hover:text-[#006569]'}`}>
                       <span>{section.label}</span>
@@ -341,7 +362,11 @@ export default function SiteChrome() {
 
       {/* ONE mega panel for the hovered category. Rounded bottom + border match the live Productbar. */}
       {activeSection && (
-        <div data-hover-panel className={`dropdown-enter absolute left-1/2 top-full z-40 ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} -translate-x-1/2 overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl`}>
+        <div
+          data-hover-panel
+          onMouseEnter={cancelPanelClose}
+          className={`dropdown-enter absolute left-1/2 top-full z-40 ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} -translate-x-1/2 overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl`}
+        >
           <div className="mx-auto max-w-[1400px] px-4 py-3 sm:px-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-2.5">
               <div>
@@ -399,7 +424,7 @@ export default function SiteChrome() {
           data-mobile-panel
           role="dialog"
           aria-label="Site menu"
-          className="absolute left-0 right-0 top-full z-[2991] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 pb-8 pt-4 text-slate-800 shadow-2xl lg:hidden"
+          className="mobile-nav-scroll scroll-smooth absolute left-0 right-0 top-full z-[2991] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 pb-8 pt-4 text-slate-800 shadow-2xl lg:hidden"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             {NAV_SECTIONS.map((section) => (
