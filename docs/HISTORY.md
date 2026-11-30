@@ -19,6 +19,7 @@
 
 ### 2026-11
 
+- [2026-11-30 — Sara keeps AMC unchanged but points Ask/Learn help at the Expert Advice service: AMC-support recommendations replaced with Expert Support (/services/expert-advice), a quiet help link appended to the bottom of every Ask Sara reply (not Learn), generic/off-topic answers made warmer and more casual without weakening the no-code/no-invented-facts guard; guard regression updated](history/2026-11-30-sara-expert-support-and-casual-replies.md)
 - [2026-11-30 — Products hover is the only centred panel: left "Tally Products" with Silver/Gold/Server (server is a Tally product), HRMS, Customized Ready Modules and TSS; right "Do More with Tally" with Cloud Backup Solution (replacing TallyDrive Backup, linking to full-system incremental cloud backup from 10 GB) and CRM Implementation last; balanced columns and 1400px cap remove the ragged gutters](history/2026-11-30-products-hover-centred-two-column-cloud-backup.md)
 - [2026-11-30 — Navbar mega panel now opens below the hovered option instead of in the header centre; left edge measured from the trigger and clamped so right-hand items never overflow](history/2026-11-30-navbar-hover-panel-below-trigger.md)
 - [2026-11-30 — Official Instagram (`sarvadnyainfotech`) and Facebook (LLP company page) profiles everywhere: repo fallbacks, SEO `sameAs`, footer, contact, all four email templates and both live settings clusters; Facebook email icon linked again, superseding the 2026-11-20 "no link" ruling because the old URL was wrong](history/2026-11-30-official-social-profiles-everywhere.md)

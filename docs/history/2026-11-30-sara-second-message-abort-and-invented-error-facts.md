@@ -60,6 +60,15 @@ in our verified Tally documentation, and the prompt already forbade it.
 | `app/api/chat/route.ts` (final response) | Imports `matchTopic` / `getFallbackResponse` from `lib/sara-topics.ts` and adds `offlineSafeReply()`. When all providers fail, the API now returns `200 { message, degraded: true }` with an instant, guard-checked offline answer instead of `503`. This is the same answer the widget used to compute in its own catch block, so direct API callers and the widget now agree. |
 | `app/api/chat/route.ts` (logging) | The all-failures log line now says it served the deterministic offline answer, so a 429 is visible without looking like a total outage. |
 
+## Later the same day — AMC references superseded
+
+The owner then asked to keep AMC itself unchanged but to stop offering "AMC support" in
+Ask Sara / Learn Sara. All Sara-side references (prompt, offline answers, guard's
+factual-safety replacement) now point at the Expert Advice service on
+`/services/expert-advice` instead of `/services/amc`; the no-guessing rule is untouched.
+Ask Sara also appends a quiet Expert Support help link at the bottom of every reply.
+See [2026-11-30-sara-expert-support-and-casual-replies.md](2026-11-30-sara-expert-support-and-casual-replies.md).
+
 ## Deliberately not done
 
 - No attempt to supply a *correct* MAV fix: we have no published Tally documentation for it, so

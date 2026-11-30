@@ -558,7 +558,8 @@ test('an invented error diagnosis is replaced, not published', () => {
   assertEqual(out.action, 'factual-safety', 'action');
   assert(!/Maximum Allowed Value|Alt\+R|Choose backup file/i.test(out.reply), 'invented fact survived');
   assert(out.reply.includes('What exactly does it say'), 'no request for the exact message');
-  assert(out.reply.includes('/services/amc'), 'AMC button missing');
+  // CHANGE: 2026-11-30 — AMC support references in Sara replaced with the Expert Advice service.
+  assert(out.reply.includes('/services/expert-advice'), 'Expert Support button missing');
 });
 
 test('an ordinary error answer without invented causes is left alone', () => {

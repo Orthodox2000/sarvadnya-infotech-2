@@ -251,17 +251,20 @@ export function getFallbackResponse(userInput: string): string {
     // CHANGE: 2026-10-22 — "cost" is a pricing word, but "cost centre" is a Tally feature.
     // The negative lookahead keeps a "cost centre" question out of the pricing answer.
     [/price|cost(?!\s*cent)|rate|charge|fees|kitna|how much|expensive|cheap|budget/, "Good call checking prices! Rather than dumping numbers here, our pricing pages break it all down clearly. Tap the button that fits your size — or tell me your team size and I'll point you to the perfect setup.\n\n[[Silver Pricing|/products/silver#pricing]]\n[[Gold Pricing|/products/gold#pricing]]\n[[Server Pricing|/products/server#pricing]]\n[[Get a Quote|/contact]]"],
-    [/who are you|about you|what can you do|how can you help|help me|i need help/, "I'm Sara, your business advisor from Sarvadnya Infotech LLP. We make Tally work for you. Three things businesses love us for:\n\n**TallyPrime** setup & support [[Explore|/products]]\n**AMC** with 15-min response SLA [[Learn More|/services/amc]]\n**Cloud backup** so data is never lost [[TallyDrive|/products/tallydrive]]\n\nWhat's the one thing eating the most time in your business?"],
-    [/\bhello\b|\bhi\b|\bhey\b|namaste|good\s*(morning|afternoon|evening)|hii+|hlo|hola/, "Hello! Welcome to Sarvadnya — we've been automating businesses since 2008. Quick one: how many people work with your accounts? I'll suggest the perfect TallyPrime setup."],
-    [/\bthanks?\b|\bty\b|thank you|\bbye\b|goodbye|\bok(ay)?\b|theek|alright|\bnice\b|\bgreat\b|\bcool\b/, "You're welcome! Whenever you're ready, I'd love to show you how **TallyDrive** keeps your data safe on autopilot. [[Explore TallyDrive|/products/tallydrive]]"],
+    // CHANGE: 2026-11-30 — owner replaced AMC support with the Expert Advice service in Sara.
+    [/who are you|about you|what can you do|how can you help|help me|i need help/, "I'm Sara, your business advisor from Sarvadnya Infotech LLP. We make Tally work for you. Three things businesses love us for:\n\n**TallyPrime** setup & support [[Explore|/products]]\n**Expert Advice** on getting the most from Tally [[Expert Support|/services/expert-advice]]\n**Cloud backup** so data is never lost [[TallyDrive|/products/tallydrive]]\n\nWhat's the one thing eating the most time in your business?"],
+    // CHANGE: 2026-11-30 — greetings and thanks no longer open with a qualifying question or a
+    // product pitch. The quiet Expert Support link is added by the chat route's finalizeReply.
+    [/\bhello\b|\bhi\b|\bhey\b|namaste|good\s*(morning|afternoon|evening)|hii+|hlo|hola/, "Hello! Good to see you. Ask me anything — a quick Tally question, a business problem, or just chat."],
+    [/\bthanks?\b|\bty\b|thank you|\bbye\b|goodbye|\bok(ay)?\b|theek|alright|\bnice\b|\bgreat\b|\bcool\b/, "You're welcome! I'm here whenever a Tally or business question comes up."],
     [/mango|fruit|vegetable|perishable|expiry|food|restaurant|cafe|kirana|grocery|pharmacy|medical|jewelry|jewellery/, "Perishable stock is a headache — expiry, wastage, reordering. **TallyPrime** tracks batches, expiry dates, and reorder levels automatically. Want me to show you how it handles that?"],
-    [/software|install|setup|download|update|version|license/, "We handle the full **TallyPrime** setup — installation, data migration, GST config — and our **AMC** keeps it running with a 15-min response SLA. [[AMC Support|/services/amc]]\n\nWant us to set it up for you?"],
+    [/software|install|setup|download|update|version|license/, "We handle the full **TallyPrime** setup — installation, data migration, GST config — and our experts can help you get more from it afterwards. [[Expert Support|/services/expert-advice]]\n\nWant us to set it up for you?"],
     [/integration|sync|connect|api|crm|erp|ecommerce|shopify|amazon|flipkart/, "**TallyPrime** connects with CRMs, ERPs, and e-commerce through our **Data Integration** service. We've built custom workflows for 200+ businesses. What system are you using?"],
     [/mobile|phone|android|app|access|remote|travel|outside|on the go|away/, "**Tally on Mobile** gives you live dashboards on your phone — bank balances, daily sales, stock status — no more calling your accountant. [[See It|/services/mobile-app-biz]]\n\nWant a quick demo?"],
     [/training|learn|teach|team|staff|students?|workshop/, "**Corporate Training** is customized for your team — GST, payroll, inventory, MIS reports — with certified Tally experts. For self-paced lessons, Learn Sara teaches step by step. [[Open Learn Sara|/learn-sara]]\n\nWant to schedule a workshop?"],
     // CHANGE: 2026-11-30 — removed the invented "compress data (Data > Compress)" step.
     // An error message alone is not a diagnosis; ask for the exact words instead.
-    [/error|problem|issue|not working|slow|crash|bug|fix|hang|freeze/, "I don't want to guess at the cause from the error name alone — Tally can show the same message for more than one reason. What exactly does it say, and does it appear while the company is opening or after it opens?\n\nIf the company will not open, our AMC team can look at it with you: [[AMC Support|/services/amc]]"],
+    [/error|problem|issue|not working|slow|crash|bug|fix|hang|freeze/, "Happy to help — I can't tell the cause from the message alone, and I don't want to guess. What exactly does it say, and does it show while the company is opening or after it opens?\n\nIf the company will not open at all, our expert team can look at it with you: [[Expert Support|/services/expert-advice]]"],
     [/bank|reconcil|payment|upi|neft|rtgs|cheque|transfer/, "**TallyPrime** does auto bank reconciliation, e-payments via NEFT/RTGS, and UPI — that alone saves 2-3 hours a week. Want me to show you how?"],
     [/report|analytics|data|insight|dashboard|profit|loss|sales figures|sales report/, "**TallyPrime** has 400+ reports — Balance Sheet, cash flow, stock aging — all exportable to Excel. Which report do you need the most?"],
     [/team|multi|user|concurrent|office|branch|lan|multiple people/, "**TallyPrime Gold** lets your whole team work on the same data at once, and **TallyPrime Server** handles 10+ users for bigger setups. How many people need access?"],
@@ -302,11 +305,14 @@ export function getFallbackResponse(userInput: string): string {
   const catalogReply = catalogSuggestionReply(userInput);
   if (catalogReply) return catalogReply;
 
+  // CHANGE: 2026-11-30 — owner: "it can answer some casually and give some help instead of being
+  // so strict". The last-resort replies no longer interrogate every visitor about their
+  // business; the quiet Expert Support help link is added by the chat route's finalizeReply.
   const genericResponses = [
-    "Sounds like you run a business! **TallyPrime** can handle billing, inventory, GST, and payments all in one place. What do you deal in — products, services, or both?",
-    "Got it! Every business needs clean accounting and GST compliance. **TallyPrime** automates all of it. What's the task taking most of your time right now?",
-    "Interesting! Whatever your business, **TallyPrime** simplifies the books. Is it billing, inventory, or GST filing that's giving you the most trouble?",
-    "I'm with you! However you work, we can make the numbers easier — **TallyPrime** for accounting, **TallyDrive** for safe backups. [[Explore All Products|/products]]\n\nWhat does your business sell?",
+    "Fair enough — happy to chat. If a Tally, GST or stock question comes up, I'm right here and can walk you through it.",
+    "Got it! If the accounting side ever gets tedious — billing, GST, reports — tell me which bit and I'll help you sort it out.",
+    "Interesting! I can help with the Tally side whenever you need it, from a quick report to a full setup — no pressure.",
+    "I'm with you! Whenever you want a hand with the numbers, TallyPrime covers the books and TallyDrive keeps the data safe. [[Explore All Products|/products]]",
   ];
 
   const hash = input.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
@@ -358,7 +364,7 @@ export function getTeachingFallbackResponse(userInput: string): string {
     // CHANGE: 2026-11-30 — the old list named menu paths that are not in our verified
     // Tally knowledge ("Help > Troubleshooting > Data Integrity"). Teach only from
     // what the visitor can confirm on screen.
-    [/error|problem|issue|not working|slow|crash|bug|fix/, "An error message alone is not enough to teach the right step — the same words can come from more than one cause. Tell me exactly what it says and whether it appears while the company is opening or after it opens, and I'll teach the matching step. If the company will not open, our team can help: [[AMC Support|/services/amc]]"],
+    [/error|problem|issue|not working|slow|crash|bug|fix/, "An error message alone is not enough to teach the right step — the same words can come from more than one cause. Tell me exactly what it says and whether it appears while the company is opening or after it opens, and I'll teach the matching step. If the company will not open, our experts can help: [[Expert Support|/services/expert-advice]]"],
     [/backup|restore|data|safe/, "To backup in TallyPrime: go to Data > Backup, select your company, choose a destination folder, and confirm. To restore: Data > Restore, select the backup file. I recommend backing up daily. Want to learn about automatic cloud backup with TallyDrive?"],
     [/cloud|remote|access|online|anywhere/, "You can access TallyPrime remotely via AWS Cloud or Windows Cloud Desktop. This lets you work from home, office, or while traveling. Want me to explain how remote access works step by step?"],
     [/e.invoice|einvoicing|irn|qrcode/, "E-Invoicing in TallyPrime:\n\n1. Enable: F11 > GST > Enable E-Invoicing\n2. Set IRN threshold (currently Rs. 5 crore)\n3. While saving invoice, press Ctrl+I for IRN\n4. Tally auto-generates QR code and IRN\n\nWould you like to practice creating an e-invoice?"],
