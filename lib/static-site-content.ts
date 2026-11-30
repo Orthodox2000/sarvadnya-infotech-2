@@ -29,46 +29,48 @@ export type TickerNews = Pick<NewsItem, 'title' | 'description' | 'slug' | 'date
 // CHANGE: 2026-11-30 — three owner-priority headlines lead the ticker: support quality,
 // TallyPrime Server and Tally HRMS. Their slugs are seeded by scripts/seed_news.mjs, so the
 // ticker never points at a dead URL.
+// CHANGE: 2026-11-30 - owner: all ticker headlines now use the question style of the seeded
+// articles, so the snapshot and /news/[slug] show the same question.
 export const STATIC_NEWS: TickerNews[] = [
     {
         slug: 'why-our-tally-support-stands-out',
-        title: 'Best Tally Support: 15-Min Response, 150+ Daily Fixes',
+        title: 'Why Choose Our Tally Support? 15-Min Average Reply, 150+ Daily Fixes',
         date: 'November 30, 2026',
         description: 'Average first response around 15 minutes and 150+ customer queries resolved every day - clear answers from a Tally Certified Partner since 2008.',
     },
     {
         slug: 'tallyprime-server-for-msme-teams',
-        title: 'TallyPrime Server for MSMEs: Concurrent Access Without Downtime',
+        title: 'How to Give Your MSME Team Concurrent Access with TallyPrime Server',
         date: 'November 30, 2026',
         description: 'True concurrent access, zero downtime and hidden data files - installed on a computer you already have. No dedicated physical server needed.',
     },
     {
         slug: 'tally-hrms-software-for-msme',
-        title: 'Tally HRMS Software for MSMEs: PF, Salary Slips and GPS Attendance',
+        title: 'How to Use Tally HRMS for PF, Salary Slips and GPS Attendance',
         date: 'November 30, 2026',
         description: 'PF after 20 employees, automated salary slips from attendance, GPS sales visits and geofenced check-ins - fully integrated with TallyPrime.',
     },
     {
         slug: 'tally-custom-modules-supply-chain',
-        title: 'Tally Custom Modules for Supply Chain: What a TDL Module Can Do',
+        title: 'How Can a Tally TDL Module Help Your Supply Chain?',
         date: 'October 26, 2026',
         description: 'How a Tally TDL module fits around transport, container handling, clearing and forwarding, and warehousing - and when it beats a spreadsheet.',
     },
     {
         slug: 'tallyprime-silver-gold-server-difference',
-        title: 'TallyPrime Silver vs Gold vs Server: Which Edition Fits Your Team?',
+        title: 'Which TallyPrime Edition Fits Your Team: Silver, Gold or Server?',
         date: 'October 26, 2026',
         description: 'TallyPrime Silver, Gold and Server compared: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
     },
     {
         slug: 'tally-prime-rental-vs-perpetual-licence',
-        title: 'TallyPrime Rental vs Perpetual Licence: Which One Should You Buy?',
+        title: 'Which TallyPrime Licence Should You Buy: Rental or Perpetual?',
         date: 'October 26, 2026',
         description: 'Perpetual or rental TallyPrime licence: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
     },
     {
         slug: 'document-management-system-for-tally',
-        title: 'Document Management System in TallyPrime: Find Documents in Seconds',
+        title: 'How to Find Documents in Seconds in TallyPrime',
         date: 'October 23, 2026',
         description: 'Attach, open and email any document inside TallyPrime. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
     },
@@ -80,7 +82,7 @@ export const STATIC_NEWS: TickerNews[] = [
     },
     {
         slug: 'what-is-tally-capital',
-        title: 'What Is TallyCapital? Business Loans for TallyPrime Users Explained',
+        title: 'What Is TallyCapital and How Does It Work for TallyPrime Users?',
         date: 'October 13, 2026',
         description: "Tally Capital, or TallyCapital, is the Tally group's business-loan service for existing Tally customers, applied for in TallyPrime. What approval depends on.",
     },
@@ -98,25 +100,25 @@ export const STATIC_NEWS: TickerNews[] = [
     },
     {
         slug: 'tallyprime-international-licenses',
-        title: 'Using TallyPrime Outside India: International Licenses Explained',
+        title: 'How to Use TallyPrime Outside India with an International License',
         date: 'October 2, 2026',
         description: 'A domestic Indian TallyPrime license is not designed to keep working abroad; a permanent move needs an international edition. Options by region.',
     },
     {
         slug: 'bank-statement-import-tallyprime',
-        title: 'Import a Bank Statement into TallyPrime: Steps and Setup',
+        title: 'How to Import a Bank Statement into TallyPrime',
         date: 'November 28, 2026',
         description: 'Bring a bank statement into TallyPrime, match receipts and payments, and finish reconciliation without typing each line twice.',
     },
     {
         slug: 'excel-to-tally-import-vouchers-masters',
-        title: 'Excel to Tally Import: Move Vouchers and Masters Without Retyping',
+        title: 'How to Import Vouchers and Masters from Excel into TallyPrime',
         date: 'November 28, 2026',
         description: 'Load the masters first, import voucher rows, and validate a small batch before moving a whole spreadsheet into TallyPrime.',
     },
     {
         slug: 'tally-tss-expiry-meaning',
-        title: 'TSS in Tally: What It Means, Why It Expires, and How to Renew',
+        title: 'What Does TSS Expiry Mean in Tally, and How to Renew?',
         date: 'September 5, 2026',
         description: "TSS means Tally Software Services, the yearly subscription that keeps TallyPrime current. What 'TSS has expired' means, and what a renewal restores.",
     },

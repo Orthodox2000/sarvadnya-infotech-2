@@ -11,6 +11,8 @@
 // CHANGE: 2026-11-30 — owner asked to verify the WHOLE seed corpus, not just fixed batches.
 // Every exported seed slug and every STATIC_NEWS ticker slug is now checked live, including
 // today's Server/HRMS posts and the new support article. Still strictly read-only.
+// CHANGE: 2026-11-30 — also compares every LIVE title with the seed (and the ticker snapshot),
+// and updates the two pinned title assertions for the owner's question-style retitle pass.
 import 'dotenv/config';
 import { MongoClient } from 'mongodb';
 import { readFileSync } from 'node:fs';
@@ -60,6 +62,11 @@ try {
   const missingSeedSlugs = seedSlugs.filter((slug) => !liveSeedSlugs.has(slug));
   check('the seed array has unique slugs', new Set(seedSlugs).size === seedSlugs.length, `${seedSlugs.length} entries`);
   check(`all ${seedSlugs.length} seeded article slugs are live`, missingSeedSlugs.length === 0, missingSeedSlugs.join(', '));
+  // CHANGE: 2026-11-30 — owner retitled every headline into question form. Compare the LIVE
+  // title with the seed so a missed seed cannot leave an old statement headline on the site.
+  const seedTitles = new Map(posts.map((p) => [p.slug, p.title]));
+  const staleSeedTitles = seedDocs.filter((d) => seedTitles.get(d.slug) !== d.title).map((d) => d.slug);
+  check(`all ${seedSlugs.length} live article titles match the seed`, staleSeedTitles.length === 0, staleSeedTitles.join(', '));
 
   // The ticker snapshot is committed separately; a stale slug there would render a dead link.
   const staticSrc = readFileSync(new URL('../lib/static-site-content.ts', import.meta.url), 'utf8');
@@ -72,6 +79,11 @@ try {
   check('the ticker snapshot was parsed', tickerSlugs.length > 0, `${tickerSlugs.length} slugs`);
   check('every ticker headline is in the seed array', unseededTickerSlugs.length === 0, unseededTickerSlugs.join(', '));
   check(`all ${tickerSlugs.length} ticker article slugs are live`, missingTickerSlugs.length === 0, missingTickerSlugs.join(', '));
+  // Titles are duplicated in the committed snapshot; a stale one renders a different question
+  // in the ticker than the article page shows. Keep the two in lockstep.
+  const tickerPairs = [...tickerBlock.matchAll(/slug:\s*'([^']+)',\s*\n\s*title:\s*'([^']+)'/g)].map((m) => [m[1], m[2]]);
+  const staleTickerTitles = tickerPairs.filter(([slug, title]) => seedTitles.get(slug) !== title).map(([slug]) => slug);
+  check('all ticker headlines match the seeded headlines', tickerPairs.length === tickerSlugs.length && staleTickerTitles.length === 0, staleTickerTitles.join(', ') || `parsed ${tickerPairs.length}/${tickerSlugs.length}`);
 
   // Named check for the recent owner requests so a future silent deletion is visible at a glance.
   const RECENT_OWNER_POSTS = [
@@ -108,7 +120,7 @@ try {
   // --- pre-existing assertions (unchanged) ---
   check('news collection has >= 19 documents', total >= 19, `total ${total}`);
   check('tallyprime-international-licenses exists', !!exists, exists ? exists.title : 'missing');
-  check('tally-tss-expiry-meaning carries the P1 answer-form title', !!tss && tss.title === 'TSS in Tally: What It Means, Why It Expires, and How to Renew', tss ? tss.title : 'missing');
+  check('tally-tss-expiry-meaning carries the question-form title', !!tss && tss.title === 'What Does TSS Expiry Mean in Tally, and How to Renew?', tss ? tss.title : 'missing');
   check('tally-tss-expiry-meaning has faqs (>= 4)', !!tss && Array.isArray(tss.faqs) && tss.faqs.length >= 4, tss && tss.faqs ? `${tss.faqs.length} faqs` : 'missing');
   check('how-to-check-tss-expiry-date-tallyprime companion post exists', !!howTo, howTo ? howTo.title : 'missing');
 
@@ -139,7 +151,7 @@ try {
   // CHANGE: 2026-10-23 — DMS post rewritten from the owner's brochure copy.
   check(
     'DMS post carries the answer-form title',
-    !!dms && dms.title === 'Document Management System in TallyPrime: Find Documents in Seconds',
+    !!dms && dms.title === 'How to Find Documents in Seconds in TallyPrime',
     dms ? dms.title : 'missing'
   );
   check('DMS post has 7 faqs', !!dms && Array.isArray(dms.faqs) && dms.faqs.length === 7, dms && dms.faqs ? `${dms.faqs.length} faqs` : 'missing');

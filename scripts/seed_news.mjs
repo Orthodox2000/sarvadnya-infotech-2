@@ -36,6 +36,9 @@
 // CHANGE: 2026-11-30 - owner: support article with the supplied figures (average 15-minute
 // first response, 150+ queries resolved daily). Linked from the Expert Advice service and
 // added to the committed ticker snapshot in lib/static-site-content.ts.
+// CHANGE: 2026-11-30 - owner: every live headline is now a question in the "How to Lock Data in
+// TallyPrime" style (How to / What / Why / Which). Only `title` + `seoTitle` changed; slugs,
+// descriptions, tags, FAQs, bodies and dates stay put so URLs and structured data survive.
 //
 // Run:  node scripts/seed_news.mjs   (MONGODB_URI from .env)
 
@@ -129,8 +132,8 @@ If your team is still fixing reports in Excel after Tally exports them, evaluate
     // vague; the change itself (ERP 9 TSS renewal discontinued 16 August 2026) is the hook and
     // is already the article's own first fact.
     slug: 'tally-tss-renewal-2026',
-    title: 'Tally TSS Renewal 2026: ERP 9 Renewals Discontinued, What Now',
-    seoTitle: 'TSS Renewal 2026: ERP 9 Discontinued',
+    title: 'How to Renew Tally TSS in 2026 After ERP 9 Renewals Stopped',
+    seoTitle: 'How to Renew Tally TSS in 2026',
     date: 'August 28, 2026',
     category: 'TSS & Renewals',
     description: 'TSS renewal on Tally.ERP 9 was discontinued from 16 August 2026. What that means for your licence, who gets a free TallyPrime upgrade, and how to renew.',
@@ -290,8 +293,8 @@ Sarvadnya Infotech sits at the intersection - a software company in Navi Mumbai 
     // omitted the two facts a buyer needs most: TallyDrive requires an active TSS, and the
     // cloud copy is retained for 90 days after TSS expires. All figures below are Tally's own.
     slug: 'tallydrive-cloud-backup',
-    title: 'TallyDrive Cloud Backup: Why Every Mumbai and Navi Mumbai Business Needs It',
-    seoTitle: 'TallyDrive Cloud Backup Explained',
+    title: 'Why Do Mumbai Businesses Need TallyDrive Cloud Backup?',
+    seoTitle: 'Why TallyDrive Cloud Backup?',
     date: 'August 24, 2026',
     category: 'Cloud Backup',
     description: 'TallyDrive cloud backup explained - automated offsite backup for TallyPrime 7.0 and later, how restores work, the free storage limits and why TSS status matters.',
@@ -435,8 +438,8 @@ For businesses in Mumbai, Navi Mumbai, CBD Belapur and Vashi, Sarvadnya Infotech
   },
   {
     slug: 'tally-hrms-software',
-    title: 'Tally HRMS Explained: Payroll, Attendance and Leave for SMBs',
-    seoTitle: 'Tally HRMS: Payroll & Attendance',
+    title: 'How to Manage Payroll, Attendance and Leave with Tally HRMS',
+    seoTitle: 'How to Manage Payroll in Tally HRMS',
     date: 'September 4, 2026',
     category: 'HRMS',
     description: 'Tally HRMS for payroll, attendance and leave management - how an HRMS connects to your Tally data and what small and mid-size businesses should look for.',
@@ -468,8 +471,8 @@ Sarvadnya Infotech offers an HRMS solution that covers payroll, attendance and e
     // CHANGE: 2026-11-30 — owner: HRMS is completely integrated in Tally. Every operational
     // claim below is from the owner's brief or the live /hrms page. ASCII-only per house rule.
     slug: 'tally-hrms-software-for-msme',
-    title: 'Tally HRMS Software for MSMEs: PF, Salary Slips and GPS Attendance',
-    seoTitle: 'Tally HRMS Software for MSMEs',
+    title: 'How to Use Tally HRMS for PF, Salary Slips and GPS Attendance',
+    seoTitle: 'How to Use Tally HRMS for MSMEs',
     date: 'November 30, 2026',
     category: 'HRMS',
     description: 'How integrated Tally HRMS software handles PF at 20+ employees, automated salary slips, GPS sales visits and geofenced check-ins for MSMEs.',
@@ -536,8 +539,8 @@ If your team has crossed 20 employees, or if salary slips still depend on an Exc
     // CHANGE: 2026-11-30 — owner: use ONLY facts published on /products/server for this post.
     // No price, no rating and no invented feature. ASCII-only per house rule.
     slug: 'tallyprime-server-for-msme-teams',
-    title: 'TallyPrime Server for MSMEs: Concurrent Access Without Downtime',
-    seoTitle: 'TallyPrime Server for MSME Teams',
+    title: 'How to Give Your MSME Team Concurrent Access with TallyPrime Server',
+    seoTitle: 'How to Share TallyPrime with a Team',
     date: 'November 30, 2026',
     category: 'Tally Prime',
     description: 'How TallyPrime Server gives growing MSME teams true concurrent access, zero downtime, admin control and hidden data files without a dedicated physical server.',
@@ -600,13 +603,13 @@ For small and mid-size businesses, the decision is practical: if your team waits
     // software stops working, which is the exact opposite of what the post promised. Both are
     // now split out explicitly, and the vague "no support for non-urgent issues" and the
     // speculative "before a price change" line are gone.
-    title: 'TSS in Tally: What It Means, Why It Expires, and How to Renew',
+    title: 'What Does TSS Expiry Mean in Tally, and How to Renew?',
     // CHANGE: 2026-11-03 — GSC 28d: 741 impressions, 1 click (0.13%), position 5.77. The cluster
     // is "tss expired in tally means" (53), "tss expired in tally" (25), "tss has expired in
     // tally" (13), "tss meaning in tally" (9), plus 53 impressions on "tss full form" variants -
     // and "TSS in Tally: Meaning & Renewal" matched almost none of it. The question people
     // actually type now leads the title; the description answers it in the first line.
-    seoTitle: 'TSS Expired in Tally? What It Means',
+    seoTitle: 'What Does TSS Expiry Mean?',
     date: 'September 5, 2026',
     category: 'TSS & Renewals',
     description: "TSS means Tally Software Services, the yearly subscription that keeps TallyPrime current. What 'TSS has expired' means, and what a renewal restores.",
@@ -755,8 +758,8 @@ Sarvadnya Infotech renews TSS for businesses anywhere in India. Share your licen
     // zero-click news page after the shortcuts lesson. "Work Anywhere" is a tagline; the query
     // is the product phrase plus an intent (how / cost), so the title now carries both.
     slug: 'tally-cloud-access',
-    title: 'Tally Cloud Access: Work on Your Tally from Anywhere, Securely',
-    seoTitle: 'Tally Cloud Access: How It Works & Costs',
+    title: 'How to Access Your Tally from Anywhere with Tally Cloud',
+    seoTitle: 'How to Access Tally in the Cloud',
     date: 'September 2, 2026',
     category: 'Cloud',
     description: 'Tally cloud access: run Tally Prime or ERP 9 on a hosted server, work from any device with daily backups. What it includes, what it costs, who needs it.',
@@ -832,8 +835,8 @@ Sarvadnya Infotech is a Tally certified partner and IT company based in Belapur,
     // phrase ("TallyPrime" one word, "Licences" as a bare trailing noun). The description was
     // also 165 chars, so the reason to click was cut mid-sentence.
     slug: 'tallyprime-international-licenses',
-    title: 'Using TallyPrime Outside India: International Licenses Explained',
-    seoTitle: 'Tally International License: Working Outside India',
+    title: 'How to Use TallyPrime Outside India with an International License',
+    seoTitle: 'How to Use TallyPrime Abroad',
     date: 'October 2, 2026',
     category: 'Tally Prime',
     description: 'A domestic Indian TallyPrime license is not designed to keep working abroad; a permanent move needs an international edition. Options by region.',
@@ -868,7 +871,7 @@ See the TallyPrime license options on our products page, or contact Sarvadnya In
     // curly apostrophe, which the seed file's ASCII-only rule forbids).
     slug: 'how-to-renew-tally-tss-offline',
     title: 'How to Renew Tally TSS Offline: Steps, Requirements & When to Contact Us',
-    seoTitle: 'Renew Tally TSS Offline: Steps',
+    seoTitle: 'How to Renew Tally TSS Offline',
     date: 'October 22, 2026',
     category: 'Tally Prime',
     description: 'Guide to renewing Tally Software Services (TSS) offline when online renewal is not possible - the process, the serial number you need, and how a Tally partner can help.',
@@ -1087,8 +1090,8 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // spellings are searched - "tally capital" (35+19+9) and "tallycapital" (15) - and the old
     // title carried only the one-word form, which reads as a brand name and not as an answer.
     slug: 'what-is-tally-capital',
-    title: 'What Is TallyCapital? Business Loans for TallyPrime Users Explained',
-    seoTitle: 'Tally Capital (TallyCapital): What It Is',
+    title: 'What Is TallyCapital and How Does It Work for TallyPrime Users?',
+    seoTitle: 'What Is TallyCapital?',
     date: 'October 13, 2026',
     category: 'Business Finance',
     description: "Tally Capital, or TallyCapital, is the Tally group's business-loan service for existing Tally customers, applied for in TallyPrime. What approval depends on.",
@@ -1137,8 +1140,8 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. If 
   },
   {
     slug: 'document-management-system-for-tally',
-    title: 'Document Management System in TallyPrime: Find Documents in Seconds',
-    seoTitle: 'Document Management in TallyPrime',
+    title: 'How to Find Documents in Seconds in TallyPrime',
+    seoTitle: 'How to Find Documents in TallyPrime',
     date: 'October 23, 2026',
     category: 'Tally Add-ons',
     description: 'Attach, open and email any document inside TallyPrime. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
@@ -1244,8 +1247,8 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
   // next.config.js, so nothing already indexed turns into a 404.
   {
     slug: 'tally-prime-rental-vs-perpetual-licence',
-    title: 'TallyPrime Rental vs Perpetual Licence: Which One Should You Buy?',
-    seoTitle: 'TallyPrime Rental vs Perpetual',
+    title: 'Which TallyPrime Licence Should You Buy: Rental or Perpetual?',
+    seoTitle: 'Rental or Perpetual TallyPrime?',
     date: 'October 26, 2026',
     category: 'Tally Prime',
     description: 'Perpetual or rental TallyPrime licence: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
@@ -1303,8 +1306,8 @@ Sarvadnya Infotech handles TallyPrime licence purchases, TSS renewals and editio
   },
   {
     slug: 'tallyprime-silver-gold-server-difference',
-    title: 'TallyPrime Silver vs Gold vs Server: Which Edition Fits Your Team?',
-    seoTitle: 'TallyPrime Silver, Gold, Server',
+    title: 'Which TallyPrime Edition Fits Your Team: Silver, Gold or Server?',
+    seoTitle: 'Which TallyPrime Edition Fits You?',
     date: 'October 26, 2026',
     category: 'Tally Prime',
     description: 'TallyPrime Silver, Gold and Server compared: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
@@ -1359,8 +1362,8 @@ Sarvadnya Infotech sells and supports all three TallyPrime editions from CBD Bel
   },
   {
     slug: 'tally-custom-modules-supply-chain',
-    title: 'Tally Custom Modules for Supply Chain: What a TDL Module Can Do',
-    seoTitle: 'Tally TDL Modules for Supply Chain',
+    title: 'How Can a Tally TDL Module Help Your Supply Chain?',
+    seoTitle: 'How Does a TDL Module Help Supply Chain?',
     date: 'October 26, 2026',
     category: 'Tally Add-Ons',
     description: 'How a Tally TDL module fits around transport, container handling, clearing and forwarding, and warehousing - and when it beats a spreadsheet.',
@@ -1430,8 +1433,8 @@ Sarvadnya Infotech builds and supports Tally TDL modules from CBD Belapur, Navi 
   // no dedicated server and no extra cloud space, PDF/Excel/Word/images supported.
   {
     slug: 'audit-preparation-checklist-small-business',
-    title: 'Audit Preparation Checklist for Small Businesses: Keep Every Proof Ready',
-    seoTitle: 'Audit Preparation Checklist',
+    title: 'How Should Small Businesses Prepare for an Audit?',
+    seoTitle: 'How to Prepare for a Small-Business Audit',
     date: 'November 17, 2026',
     category: 'Tally Add-ons',
     description: 'A practical audit preparation checklist: the documents an auditor asks for, how to file them through the year, and how to reach any proof in a click.',
@@ -1534,8 +1537,8 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
   },
   {
     slug: 'attach-documents-in-tallyprime',
-    title: 'Attach Documents in TallyPrime Without Extra Server or Disk Space',
-    seoTitle: 'Attach Documents in TallyPrime',
+    title: 'How to Attach Documents in TallyPrime Without Extra Server or Disk Space',
+    seoTitle: 'How to Attach Documents in TallyPrime',
     date: 'November 17, 2026',
     category: 'Tally Add-ons',
     description: 'Attach bills, challans and certificates to any TallyPrime voucher. Tally stores only the link, the file stays in your own folder - no server, no cloud space.',
@@ -1644,8 +1647,8 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
   },
   {
     slug: 'audit-document-struggles-and-solutions',
-    title: 'Seven Document Struggles That Slow Down Every Audit, and How to Fix Them',
-    seoTitle: 'Seven Audit Document Struggles',
+    title: 'How to Fix Seven Document Problems That Slow Down Every Audit',
+    seoTitle: 'How to Fix Audit Document Problems',
     date: 'November 17, 2026',
     category: 'Tally Add-ons',
     description: 'Late bills, missing challans, phone scans and a folder nobody can search. Seven document problems that stretch an audit, with the practical fix for each.',
@@ -1745,8 +1748,8 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // CHANGE: 2026-11-28 — new task-based post for the bank-import query cluster. Links to the
     // existing shop deep link; no tool page is invented. ASCII-only per house rule.
     slug: 'bank-statement-import-tallyprime',
-    title: 'Import a Bank Statement into TallyPrime: Steps and Setup',
-    seoTitle: 'Import Bank Statement in TallyPrime',
+    title: 'How to Import a Bank Statement into TallyPrime',
+    seoTitle: 'How to Import Bank Statements in TallyPrime',
     date: 'November 28, 2026',
     category: 'How To',
     description: 'Bring a bank statement into TallyPrime, match receipts and payments, and finish the reconciliation without typing each line twice.',
@@ -1799,8 +1802,8 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // CHANGE: 2026-11-28 — new task-based post for the Excel-to-Tally query cluster. Links to the
     // existing grouped shop view; no second catalogue is declared here. ASCII-only.
     slug: 'excel-to-tally-import-vouchers-masters',
-    title: 'Excel to Tally Import: Move Vouchers and Masters Without Retyping',
-    seoTitle: 'Excel to Tally Import: Step Guide',
+    title: 'How to Import Vouchers and Masters from Excel into TallyPrime',
+    seoTitle: 'How to Import Excel into TallyPrime',
     date: 'November 28, 2026',
     category: 'How To',
     description: 'A practical guide to Excel to Tally import: which masters to load first, how voucher rows become entries, and where the ready-made importers live.',
@@ -1845,8 +1848,8 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // CHANGE: 2026-11-30 — owner-supplied support figures: average first response around
     // 15 minutes and 150+ queries resolved daily. No invented tool, SLA tier or statistic.
     slug: 'why-our-tally-support-stands-out',
-    title: 'Best Tally Support: 15-Min Response, 150+ Daily Fixes',
-    seoTitle: 'Tally Support: 15-Min Response',
+    title: 'Why Choose Our Tally Support? 15-Min Average Reply, 150+ Daily Fixes',
+    seoTitle: 'Why Choose Our Tally Support?',
     date: 'November 30, 2026',
     category: 'Support',
     description: 'What our Tally support looks like in practice: around 15 minutes to a first response and more than 150 queries resolved every day.',
