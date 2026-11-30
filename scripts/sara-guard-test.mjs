@@ -538,6 +538,46 @@ test('the renderer draws a <kbd> badge and the prompt forbids the pattern', () =
   );
 });
 
+// ─── 11. Unknown-error factual safety (2026-11-30 incident) ─────────────────
+// WHY: the live "mav error on company load" answer invented an error-code
+// expansion, menu paths and TSS steps. The prompt already forbade all of it;
+// only a deterministic gate makes "never push our wrong information" real.
+console.log('🛡️ Unknown-error factual safety');
+const INVENTED_MAV_REPLY = `**Why the "MAV" error appears**
+
+The "MAV" (Maximum Allowed Value) message usually means Tally can't read the company file correctly.
+
+1. Restart TallyPrime
+2. Open a backup - File > Open > Choose backup file
+3. Verify your licence - Gateway of Tally > Alt+R (TSS Renewal)
+
+[[AMC (Annual Maintenance Contract)|/services/amc]]`;
+
+test('an invented error diagnosis is replaced, not published', () => {
+  const out = applyConsultantGuard(INVENTED_MAV_REPLY, 'it shows mav error on compay load, hwo to fix');
+  assertEqual(out.action, 'factual-safety', 'action');
+  assert(!/Maximum Allowed Value|Alt\+R|Choose backup file/i.test(out.reply), 'invented fact survived');
+  assert(out.reply.includes('What exactly does it say'), 'no request for the exact message');
+  assert(out.reply.includes('/services/amc'), 'AMC button missing');
+});
+
+test('an ordinary error answer without invented causes is left alone', () => {
+  const out = applyConsultantGuard(
+    'Open the company list and tell me what you see: [[Browse Tutorials|/tutorials]]',
+    'tally is showing an error'
+  );
+  assertEqual(out.action, 'none', 'correct error answer was replaced');
+});
+
+test('a genuine TSS question keeps its TSS answer', () => {
+  const out = applyConsultantGuard(
+    'Renew from F1 (Help) > Settings > License > Manage License, then F9. [[Renew TSS|/services/tss]]',
+    'my tss expired, how do i renew'
+  );
+  assertEqual(out.action, 'none', 'genuine TSS answer was replaced');
+  assert(out.reply.includes('/services/tss'), 'TSS button lost');
+});
+
 // ---------------------------------------------------------------------------
 console.log(`\n${failed === 0 ? '✅' : '❌'} Sara guard: ${passed} passed, ${failed} failed\n`);
 if (failed > 0) process.exit(1);

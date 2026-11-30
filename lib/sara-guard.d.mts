@@ -41,6 +41,7 @@ export function buildDiscountReply(query?: string): string;
 export type ConsultantGuardAction =
   | 'none'
   | 'blocked-code'
+  | 'factual-safety'
   | 'added-discovery'
   | 'soft-length-nudge'
   | 'pricing-redirect'
