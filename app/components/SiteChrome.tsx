@@ -188,9 +188,14 @@ export default function SiteChrome() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<Section | null>(null);
   const [menuQuery, setMenuQuery] = useState('');
-  // CHANGE: 2026-11-30 — hover intent. The centred panel is narrower than the header, so
-  // travelling diagonally from the right-hand "About Us" trigger could leave the header
-  // before reaching the panel; the old immediate onMouseLeave wiped the panel mid-journey.
+  // CHANGE: 2026-11-30 — the mega panel opens UNDER the hovered nav option, not in the
+  // middle of the header. Measure the trigger against the header and clamp the left edge
+  // so right-hand items (About Us) never push the panel past the viewport (no h-overflow).
+  const headerRef = useRef<HTMLElement | null>(null);
+  const navItemRefs = useRef<Record<string, HTMLLIElement | null>>({});
+  const [panelLeft, setPanelLeft] = useState(0);
+  // CHANGE: 2026-11-30 — hover intent. The old immediate onMouseLeave wiped the panel
+  // mid-journey when the pointer crossed the gap between trigger and panel.
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancelPanelClose = () => {
     if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
@@ -198,6 +203,21 @@ export default function SiteChrome() {
   const schedulePanelClose = () => {
     cancelPanelClose();
     closeTimer.current = setTimeout(() => { setActiveSection(null); setMenuQuery(''); }, 180);
+  };
+  const openSection = (section: Section) => {
+    cancelPanelClose();
+    setActiveSection(section);
+    setMenuQuery('');
+    const header = headerRef.current;
+    const trigger = navItemRefs.current[section.label];
+    if (!header || !trigger) return;
+    const headerBox = header.getBoundingClientRect();
+    const triggerBox = trigger.getBoundingClientRect();
+    const ratio = section.label === 'Services' || section.label === 'About Us' ? 0.5 : 0.6;
+    const panelWidth = headerBox.width * ratio;
+    const maxLeft = Math.max(0, headerBox.width - panelWidth);
+    // Align the panel's left edge with the option, then clamp inside the header.
+    setPanelLeft(Math.min(Math.max(triggerBox.left - headerBox.left, 0), maxLeft));
   };
   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
 
@@ -242,6 +262,7 @@ export default function SiteChrome() {
 
   return (
     <header
+      ref={headerRef}
       className="site-chrome relative w-full border-b border-slate-200/80 text-slate-900 shadow-sm"
       style={{ backgroundColor: '#FFFFFF', backgroundImage: 'linear-gradient(90deg, rgba(254,254,252,1) 0%, rgba(251,250,246,1) 53%, rgba(248,247,240,1) 100%)' }}
       aria-label="Site chrome"
@@ -323,9 +344,10 @@ export default function SiteChrome() {
                 return (
                   <li
                     key={section.label}
+                    ref={(node) => { navItemRefs.current[section.label] = node; }}
                     className="shrink-0"
-                    onMouseEnter={() => { cancelPanelClose(); setActiveSection(section); setMenuQuery(''); }}
-                    onFocus={() => { cancelPanelClose(); setActiveSection(section); setMenuQuery(''); }}
+                    onMouseEnter={() => openSection(section)}
+                    onFocus={() => openSection(section)}
                   >
                     <button type="button" aria-expanded={isActive} className={`nav-link-underline flex cursor-pointer items-center gap-0.5 py-2 text-[12px] font-bold tracking-tight transition-colors xl:gap-1 xl:text-[14px] ${isActive ? 'text-[#006569]' : 'text-slate-700 hover:text-[#006569]'}`}>
                       <span>{section.label}</span>
@@ -360,12 +382,15 @@ export default function SiteChrome() {
         </div>
       </div>
 
-      {/* ONE mega panel for the hovered category. Rounded bottom + border match the live Productbar. */}
+      {/* CHANGE: 2026-11-30 — ONE mega panel, anchored below the hovered option rather than
+          centred in the header. Left is measured/clamped in openSection(); no translate-X so
+          the dropdown-enter translateY animation still runs. */}
       {activeSection && (
         <div
           data-hover-panel
           onMouseEnter={cancelPanelClose}
-          className={`dropdown-enter absolute left-1/2 top-full z-40 ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} -translate-x-1/2 overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl`}
+          style={{ left: panelLeft }}
+          className={`dropdown-enter absolute top-full z-40 ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl`}
         >
           <div className="mx-auto max-w-[1400px] px-4 py-3 sm:px-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-2.5">
