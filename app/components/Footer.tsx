@@ -36,7 +36,8 @@ export default function Footer({ settings: initialSettings }: { settings?: SiteS
     // The homepage still passes the same snapshot explicitly; other pages fall back to it.
 
     const supportPhone = settings?.support_phone || process.env.NEXT_PUBLIC_SUPPORT_PHONE || "9821309060";
-    const whatsappPhone = settings?.whatsapp_phone || supportPhone;
+    // CHANGE: 2026-11-30 — WhatsApp is its own official number, never the support mobile.
+    const whatsappPhone = settings?.whatsapp_phone || "9321028664";
     const supportEmail = settings?.support_email || process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "info@sarvadnyainfotech.com";
     const officeAddress = settings?.office_address || process.env.NEXT_PUBLIC_OFFICE_ADDRESS || "Belapur";
     const mapUrl = settings?.map_iframe_url || process.env.NEXT_PUBLIC_MAP_IFRAME_URL || "";
@@ -87,8 +88,8 @@ export default function Footer({ settings: initialSettings }: { settings?: SiteS
 
     const doMoreWithTally = [
         { name: 'Tally Cloud Access', href: '/cloud/tallycloudaccess' },
-        { name: 'TallyDrive Backup', href: '/products/tallydrive' },
-        { name: 'Backup for Tally', href: '/cloud/backup-for-tally' },
+        { name: 'I Have U for TallyPrime', href: '/products/tallydrive' },
+        { name: 'I Have U Cloud Backup', href: '/cloud/backup-for-tally' },
         { name: 'HRMS Solution', href: '/hrms' },
         { name: 'TallyCapital', href: '/products/tallycapital' },
     ];

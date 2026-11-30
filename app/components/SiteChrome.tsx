@@ -92,14 +92,13 @@ const NAV_SECTIONS: Section[] = [
     { heading: 'Do More with Tally', items: [
       ...menuItemsById(['tp-do-more']).map((item): Item => ({ ...item, label: 'All Do More Solutions' })),
       ...menuItemsById(['tp-cloud']),
-      // CHANGE: 2026-11-30 — owner rebranded "TallyDrive Backup" as "Cloud Backup Solution".
-      // It points at the full-system incremental cloud backup page, not the TallyDrive page;
-      // the old "Backup for TallyPrime" duplicate is gone. Internal note: Pranit sir has the
-      // pricing details — deliberately not published as a promise.
+      // CHANGE: 2026-11-30 — owner rebranded the backup product as "I Have U". The menu
+      // label stays "Cloud Backup Solution"; it opens the full-system incremental backup
+      // page (AES-256 encrypted, including local files). No price promise in public copy.
       ...menuItemsById(['tp-backup']).map((item): Item => ({
         ...item,
         label: 'Cloud Backup Solution',
-        desc: 'Incremental backup of your entire computer system, from as little as 10 GB at a very reasonable cost.',
+        desc: 'AES-256 encrypted backup of your whole computer - Tally data, documents and local files - with instant 1-click restore.',
       })),
       ...menuItemsById(['tp-capital', 'p-mobile', 'p-crm']).map((item): Item =>
         item.label === 'CRM Solution' ? { ...item, label: 'CRM Implementation' } : item),

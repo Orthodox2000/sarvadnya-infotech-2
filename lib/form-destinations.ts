@@ -13,7 +13,7 @@ export type FormDestination = {
 export const DESTINATION_CATEGORIES: { key: DestinationCategory; label: string; description: string }[] = [
   { key: 'products', label: 'Products Enquiries', description: 'TallyPrime products, licensing & related page forms.' },
   { key: 'services', label: 'Services Enquiries', description: 'TSS, TDL, AMC, training and other service page forms.' },
-  { key: 'cloud', label: 'Cloud Enquiries', description: 'AWS / Windows / Backup for Tally / Tally Cloud Access page forms.' },
+  { key: 'cloud', label: 'Cloud Enquiries', description: 'AWS / Windows / I Have U Cloud Backup / Tally Cloud Access page forms.' },
   { key: 'modules', label: 'Modules Enquiries', description: 'Custom Tally modules page forms.' },
   { key: 'addons', label: 'Addons Enquiries', description: 'Tally TDL add-on requirement submissions from /addons.' },
   { key: 'others', label: 'Other Pages', description: 'Home, demo, HRMS, contact and any other form pages.' },
@@ -25,7 +25,7 @@ export const FORM_DESTINATIONS: FormDestination[] = [
   { key: 'silver', label: 'TallyPrime Silver', paths: ['/products/silver'], category: 'products' },
   { key: 'gold', label: 'TallyPrime Gold', paths: ['/products/gold'], category: 'products' },
   { key: 'server', label: 'Tally Server', paths: ['/products/server'], category: 'products' },
-  { key: 'tallydrive', label: 'TallyDrive', paths: ['/products/tallydrive'], category: 'products' },
+  { key: 'tallydrive', label: 'I Have U for TallyPrime', paths: ['/products/tallydrive'], category: 'products' },
   { key: 'tallycapital', label: 'TallyCapital', paths: ['/products/tallycapital'], category: 'products' },
 
   // Services
@@ -42,7 +42,7 @@ export const FORM_DESTINATIONS: FormDestination[] = [
   { key: 'cloud', label: 'Cloud Hub', paths: ['/cloud'], category: 'cloud' },
   { key: 'aws', label: 'AWS Cloud', paths: ['/cloud/aws'], category: 'cloud' },
   { key: 'windows', label: 'Windows Cloud', paths: ['/cloud/windows'], category: 'cloud' },
-  { key: 'backup-for-tally', label: 'Backup for Tally', paths: ['/cloud/backup-for-tally'], category: 'cloud' },
+  { key: 'backup-for-tally', label: 'I Have U Cloud Backup', paths: ['/cloud/backup-for-tally'], category: 'cloud' },
   { key: 'tallycloudaccess', label: 'Tally Cloud Access', paths: ['/cloud/tallycloudaccess'], category: 'cloud' },
 
   // Modules

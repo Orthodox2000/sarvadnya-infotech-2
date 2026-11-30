@@ -258,7 +258,7 @@ export default function CartDrawer() {
               </svg>
             </span>
             <p className="mt-3 text-sm font-bold text-slate-800">Your cart is empty</p>
-            <p className="mt-1 text-xs text-slate-500">TallyPrime licences, TSS renewals and TallyDrive storage can all be added here.</p>
+            <p className="mt-1 text-xs text-slate-500">TallyPrime licences, TSS renewals and I Have U backup storage can all be added here.</p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <Link href="/products/silver" onClick={closeDrawer} className="rounded-lg border border-[#006569] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#006569] hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]">
                 TallyPrime Silver
@@ -270,7 +270,7 @@ export default function CartDrawer() {
                 Renew TSS
               </Link>
               <Link href="/products/tallydrive" onClick={closeDrawer} className="rounded-lg border border-[#006569] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#006569] hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]">
-                TallyDrive
+                I Have U
               </Link>
             </div>
           </div>

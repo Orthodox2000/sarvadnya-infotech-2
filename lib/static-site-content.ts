@@ -174,8 +174,8 @@ export const STATIC_HOME_FAQ: { question: string; answer: string; category: stri
         category: 'Products',
     },
     {
-        question: 'What is TallyDrive and how does it help my business?',
-        answer: 'TallyDrive is our automated cloud backup solution that continuously backs up your Tally data to secure cloud storage. It ensures zero data loss, provides instant recovery options, and allows you to access your data from anywhere. It runs silently in the background without disrupting your work.',
+        question: 'What is I Have U cloud backup and how does it help my business?',
+        answer: 'I Have U is our automated cloud backup solution. It backs up your entire computer - Tally company data, documents and other local files - to AES-256 encrypted cloud storage, with instant 1-click restore. It runs quietly in the background without disrupting your work.',
         category: 'Products',
     },
     {
@@ -215,7 +215,7 @@ export const STATIC_HOME_FAQ: { question: string; answer: string; category: stri
     },
     {
         question: 'Can you help with Tally cloud hosting and setup?',
-        answer: 'Absolutely. We offer Tally on Cloud solutions including AWS-hosted Tally, Windows Tally Cloud, and Backup for Tally cloud backup. We handle the complete setup, security configuration, user management, and provide 24/7 access to your Tally data from any device, anywhere.',
+        answer: 'Absolutely. We offer Tally on Cloud solutions including AWS-hosted Tally, Windows Tally Cloud, and I Have U encrypted cloud backup. We handle the complete setup, security configuration, user management, and provide 24/7 access to your Tally data from any device, anywhere.',
         category: 'Services',
     },
     {

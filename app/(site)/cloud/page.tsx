@@ -30,7 +30,7 @@ const cards = [
     ],
   },
   {
-    name: 'Backup for Tally',
+    name: 'I Have U Cloud Backup',
     icon: (
       <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/20">
         <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
@@ -38,14 +38,14 @@ const cards = [
     ),
     link: '/cloud/backup-for-tally',
     features: [
-      'A silent, automatic safety net that backs up your Tally data every single day.',
-      'Perfect for owners who want to stop worrying about computer crashes, hardware theft, or ransomware.',
+      'An encrypted safety net for your whole computer - Tally data, documents and local files.',
+      'AES-256 encrypted in transit and at rest, with 1-click restore after a crash, theft or ransomware.'
     ],
     tags: [
       { label: '100% AUTOMATIC', color: 'blue' },
       { label: 'RANSOMWARE PROOF', color: 'green' },
       { label: '1-CLICK RESTORE', color: 'purple' },
-      { label: 'SECURE VAULT', color: 'yellow' },
+      { label: 'AES-256 ENCRYPTED', color: 'yellow' },
     ],
   },
 ];
@@ -259,10 +259,10 @@ export default function CloudPage() {
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
               Secure Your Data with <br />
-              <span className="text-[#006569]">Backup for Tally</span>
+              <span className="text-[#006569]">I Have U Cloud Backup</span>
             </h2>
             <p className="text-slate-600 text-lg leading-relaxed mb-8 font-medium max-w-2xl">
-              Backup for Tally provides secure cloud storage for TallyPrime company backups. It stores backups online, helps protect against local system failures, and supports automatic scheduling.
+              I Have U backs up your entire computer - Tally company data plus local files, documents and photos - to an AES-256 encrypted cloud vault. Automatic scheduling, centralized management and 1-click restore.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -315,7 +315,7 @@ export default function CloudPage() {
             </div>
 
             <button
-              onClick={() => openModal('callback', 'Backup for Tally')}
+              onClick={() => openModal('callback', 'I Have U Cloud Backup')}
               className="mt-8 w-full py-4 bg-[#006569] text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-[#045A57] transition-all shadow-lg"
             >
               Consult Backup Strategy

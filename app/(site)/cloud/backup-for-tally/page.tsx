@@ -8,13 +8,16 @@ import UnifiedContactModal, { FormType } from '../../../components/UnifiedContac
 const BRAND_PRIMARY = '#006569';
 const BRAND_SECONDARY = '#045A57';
 
+// CHANGE: 2026-11-30 — owner rebranded this as "I Have U" and widened the scope:
+// it backs up the WHOLE computer (Tally data + local files), not just TallyPrime.
+// Encryption is the lead promise (AES-256 in transit and at rest); no price copy.
 const features = [
-  { title: 'Automated Backup & Scheduling', desc: 'Set customizable backup schedules — daily, weekly, or monthly. Backups run automatically in the background with zero manual intervention, using incremental technology to capture only changed data.' },
-  { title: 'Centralized Management Portal', desc: 'A single dashboard to monitor and manage backup status across all your systems. View storage usage, version history, and receive alerts — all in one place.' },
-  { title: 'Instant 1-Click Recovery', desc: 'Access backups from anywhere with an internet connection. Restore files, folders, or full systems with a single click — even from a different device type.' },
-  { title: 'Enterprise-Grade Security', desc: 'Data is encrypted with AES-256 both in transit and at rest. Role-based access control (RBAC) and multi-factor authentication (MFA) ensure only authorized users can access your data.' },
-  { title: 'Scalable Storage', desc: 'Storage capacity expands as your business grows. Global storage regions provide geographic redundancy, so your data is always safe and accessible.' },
-  { title: 'Disaster Recovery & Business Continuity', desc: 'Fast system recovery after hardware failure, ransomware, or natural disaster. Maintain business continuity for your critical accounting systems with minimal downtime.' },
+  { title: 'Everything, Not Just Tally', desc: 'Protect your whole computer — Tally company data, invoices and reports alongside local files, documents, photos and application data. One backup covers the system you actually work on.' },
+  { title: 'Automated Incremental Backup', desc: 'Set daily, weekly, or monthly schedules and let backups run quietly in the background. Incremental technology saves only changed data after the first copy, so it stays fast and light on bandwidth.' },
+  { title: 'AES-256 Encryption', desc: 'Your data is encrypted with AES-256 both in transit and at rest. Role-based access control (RBAC) and multi-factor authentication (MFA) decide who can reach it — not just anyone with the link.' },
+  { title: 'Centralized Management Portal', desc: 'A single dashboard to monitor backup status across all your systems. View storage usage, version history and alerts in one place, from any browser.' },
+  { title: 'Instant 1-Click Recovery', desc: 'Restore a file, a folder or a full system with a single click — even onto a different device. Clean copies are held off the local machine, away from ransomware and hardware failure.' },
+  { title: 'Disaster Recovery & Continuity', desc: 'Get back to work after a crash, theft, ransomware or monsoon power event. Critical accounting systems and ordinary local files are recovered together, with minimal downtime.' },
 ];
 
 const faqs = [
@@ -23,8 +26,12 @@ const faqs = [
     a: 'No! You set it up once with your preferred schedule — daily, weekly, or monthly — and backups run automatically in the background without disturbing your work.',
   },
   {
+    q: 'Does it back up my local files too, or only Tally data?',
+    a: 'Both. I Have U protects the entire computer — your Tally company data, invoices and reports, plus local files, documents, photos and application data. You are not left choosing which folder is important.',
+  },
+  {
     q: 'Is my data really safe from hackers or viruses?',
-    a: 'Absolutely. Your data is encrypted with AES-256 both in transit and at rest. Role-based access control (RBAC) and multi-factor authentication (MFA) add extra layers of security. Backup data is stored in a secure cloud vault, completely isolated from local ransomware and viruses.',
+    a: 'Encryption is the foundation: AES-256 in transit and at rest, so copied data is unreadable without the right credentials. Role-based access control (RBAC) and multi-factor authentication (MFA) add further layers, and the cloud vault is isolated from local ransomware and viruses. It is an encrypted-backup approach comparable to what you would expect from solutions like NoSky.',
   },
   {
     q: 'Will this slow down my internet or my computer while I work?',
@@ -52,18 +59,17 @@ const navSections = [
   { id: 'overview', label: 'Product Information' },
   { id: 'features', label: 'Features' },
   { id: 'faqs', label: 'FAQ' },
-  { id: 'pricing', label: 'Pricing' },
+  { id: 'contact', label: 'Talk to Us' },
 ];
 
 export default function BackupForTallyPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalType, setModalType] = useState<FormType>('quote');
-  const [modalService, setModalService] = useState('Backup for TallyPrime');
+  const [modalService, setModalService] = useState('I Have U Cloud Backup');
   const [modalDetails, setModalDetails] = useState('');
   const [activeNav, setActiveNav] = useState('overview');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [stickyNav, setStickyNav] = useState(false);
-  const [showPricing, setShowPricing] = useState(false);
   const [formName, setFormName] = useState('');
   const [formEmail, setFormEmail] = useState('');
   const [formPhone, setFormPhone] = useState('');
@@ -76,7 +82,7 @@ export default function BackupForTallyPage() {
   const [inquiryStatus, setInquiryStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
-  const openModal = (type: FormType, service = 'Backup for TallyPrime', details = '') => {
+  const openModal = (type: FormType, service = 'I Have U Cloud Backup', details = '') => {
     setModalType(type);
     setModalService(service);
     setModalDetails(details);
@@ -99,7 +105,7 @@ export default function BackupForTallyPage() {
           name: inquiryName,
           email: inquiryContact,
           contact: inquiryContact,
-          service: 'Backup for TallyPrime',
+          service: 'I Have U Cloud Backup',
           formType: 'inquiry',
           description: inquiryMsg,
         }),
@@ -132,9 +138,9 @@ export default function BackupForTallyPage() {
           name: formName,
           email: formEmail,
           contact: formPhone,
-          service: 'Backup for TallyPrime',
+          service: 'I Have U Cloud Backup',
           formType: 'callback',
-          description: 'Requesting a call back for Backup for TallyPrime pricing.',
+          description: 'Requesting a call back about I Have U cloud backup.',
         }),
       });
       if (!res.ok) throw new Error('Submission failed');
@@ -187,7 +193,7 @@ export default function BackupForTallyPage() {
               <li className="text-slate-300 mx-0.5">/</li>
               <li><Link href="/cloud" className="hover:text-[#006569] transition-colors">Cloud</Link></li>
               <li className="text-slate-300 mx-0.5">/</li>
-              <li className="text-slate-800 font-semibold">Backup for Tally</li>
+              <li className="text-slate-800 font-semibold">I Have U Cloud Backup</li>
             </ul>
           </div>
         </div>
@@ -199,13 +205,13 @@ export default function BackupForTallyPage() {
           <div className="flex items-start gap-5">
             {/* Logo */}
             <div className="w-18 h-18 shrink-0 rounded-xl border border-slate-200 bg-white flex items-center justify-center shadow-sm p-2.5">
-              <Image src="/backup-logo.png" alt="Backup for TallyPrime" width={48} height={48} className="object-contain" />
+              <Image src="/backup-logo.png" alt="I Have U Cloud Backup" width={48} height={48} className="object-contain" />
             </div>
 
             {/* Info */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center flex-wrap gap-x-3 gap-y-1">
-                <h1 className="text-xl md:text-2xl font-bold text-slate-900">Backup for Tally</h1>
+                <h1 className="text-xl md:text-2xl font-bold text-slate-900">I Have U Cloud Backup</h1>
                 <span
                   className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider border"
                   style={{
@@ -215,29 +221,29 @@ export default function BackupForTallyPage() {
                   }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: BRAND_PRIMARY }} />
-                  Bulletproof Data Protection
+                  AES-256 Encrypted
                 </span>
               </div>
               <p className="text-[13px] text-slate-500 mt-1.5 leading-relaxed max-w-3xl">
-                A secure, scalable cloud backup and disaster recovery solution for TallyPrime. Automated backups, centralized management, and instant 1-Click restore — protecting your business data against crashes, theft, and ransomware.
+                I Have U backs up your entire computer — Tally company data, documents and local files — to an AES-256 encrypted cloud vault. Automated scheduling, centralized management and instant 1-Click restore protect you against crashes, theft and ransomware.
               </p>
             </div>
 
             {/* Action Buttons */}
             <div className="hidden md:flex flex-col gap-2 shrink-0">
               <button
-                onClick={() => openModal('demo', 'Backup for TallyPrime')}
+                onClick={() => openModal('demo', 'I Have U Cloud Backup')}
                 className="px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:scale-[1.02]"
                 style={{ backgroundColor: BRAND_PRIMARY }}
               >
                 Get Now
               </button>
               <button
-                onClick={() => scrollToSection('pricing')}
+                onClick={() => scrollToSection('contact')}
                 className="px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition-all hover:scale-[1.02]"
                 style={{ borderColor: BRAND_PRIMARY, color: BRAND_PRIMARY }}
               >
-                Get Pricing
+                Talk to Us
               </button>
             </div>
           </div>
@@ -246,18 +252,18 @@ export default function BackupForTallyPage() {
         {/* Mobile action buttons */}
         <div className="md:hidden flex gap-2 px-6 pb-4">
           <button
-            onClick={() => openModal('demo', 'Backup for TallyPrime')}
+            onClick={() => openModal('demo', 'I Have U Cloud Backup')}
             className="flex-1 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all"
             style={{ backgroundColor: BRAND_PRIMARY }}
           >
             Get Now
           </button>
           <button
-            onClick={() => scrollToSection('pricing')}
+            onClick={() => scrollToSection('contact')}
             className="flex-1 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition-all"
             style={{ borderColor: BRAND_PRIMARY, color: BRAND_PRIMARY }}
           >
-            Get Pricing
+            Talk to Us
           </button>
         </div>
       </div>
@@ -300,13 +306,13 @@ export default function BackupForTallyPage() {
 
             {/* Overview */}
             <section id="overview" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-3">What is Backup for Tally?</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-3">What is I Have U Cloud Backup?</h2>
               <div className="text-sm text-slate-600 leading-relaxed space-y-3">
                 <p>
-                  Backup for Tally is a secure, scalable cloud backup and disaster recovery solution designed to protect your TallyPrime business data against accidental deletion, hardware failures, ransomware, and other risks. It supports diverse environments — desktops, servers, and virtual machines — with centralized management.
+                  I Have U is a secure, scalable cloud backup and disaster recovery solution. It protects your whole working environment — Tally company data, invoices and reports, plus local files, documents and application data — against accidental deletion, hardware failures, ransomware and theft. It supports desktops, servers and virtual machines, with centralized management.
                 </p>
                 <p>
-                  The platform emphasizes automation, security, ease of management, and fast recovery. Schedule automated backups, monitor everything from a single dashboard, and restore your data in minutes if disaster strikes.
+                  Every copy is encrypted with AES-256 in transit and at rest, with role-based access control and multi-factor authentication. Schedule automated incremental backups, monitor everything from one dashboard, and restore files or full systems in minutes if disaster strikes.
                 </p>
               </div>
               {/* Hero stats */}
@@ -334,7 +340,7 @@ export default function BackupForTallyPage() {
 
             {/* Features */}
             <section id="features" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-1">Key Features of Backup for Tally</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-1">Key Features of I Have U Cloud Backup</h2>
               <p className="text-sm text-slate-500 mb-5">
                 Automated backup, centralized management, and instant recovery — all in one solution.
               </p>
@@ -358,13 +364,14 @@ export default function BackupForTallyPage() {
               </div>
             </section>
 
-            {/* When Backup for TallyPrime is the right choice + Compatible Systems */}
+            {/* When I Have U is the right choice + Compatible Systems */}
             <section className="grid sm:grid-cols-2 gap-6">
               <div className="bg-white rounded-xl border border-slate-200 p-6">
-                <h2 className="text-lg font-bold text-slate-900 mb-4">When is Backup for Tally the right choice?</h2>
+                <h2 className="text-lg font-bold text-slate-900 mb-4">When is I Have U the right choice?</h2>
                 <ul className="space-y-3">
                   {[
-                    'You need ransomware protection — recover clean copies of data after cyber threats.',
+                    'You want more than Tally data backed up — local files and documents matter too.',
+                    'You need ransomware protection — recover clean, encrypted copies after cyber threats.',
                     'You require business continuity — maintain access to critical information during outages.',
                     'You have regulatory compliance needs — secure data retention aligned with compliance requirements.',
                     'You support a hybrid workforce — protect distributed endpoints and remote users.',
@@ -424,7 +431,7 @@ export default function BackupForTallyPage() {
 
             {/* FAQ */}
             <section id="faqs" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-1">Backup for Tally FAQs</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-1">I Have U Cloud Backup FAQs</h2>
               <p className="text-sm text-slate-500 mb-5">Frequently asked questions about securing your business data.</p>
               <div className="space-y-0 divide-y divide-slate-100">
                 {faqs.map((faq, idx) => (
@@ -457,11 +464,11 @@ export default function BackupForTallyPage() {
               </div>
             </section>
 
-            {/* Still not satisfied? */}
-            <section className="bg-white rounded-xl border border-slate-200 p-6">
+            {/* Contact — replaces the old pricing section; no price promise in public copy. */}
+            <section id="contact" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-6">
               <div className="text-center mb-5">
-                <h2 className="text-lg font-bold text-slate-900">Ready to secure your Tally data?</h2>
-                <p className="text-sm text-slate-500 mt-1">Tell us about your business size and we will set up the perfect automated backup plan for you.</p>
+                <h2 className="text-lg font-bold text-slate-900">Ready to secure your whole computer?</h2>
+                <p className="text-sm text-slate-500 mt-1">Tell us what you need backed up and we will help you set up encrypted, automated backup for it.</p>
               </div>
               <form onSubmit={handleInquirySubmit} className="max-w-xl mx-auto space-y-3">
                 <input
@@ -511,64 +518,6 @@ export default function BackupForTallyPage() {
               </form>
             </section>
 
-            {/* Pricing - Hidden reveal */}
-            <section id="pricing" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-1">Simple, Transparent Backup Pricing</h2>
-              <p className="text-sm text-slate-500 mb-5">Affordable peace of mind for businesses of all sizes.</p>
-              <button
-                type="button"
-                onClick={() => setShowPricing(!showPricing)}
-                className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:scale-[1.02]"
-                style={{ backgroundColor: BRAND_PRIMARY }}
-              >
-                {showPricing ? 'Hide Pricing' : 'View Price'}
-                <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${showPricing ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {showPricing && (
-                <div className="mt-5 overflow-x-auto rounded-lg border border-slate-200">
-                  <table className="w-full text-left text-sm">
-                    <thead>
-                      <tr className="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                        <th className="px-4 py-3">Subscription</th>
-                        <th className="px-4 py-3">Storage</th>
-                        <th className="px-4 py-3">Price</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr className="border-b border-slate-100">
-                        <td className="px-4 py-3 font-bold text-slate-900">Monthly Rental (50GB)</td>
-                        <td className="px-4 py-3 text-slate-600">50GB Secure Cloud</td>
-                        <td className="px-4 py-3 font-bold" style={{ color: BRAND_PRIMARY }}>Contact Sales</td>
-                      </tr>
-                      <tr>
-                        <td className="px-4 py-3 font-bold text-slate-900">Yearly Plan (50GB)</td>
-                        <td className="px-4 py-3 text-slate-600">50GB Secure Cloud</td>
-                        <td className="px-4 py-3 font-bold" style={{ color: BRAND_PRIMARY }}>Contact Sales</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div className="px-4 py-3 bg-slate-50 border-t border-slate-200">
-                    <p className="text-[11px] text-slate-500">
-                      Prices are subject to change. Contact our sales team for the latest pricing and multi-year discounts.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => openModal('quote', 'Backup for TallyPrime', 'Please share pricing details for Backup for TallyPrime.')}
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.02]"
-                      style={{ backgroundColor: BRAND_PRIMARY }}
-                    >
-                      Get Custom Quote
-                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </section>
-
           </div>
 
           {/* ========== RIGHT SIDEBAR (3/12) ========== */}
@@ -577,9 +526,9 @@ export default function BackupForTallyPage() {
             {/* Get Best Quote */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <div className="px-5 py-4 text-white" style={{ backgroundColor: BRAND_SECONDARY }}>
-                <h3 className="text-sm font-bold">Protect Your Tally Data</h3>
+                <h3 className="text-sm font-bold">Protect Your Whole Computer</h3>
                 <p className="text-[12px] text-white/75 mt-1 leading-relaxed">
-                  Connect with our data protection experts to set up automated backup for your business.
+                  Talk to our data protection team about encrypted backup for your Tally data, documents and local files.
                 </p>
               </div>
               <form onSubmit={handleSidebarSubmit} className="p-5 space-y-3">
@@ -679,7 +628,7 @@ export default function BackupForTallyPage() {
                   { label: 'Cloud Solutions Guide', href: '/cloud' },
                   { label: 'Get Now', type: 'demo' as FormType },
                   { label: 'Technical Support', type: 'support' as FormType },
-                  { label: 'Cloud Backup Guidance', href: '/cloud/backup-for-tally' },
+                  { label: 'I Have U Cloud Backup', href: '/cloud/backup-for-tally' },
                   { label: 'Corporate Training', href: '/services/corporate-training' },
                 ].map((link) =>
                   'href' in link ? (
@@ -694,7 +643,7 @@ export default function BackupForTallyPage() {
                     <button
                       key={link.label}
                       type="button"
-                      onClick={() => openModal(link.type!, 'Backup for TallyPrime')}
+                      onClick={() => openModal(link.type!, 'I Have U Cloud Backup')}
                       className="block w-full text-left text-sm text-slate-600 hover:text-[#006569] transition-colors py-1"
                     >
                       {link.label}

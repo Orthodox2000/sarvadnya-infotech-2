@@ -252,7 +252,7 @@ export function getFallbackResponse(userInput: string): string {
     // The negative lookahead keeps a "cost centre" question out of the pricing answer.
     [/price|cost(?!\s*cent)|rate|charge|fees|kitna|how much|expensive|cheap|budget/, "Good call checking prices! Rather than dumping numbers here, our pricing pages break it all down clearly. Tap the button that fits your size — or tell me your team size and I'll point you to the perfect setup.\n\n[[Silver Pricing|/products/silver#pricing]]\n[[Gold Pricing|/products/gold#pricing]]\n[[Server Pricing|/products/server#pricing]]\n[[Get a Quote|/contact]]"],
     // CHANGE: 2026-11-30 — owner replaced AMC support with the Expert Advice service in Sara.
-    [/who are you|about you|what can you do|how can you help|help me|i need help/, "I'm Sara, your business advisor from Sarvadnya Infotech LLP. We make Tally work for you. Three things businesses love us for:\n\n**TallyPrime** setup & support [[Explore|/products]]\n**Expert Advice** on getting the most from Tally [[Expert Support|/services/expert-advice]]\n**Cloud backup** so data is never lost [[TallyDrive|/products/tallydrive]]\n\nWhat's the one thing eating the most time in your business?"],
+    [/who are you|about you|what can you do|how can you help|help me|i need help/, "I'm Sara, your business advisor from Sarvadnya Infotech LLP. We make Tally work for you. Three things businesses love us for:\n\n**TallyPrime** setup & support [[Explore|/products]]\n**Expert Advice** on getting the most from Tally [[Expert Support|/services/expert-advice]]\n**Cloud backup** so data is never lost [[I Have U|/products/tallydrive]]\n\nWhat's the one thing eating the most time in your business?"],
     // CHANGE: 2026-11-30 — greetings and thanks no longer open with a qualifying question or a
     // product pitch. The quiet Expert Support link is added by the chat route's finalizeReply.
     [/\bhello\b|\bhi\b|\bhey\b|namaste|good\s*(morning|afternoon|evening)|hii+|hlo|hola/, "Hello! Good to see you. Ask me anything — a quick Tally question, a business problem, or just chat."],
@@ -269,7 +269,7 @@ export function getFallbackResponse(userInput: string): string {
     [/report|analytics|data|insight|dashboard|profit|loss|sales figures|sales report/, "**TallyPrime** has 400+ reports — Balance Sheet, cash flow, stock aging — all exportable to Excel. Which report do you need the most?"],
     [/team|multi|user|concurrent|office|branch|lan|multiple people/, "**TallyPrime Gold** lets your whole team work on the same data at once, and **TallyPrime Server** handles 10+ users for bigger setups. How many people need access?"],
     [/gst|tax|return|filing|compliance|gstr|einvoice|e-invoice|eway|e-way/, "**TallyPrime** auto-calculates GST, generates e-invoices, and files GSTR-1/3B. Are you filing manually right now? I'll show you how to automate it."],
-    [/backup|data loss|lost|safe|secure|cloud|restore|stolen|corrupt/, "Worrying about lost data? **TallyDrive** backs up automatically with AES-256 encryption and 1-click restore. Is your Tally data backed up right now? [[Explore TallyDrive|/products/tallydrive]]"],
+    [/backup|data loss|lost|safe|secure|cloud|restore|stolen|corrupt/, "Worrying about lost data? **I Have U** backs up your Tally data and local files automatically with AES-256 encryption and 1-click restore. Is your data backed up right now? [[Explore I Have U|/products/tallydrive]]"],
     [/loan|finance|capital|money|funding|invest|credit|borrow/, "**TallyCapital** offers business loans up to 75L unsecured, plus working capital — with quick approvals for Tally users. Want to check your eligibility?"],
     // CHANGE: 2026-10-26 — narrowed to actual HR-process questions. The old pattern also
     // caught "payroll / salary / employee / attendance", so a payroll question could be
@@ -312,7 +312,7 @@ export function getFallbackResponse(userInput: string): string {
     "Fair enough — happy to chat. If a Tally, GST or stock question comes up, I'm right here and can walk you through it.",
     "Got it! If the accounting side ever gets tedious — billing, GST, reports — tell me which bit and I'll help you sort it out.",
     "Interesting! I can help with the Tally side whenever you need it, from a quick report to a full setup — no pressure.",
-    "I'm with you! Whenever you want a hand with the numbers, TallyPrime covers the books and TallyDrive keeps the data safe. [[Explore All Products|/products]]",
+    "I'm with you! Whenever you want a hand with the numbers, TallyPrime covers the books and I Have U keeps the data safe. [[Explore All Products|/products]]",
   ];
 
   const hash = input.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
@@ -365,7 +365,7 @@ export function getTeachingFallbackResponse(userInput: string): string {
     // Tally knowledge ("Help > Troubleshooting > Data Integrity"). Teach only from
     // what the visitor can confirm on screen.
     [/error|problem|issue|not working|slow|crash|bug|fix/, "An error message alone is not enough to teach the right step — the same words can come from more than one cause. Tell me exactly what it says and whether it appears while the company is opening or after it opens, and I'll teach the matching step. If the company will not open, our experts can help: [[Expert Support|/services/expert-advice]]"],
-    [/backup|restore|data|safe/, "To backup in TallyPrime: go to Data > Backup, select your company, choose a destination folder, and confirm. To restore: Data > Restore, select the backup file. I recommend backing up daily. Want to learn about automatic cloud backup with TallyDrive?"],
+    [/backup|restore|data|safe/, "To backup in TallyPrime: go to Data > Backup, select your company, choose a destination folder, and confirm. To restore: Data > Restore, select the backup file. I recommend backing up daily. Want to learn about AES-256 encrypted cloud backup for your whole computer with I Have U?"],
     [/cloud|remote|access|online|anywhere/, "You can access TallyPrime remotely via AWS Cloud or Windows Cloud Desktop. This lets you work from home, office, or while traveling. Want me to explain how remote access works step by step?"],
     [/e.invoice|einvoicing|irn|qrcode/, "E-Invoicing in TallyPrime:\n\n1. Enable: F11 > GST > Enable E-Invoicing\n2. Set IRN threshold (currently Rs. 5 crore)\n3. While saving invoice, press Ctrl+I for IRN\n4. Tally auto-generates QR code and IRN\n\nWould you like to practice creating an e-invoice?"],
     [/e.way|eway|ewaybill|shipment/, "E-Way Bill generation in TallyPrime:\n\n1. Enable: F11 > GST > Enable E-Way Bill\n2. While creating an invoice for goods above Rs. 50,000\n3. Enter vehicle details and destination\n4. Tally generates the E-Way Bill JSON\n\nWant me to walk through the complete process?"],

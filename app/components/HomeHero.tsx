@@ -29,8 +29,8 @@ const QUICK_ACCESS_CARDS = [
   },
   {
     title: "Cloud Access",
-    description: "Secure, 24/7 remote access with Official AWS and Backup for Tally infrastructure.",
-    shortDesc: "AWS & Backup for Tally cloud access",
+    description: "Secure, 24/7 remote access with Official AWS and I Have U encrypted cloud backup.",
+    shortDesc: "AWS & I Have U cloud backup",
     href: "/cloud",
     img: "/tally on cloud.png"
   },

@@ -157,7 +157,7 @@ What TSS actually keeps running on TallyPrime:
 - Statutory releases, so GST, e-invoice and e-way bill changes keep working as the rules change
 - Connected services: e-invoicing, e-way bills, GST return filing and GSTR-2A/2B downloads, bank payments and auto bank reconciliation, and mobile or WhatsApp access to reports
 - Technical support against a valid serial number
-- TallyDrive cloud backup eligibility - the included cloud storage comes with an active subscription
+- I Have U cloud backup eligibility - the included cloud storage comes with an active subscription
 
 How to check where you stand:
 
@@ -293,19 +293,19 @@ Sarvadnya Infotech sits at the intersection - a software company in Navi Mumbai 
     // omitted the two facts a buyer needs most: TallyDrive requires an active TSS, and the
     // cloud copy is retained for 90 days after TSS expires. All figures below are Tally's own.
     slug: 'tallydrive-cloud-backup',
-    title: 'Why Do Mumbai Businesses Need TallyDrive Cloud Backup?',
-    seoTitle: 'Why TallyDrive Cloud Backup?',
+    title: 'Why Do Mumbai Businesses Need I Have U Cloud Backup?',
+    seoTitle: 'Why I Have U Cloud Backup?',
     date: 'August 24, 2026',
     category: 'Cloud Backup',
-    description: 'TallyDrive cloud backup explained - automated offsite backup for TallyPrime 7.0 and later, how restores work, the free storage limits and why TSS status matters.',
-    tags: ['tallydrive', 'tally cloud backup', 'tallydrive cloud backup', 'tally backup', 'tallyprime cloud backup', 'automatic tally backup'],
+    description: 'I Have U cloud backup explained - automated offsite backup for TallyPrime 7.0 and later, how restores work, the free storage limits and why TSS status matters.',
+    tags: ['i have u', 'cloud backup', 'i have u cloud backup', 'tally backup', 'tallyprime cloud backup', 'automatic tally backup'],
     link: '/products/tallydrive',
     author: 'Sarvadnya Infotech LLP',
-    content: `A business that loses its Tally data loses its financial memory. One failed hard drive, one ransomware click, one stolen laptop - and ledgers, invoices, balances and customer history are gone. TallyDrive cloud backup exists to make that failure survivable.
+    content: `A business that loses its Tally data loses its financial memory. One failed hard drive, one ransomware click, one stolen laptop - and ledgers, invoices, balances and customer history are gone. I Have U cloud backup exists to make that failure survivable.
 
 What happens when backup is manual is predictable: it is done on Fridays, skipped on busy weeks, and the last good copy is older than anyone wants to admit. Automated cloud backup removes the human step entirely.
 
-What TallyDrive actually is:
+What the backup actually is:
 
 - A cloud backup service built into TallyPrime 7.0 and later - it is not available for Tally.ERP 9
 - Available while your Tally Software Services (TSS) subscription is active
@@ -323,11 +323,11 @@ Storage and what happens when TSS stops:
 
 - 1 GB of cloud storage is included with an active TSS on TallyPrime single-user, and 3 GB on multi-user
 - Extra storage is available as an annual add-on if your data outgrows the included space
-- If TSS expires, TallyDrive access stops, but the backups already in the cloud are retained for 90 days - renew inside that window and nothing is lost
+- If TSS expires, backup access stops, but the backups already in the cloud are retained for 90 days - renew inside that window and nothing is lost
 
 For Mumbai and Navi Mumbai businesses, monsoon power cuts, office moves and laptop theft are all real events - each has ended someone's accounting data story. A business with automated backup only notices after a restore completes successfully.
 
-Sarvadnya Infotech configures TallyDrive - automated, cloud-hosted TallyPrime backup with simple restore - for single-user firms through multi-branch companies. If your Tally data currently lives only on your server, set up backup before you need it, not after.`,
+Sarvadnya Infotech configures I Have U - automated, cloud-hosted backup with simple restore - for single-user firms through multi-branch companies. If your Tally data currently lives only on your server, set up backup before you need it, not after.`,
   },
   {
     slug: 'smbs-cbd-belapur-certified-tally-partner',
@@ -665,7 +665,7 @@ What actually stops when TSS lapses:
 - New releases and statutory updates, so a GST, e-invoice or e-way bill rule change is not applied
 - Connected services: e-invoicing, e-way bill generation, GST return filing and GSTR-2A/2B downloads, bank payments and auto bank reconciliation, and mobile or WhatsApp access to reports
 - Technical support against the serial number
-- TallyDrive eligibility - access stops, though backups already in the cloud are retained for 90 days
+- I Have U backup eligibility - access stops, though backups already in the cloud are retained for 90 days
 
 What does not stop: your data. Vouchers, masters and reports stay readable on a perpetual licence, and nothing is deleted.
 

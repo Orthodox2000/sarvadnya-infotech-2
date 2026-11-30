@@ -79,8 +79,8 @@ export const productItems: ProductItem[] = [
         description: "Powerful solutions built for TallyPrime.",
         subItems: [
           { id: "tp-cloud", label: "Tally Cloud Access", href: "/cloud/tallycloudaccess" },
-          { id: "tallydrive", label: "TallyDrive Backup", href: "/products/tallydrive" },
-          { id: "tp-backup", label: "Backup for TallyPrime", href: "/cloud/backup-for-tally" },
+          { id: "tallydrive", label: "I Have U for TallyPrime", href: "/products/tallydrive" },
+          { id: "tp-backup", label: "I Have U Cloud Backup", href: "/cloud/backup-for-tally" },
           { id: "tp-capital", label: "TallyCapital", href: "/products/tallycapital" },
         ]
       },

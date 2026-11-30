@@ -35,8 +35,8 @@ export default function DoMorePage() {
       logo: "/tally on cloud.png"
     },
     {
-      name: "TallyDrive Backup",
-      description: "Automatic daily backups to the cloud. Your data stays safe, always with AES-256 encryption.",
+      name: "I Have U Cloud Backup",
+      description: "Automatic encrypted backup of your entire computer - Tally data, documents and local files - with 1-click restore.",
       tags: ["AUTO BACKUP", "1-CLICK RESTORE", "BANK-LEVEL SECURITY"],
       link: "/products/tallydrive",
       logo: "/tallyprime logo.png"

@@ -644,7 +644,7 @@ export default function TallyCloudAccessPage() {
                   { name: 'TallyPrime Gold', slug: '/products/gold' },
                   { name: 'TallyPrime Server', slug: '/products/server' },
                   { name: 'Tally on WhatsApp', slug: '/services/tally-on-whatsapp' },
-                  { name: 'Backup for Tally', slug: '/cloud/backup-for-tally' },
+                  { name: 'I Have U Cloud Backup', slug: '/cloud/backup-for-tally' },
                 ].map((item) => (
                   <Link
                     key={item.name}
@@ -682,7 +682,7 @@ export default function TallyCloudAccessPage() {
                   { label: 'Cloud Solutions Guide', href: '/cloud' },
                   { label: 'Get Now', type: 'demo' as FormType },
                   { label: 'Technical Support', type: 'support' as FormType },
-                  { label: 'Cloud Backup', href: '/cloud/backup-for-tally' },
+                  { label: 'I Have U Cloud Backup', href: '/cloud/backup-for-tally' },
                   { label: 'Corporate Training', href: '/services/corporate-training' },
                 ].map((link) =>
                   'href' in link ? (

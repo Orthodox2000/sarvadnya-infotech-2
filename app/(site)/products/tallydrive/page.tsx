@@ -23,24 +23,26 @@ import { productJsonLd, SITE_URL } from '@/lib/seo';
 type TallyDrivePlan = { plan: string; storage: string; validity: string; price: string; slug?: string };
 
 const BASE_DRIVE_PLANS: TallyDrivePlan[] = [
-  { plan: 'TallyDrive Basic (Free)', storage: '1 GB', validity: 'Active TSS required', price: 'Included with Single-User TSS' },
+  { plan: 'I Have U Basic', storage: '1 GB', validity: 'Active TSS required', price: 'Included with Single-User TSS' },
   { plan: 'Multi-User (Gold / Server)', storage: '3 GB', validity: 'Active TSS required', price: 'Included with Multi-User TSS' },
 ];
 
+// CHANGE: 2026-11-30 — "I Have U" is the owner's rebrand of TallyDrive. Scope widened
+// to the whole computer (local files included); encryption is the lead promise.
 const features = [
-  { title: 'AES-256 Encryption', desc: 'Your financial data is locked with enterprise-grade security. You can even set a custom Recovery Key, meaning absolutely no one can access your data except you.' },
-  { title: 'Set It and Forget It', desc: 'Choose daily, weekly, or monthly schedules, and TallyDrive will back up your data automatically — even if TallyPrime is closed.' },
-  { title: 'Instant 1-Click Restore', desc: 'Computer crashed? Don\'t panic. You can download and restore your latest backup in minutes with a single click.' },
-  { title: 'Fast & Saves Internet', desc: 'TallyDrive compresses your backups by up to 10×, so they take minimal space and upload in seconds — without slowing down your internet connection.' },
-  { title: 'Easy Backup Management', desc: 'No IT skills required. See all your backups on one simple screen, delete old ones, or manage who in your team has access.' },
-  { title: 'Works With Your Tally', desc: 'Whether you use a single-user Silver product or a multi-user Server setup, TallyDrive works perfectly out of the box.' },
+  { title: 'AES-256 Encryption', desc: 'Your data is locked with enterprise-grade AES-256 encryption in transit and at rest. Set a Backup Password or Recovery Key and the copies are unreadable to anyone without it.' },
+  { title: 'More Than Tally Data', desc: 'Alongside your Tally company data, I Have U protects local files, documents and other folders on the computer — one encrypted backup for the system you actually use.' },
+  { title: 'Set It and Forget It', desc: 'Choose daily, weekly, or monthly schedules and I Have U backs up automatically — even when TallyPrime is closed.' },
+  { title: 'Instant 1-Click Restore', desc: 'Computer crashed? Download and restore your latest backup in minutes with a single click.' },
+  { title: 'Fast & Saves Internet', desc: 'Incremental backups save only changed data after the first copy, so they upload quickly without slowing your connection.' },
+  { title: 'Easy Backup Management', desc: 'No IT skills required. See all your backups on one screen, delete old ones, and manage who on your team has access.' },
 ];
 
 const faqs: { q: string; a: string; cta?: { label: string; type: string } | { label: string; href: string } }[] = [
   {
-    q: 'What exactly does TallyDrive do?',
-    a: 'It is an automatic safety net for your accounting data. It uses incremental backups — after the first backup, only new or changed data is saved. This keeps your data safe without slowing down your internet.',
-    cta: { label: 'Get TallyDrive Now', type: 'quote' },
+    q: 'What exactly does I Have U do?',
+    a: 'It is an automatic, AES-256 encrypted safety net for your whole computer — Tally company data, local files and documents. Incremental backups save only new or changed data after the first copy, so your data stays safe without slowing down your internet.',
+    cta: { label: 'Get I Have U Now', type: 'quote' },
   },
   {
     q: 'How much cloud storage do I get?',
@@ -53,13 +55,13 @@ const faqs: { q: string; a: string; cta?: { label: string; type: string } | { la
     cta: { label: 'Renew TSS Now', type: 'quote' },
   },
   {
-    q: 'Can I buy more storage if I need it?',
-    a: 'Yes! Extra storage is available starting at ₹1,200 per year for additional cloud backup space.',
-    cta: { label: 'Get Storage Quote', type: 'quote' },
+    q: 'Can I get more storage if I need it?',
+    a: 'Yes. Extra storage is available when your backups outgrow the allowance included with your TSS. Tell us what you need to protect and we will size it with you.',
+    cta: { label: 'Discuss Storage', type: 'quote' },
   },
   {
     q: 'Is my financial data safe in the cloud?',
-    a: 'Absolutely. TallyDrive uses AES-256 encryption. By setting a Backup Password, your data becomes unreadable to everyone — even to Tally themselves.',
+    a: 'Yes. I Have U uses AES-256 encryption in transit and at rest. With a Backup Password or Recovery Key set, the stored copies are unreadable to anyone without it — the same encrypted-backup approach used by solutions like NoSky.',
     cta: { label: 'Secure My Data Now', type: 'quote' },
   },
   {
@@ -68,7 +70,7 @@ const faqs: { q: string; a: string; cta?: { label: string; type: string } | { la
   },
   {
     q: 'How do I get my data back if my computer crashes?',
-    a: 'Simply log into TallyDrive on your new computer and use the 1-Click Restore feature. You\'ll be back to billing in minutes.',
+    a: 'Simply log into I Have U on your new computer and use the 1-Click Restore feature. You\'ll be back to billing in minutes.',
     cta: { label: 'Get Help Now', type: 'support' },
   },
 ];
@@ -83,7 +85,7 @@ const navSections = [
 export default function TallyDrivePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalType, setModalType] = useState<FormType>('quote');
-  const [modalService, setModalService] = useState('TallyDrive Backup');
+  const [modalService, setModalService] = useState('I Have U Backup');
   const [modalDetails, setModalDetails] = useState('');
   const [activeNav, setActiveNav] = useState('overview');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -121,12 +123,12 @@ export default function TallyDrivePage() {
   const tallydriveLd = useMemo(() => {
     const extra = resolve('tallydrive-extra-storage-1yr');
     return productJsonLd({
-      name: 'TallyDrive Extra Storage',
-      description: 'Adds extra TallyDrive cloud backup space for one year, on top of the free 1 GB (single-user) / 3 GB (multi-user) allowance included with an active Tally subscription. TallyDrive keeps your TallyPrime data automatically backed up and synced to the cloud, with easy restores.',
+      name: 'I Have U Backup - Extra Storage',
+      description: 'Adds extra I Have U encrypted backup space for one year, on top of the 1 GB (single-user) / 3 GB (multi-user) allowance included with an active Tally subscription. I Have U keeps your Tally data and local files backed up to the cloud with 1-click restores.',
       url: '/products/tallydrive',
       image: `${SITE_URL}/tallydrive%20logo.png`,
       sku: 'tallydrive-extra-storage-1yr',
-      offers: extra ? [{ priceRupees: extra.payablePaise / 100, itemOffered: 'TallyDrive Extra Storage (1 Year)' }] : [],
+      offers: extra ? [{ priceRupees: extra.payablePaise / 100, itemOffered: 'I Have U Backup - Extra Storage (1 Year)' }] : [],
     });
   }, [resolve]);
   const [formName, setFormName] = useState('');
@@ -141,7 +143,7 @@ export default function TallyDrivePage() {
   const [inquiryStatus, setInquiryStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
-  const openModal = (type: FormType, service = 'TallyDrive Backup', details = '') => {
+  const openModal = (type: FormType, service = 'I Have U Backup', details = '') => {
     setModalType(type);
     setModalService(service);
     setModalDetails(details);
@@ -164,7 +166,7 @@ export default function TallyDrivePage() {
           name: inquiryName,
           email: inquiryContact,
           contact: inquiryContact,
-          service: 'TallyDrive Backup',
+          service: 'I Have U Backup',
           formType: 'inquiry',
           description: inquiryMsg,
         }),
@@ -197,9 +199,9 @@ export default function TallyDrivePage() {
           name: formName,
           email: formEmail,
           contact: formPhone,
-          service: 'TallyDrive Backup',
+          service: 'I Have U Backup',
           formType: 'callback',
-          description: 'Requesting a call back for TallyDrive Backup pricing.',
+          description: 'Requesting a call back about I Have U cloud backup.'
         }),
       });
       if (!res.ok) throw new Error('Submission failed');
@@ -256,7 +258,7 @@ export default function TallyDrivePage() {
             <li className="text-slate-300" aria-hidden="true">/</li>
             <li><Link href="/products" className="hover:text-[#006569] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]">Products</Link></li>
             <li className="text-slate-300" aria-hidden="true">/</li>
-            <li className="text-slate-800 font-semibold" aria-current="page">TallyDrive</li>
+            <li className="text-slate-800 font-semibold" aria-current="page">I Have U</li>
           </ol>
         </div>
       </nav>
@@ -267,20 +269,20 @@ export default function TallyDrivePage() {
           <div className="flex items-start gap-5">
             {/* Logo */}
             <div className="size-16 sm:size-18 shrink-0 rounded-xl border border-slate-200 bg-white flex items-center justify-center shadow-sm p-2.5">
-              <Image src="/tallydrive logo.png" alt="TallyDrive" width={62} height={62} className="object-contain" />
+              <Image src="/tallydrive logo.png" alt="I Have U cloud backup" width={62} height={62} className="object-contain" />
             </div>
 
             {/* Info */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center flex-wrap gap-x-3 gap-y-1">
-                <h1 className="text-xl md:text-2xl font-bold text-slate-900">TallyDrive</h1>
+                <h1 className="text-xl md:text-2xl font-bold text-slate-900">I Have U Cloud Backup</h1>
                 <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider border bg-[#006569]/10 border-[#006569]/25 text-[#006569]">
                   <span className="size-1.5 rounded-full bg-[#006569]" aria-hidden="true" />
                   Cloud Backup
                 </span>
               </div>
               <p className="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-3xl">
-                Never lose your accounting data again. TallyDrive automatically backs up your TallyPrime data to the cloud — as long as your device is powered on.
+                Never lose your accounting data again. I Have U automatically backs up your whole computer — Tally company data, documents and local files — to AES-256 encrypted cloud storage.
               </p>
             </div>
 
@@ -292,7 +294,7 @@ export default function TallyDrivePage() {
                   same enquiry form in renewal mode (optional serial number). */}
               <BuyNowButton slug="tallydrive-extra-storage-1yr" />
               <button
-                onClick={() => openModal('license-renewal', 'TallyDrive Backup', 'I want to renew my TallyDrive subscription.')}
+                onClick={() => openModal('license-renewal', 'I Have U Backup', 'I want to renew my I Have U backup subscription.')}
                 className="px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider border border-[#006569] text-[#006569] transition-all hover:bg-[#006569]/5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569] focus-visible:ring-offset-2"
               >
                 Renew
@@ -305,7 +307,7 @@ export default function TallyDrivePage() {
         <div className="md:hidden flex gap-2 px-4 pb-4">
           <BuyNowButton slug="tallydrive-extra-storage-1yr" className="flex-1" />
           <button
-            onClick={() => openModal('license-renewal', 'TallyDrive Backup', 'I want to renew my TallyDrive subscription.')}
+            onClick={() => openModal('license-renewal', 'I Have U Backup', 'I want to renew my I Have U backup subscription.')}
             className="flex-1 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider border border-[#006569] text-[#006569] transition-all hover:bg-[#006569]/5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569] focus-visible:ring-offset-2"
           >
             Renew
@@ -353,16 +355,16 @@ export default function TallyDrivePage() {
 
             {/* Overview */}
             <section id="overview" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-3">What is TallyDrive?</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-3">What is I Have U Cloud Backup?</h2>
               <div className="text-sm text-slate-600 leading-relaxed space-y-3">
                 <p>
-                  Stop worrying about your computer crashing or losing years of accounting data. TallyDrive is a
+                  Stop worrying about your computer crashing or losing years of accounting data. I Have U is a
                   built-in safety net for TallyPrime. It works silently in the background, automatically saving your
                   company records to a highly secure cloud vault.
                 </p>
                 <p>
                   Forget about manually copying files to pen drives or external hard disks. Whether your laptop gets
-                  stolen, your hard drive fails, or you get hit by a virus, TallyDrive ensures you can recover
+                  stolen, your hard drive fails, or you get hit by a virus, I Have U ensures you can recover
                   everything and get your business back up and running with a single click.
                 </p>
               </div>
@@ -389,7 +391,7 @@ export default function TallyDrivePage() {
 
             {/* Features */}
             <section id="features" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-1">Why MSME Owners Love TallyDrive</h2>
+              <h2 className="text-lg font-bold text-slate-900 mb-1">Why MSME Owners Love I Have U</h2>
               <p className="text-sm text-slate-500 mb-5">
                 Set it once, forget it forever. Your data is automatically backed up and instantly recoverable.
               </p>
@@ -412,10 +414,10 @@ export default function TallyDrivePage() {
               </div>
             </section>
 
-            {/* When TallyDrive is the right choice + Compatible Systems */}
+            {/* When I Have U is the right choice + Compatible Systems */}
             <section className="grid sm:grid-cols-2 gap-4 sm:gap-6">
               <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
-                <h2 className="text-lg font-bold text-slate-900 mb-4">Is TallyDrive right for you? It is if:</h2>
+                <h2 className="text-lg font-bold text-slate-900 mb-4">Is I Have U right for you? It is if:</h2>
                 <ul className="space-y-3">
                   {[
                     'You are tired of manually copying your Tally data to a pen drive or hard disk every day.',
@@ -454,7 +456,7 @@ export default function TallyDrivePage() {
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Backup Destination</h3>
                     <div className="flex flex-wrap gap-2">
-                      {['TallyDrive Cloud', 'Local Drive'].map((dest) => (
+                      {['I Have U Cloud', 'Local Drive'].map((dest) => (
                         <span key={dest} className="inline-flex rounded-md px-2.5 py-1 text-xs font-medium border border-[#006569]/25 bg-[#006569]/5 text-[#006569]">
                           {dest}
                         </span>
@@ -487,8 +489,8 @@ export default function TallyDrivePage() {
 
             {/* FAQ */}
             <section id="faqs" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-1">TallyDrive FAQs</h2>
-              <p className="text-sm text-slate-500 mb-5">Frequently asked questions about TallyDrive cloud backup.</p>
+              <h2 className="text-lg font-bold text-slate-900 mb-1">I Have U FAQs</h2>
+              <p className="text-sm text-slate-500 mb-5">Frequently asked questions about I Have U cloud backup.</p>
               <div className="space-y-0 divide-y divide-slate-100">
                 {faqs.map((faq, idx) => {
                   const open = openFaq === idx;
@@ -531,7 +533,7 @@ export default function TallyDrivePage() {
                               ) : 'type' in faq.cta ? (
                                 <button
                                   type="button"
-                                  onClick={() => openModal((faq.cta as { type: string }).type as FormType, 'TallyDrive Backup')}
+                                  onClick={() => openModal((faq.cta as { type: string }).type as FormType, 'I Have U Backup')}
                                   className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all bg-[#006569] hover:bg-[#045A57] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569] focus-visible:ring-offset-2"
                                 >
                                   {faq.cta.label}
@@ -554,7 +556,7 @@ export default function TallyDrivePage() {
             <section className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
               <div className="text-center mb-5">
                 <h2 className="text-lg font-bold text-slate-900">Have questions about securing your data?</h2>
-                <p className="text-sm text-slate-500 mt-1">Tell us how you currently back up your data, and we&apos;ll show you how TallyDrive can automate it.</p>
+                <p className="text-sm text-slate-500 mt-1">Tell us how you currently back up your data, and we&apos;ll show you how I Have U can automate and encrypt it.</p>
               </div>
               <form onSubmit={handleInquirySubmit} className="max-w-xl mx-auto space-y-3">
                 <div>
@@ -614,8 +616,8 @@ export default function TallyDrivePage() {
 
             {/* Pricing - Hidden reveal */}
             <section id="pricing" className="scroll-mt-16 bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
-              <h2 className="text-lg font-bold text-slate-900 mb-1">TallyDrive Pricing</h2>
-              <p className="text-sm text-slate-500 mb-5">TallyDrive storage is automatically included with your active TSS subscription at no extra cost.</p>
+              <h2 className="text-lg font-bold text-slate-900 mb-1">Storage & Availability</h2>
+              <p className="text-sm text-slate-500 mb-5">Cloud storage is included with your active TSS subscription. Extra space is available when your backups outgrow it.</p>
               <button
                 type="button"
                 onClick={() => setShowPricing(!showPricing)}
@@ -623,7 +625,7 @@ export default function TallyDrivePage() {
                 aria-controls="pricing-panel"
                 className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all bg-[#006569] hover:bg-[#045A57] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569] focus-visible:ring-offset-2"
               >
-                {showPricing ? 'Hide Plans' : 'View Plans'}
+                {showPricing ? 'Hide Storage Details' : 'View Storage Details'}
                 <svg className={`size-3.5 transition-transform duration-200 ${showPricing ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
@@ -699,7 +701,7 @@ export default function TallyDrivePage() {
 
                   <div className="px-4 py-4 bg-slate-50 rounded-lg border border-slate-200 mt-3">
                     <p className="text-xs text-slate-500 mb-3">
-                      Need to renew your TSS to activate TallyDrive? Enter your details below.
+                      Need to renew your TSS to activate your included cloud storage? Enter your details below.
                     </p>
                     <TssRenewalForm variant="compact" source="tallydrive-page" />
                   </div>
@@ -712,7 +714,7 @@ export default function TallyDrivePage() {
                 suggestion) goes into the cart from here. */}
             <div className="mt-8 rounded-2xl border border-[#D4EAEA] bg-gradient-to-br from-[#E5F4F4]/70 to-white p-6 text-center">
               <h3 className="text-base font-black text-slate-900">Need more backup space?</h3>
-              <p className="mt-1 text-sm text-slate-600">Add extra TallyDrive storage to your cart — one year at a time.</p>
+              <p className="mt-1 text-sm text-slate-600">Add extra I Have U backup storage — one year at a time.</p>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
                 <BuyNowButton slug="tallydrive-extra-storage-1yr" />
                 <button
@@ -730,7 +732,7 @@ export default function TallyDrivePage() {
                 the news hub and the other product/service hubs. */}
             <SeoCrossLinks
               newsLinks={[
-                { href: '/news/tallydrive-cloud-backup', label: 'TallyDrive cloud backup: why your business needs it' },
+                { href: '/news/tallydrive-cloud-backup', label: 'I Have U cloud backup: why your business needs it' },
                 { href: '/news/tally-cloud-access', label: 'Tally Cloud Access: work on your Tally from anywhere, securely' },
               ]}
               exploreLinks={[
@@ -747,9 +749,9 @@ export default function TallyDrivePage() {
             {/* Get Best Quote */}
             <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
               <div className="px-5 py-4 text-white bg-[#045A57]">
-                <h3 className="text-sm font-bold text-white">Get Best Quote for TallyDrive</h3>
+                <h3 className="text-sm font-bold text-white">Talk to Us About I Have U</h3>
                 <p className="text-sm text-white/80 mt-1 leading-relaxed">
-                  Tell us your current Tally setup and we will show you how to activate TallyDrive today.
+                  Tell us what you need backed up and we will show you how I Have U can protect it.
                 </p>
               </div>
               <form onSubmit={handleSidebarSubmit} className="p-5 space-y-3">
@@ -871,7 +873,7 @@ export default function TallyDrivePage() {
                     <button
                       key={link.label}
                       type="button"
-                      onClick={() => openModal(link.type!, 'TallyDrive Backup')}
+                      onClick={() => openModal(link.type!, 'I Have U Backup')}
                       className="block w-full text-left text-sm text-slate-600 hover:text-[#006569] transition-colors py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]"
                     >
                       {link.label}
