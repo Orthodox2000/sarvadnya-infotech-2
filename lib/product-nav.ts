@@ -33,8 +33,10 @@ export const productItems: ProductItem[] = [
         href: "/products",
         description: "Core business management software.",
         subItems: [
-          { id: "tp-silver", label: "TallyPrime Silver", href: "/products/silver" },
-          { id: "tp-gold", label: "TallyPrime Gold", href: "/products/gold" },
+          // CHANGE: 2026-11-30 — nested items lifted into the Products hover panel need a
+          // description too; without one the row renders as a bare label with an empty gap.
+          { id: "tp-silver", label: "TallyPrime Silver", href: "/products/silver", description: "Single-user TallyPrime — billing, inventory and tax compliance on your own computer." },
+          { id: "tp-gold", label: "TallyPrime Gold", href: "/products/gold", description: "Multi-user TallyPrime — your team works on the same live data across your LAN." },
         ]
       },
       // CHANGE: 2026-11-30 — moved from Services to Products at the owner's request.
@@ -78,10 +80,10 @@ export const productItems: ProductItem[] = [
         href: "/do-more",
         description: "Powerful solutions built for TallyPrime.",
         subItems: [
-          { id: "tp-cloud", label: "Tally Cloud Access", href: "/cloud/tallycloudaccess" },
-          { id: "tallydrive", label: "TallyDrive Backup", href: "/products/tallydrive" },
-          { id: "tp-backup", label: "Cloud Backup Solution", href: "/cloud/backup-for-tally" },
-          { id: "tp-capital", label: "TallyCapital", href: "/products/tallycapital" },
+          { id: "tp-cloud", label: "Tally Cloud Access", href: "/cloud/tallycloudaccess", description: "Use the same TallyPrime screens from any device, hosted on AWS, Oracle or Windows Server." },
+          { id: "tallydrive", label: "TallyDrive Backup", href: "/products/tallydrive", description: "Encrypted cloud backup of your Tally data and local files, with 1-click restore." },
+          { id: "tp-backup", label: "Cloud Backup Solution", href: "/cloud/backup-for-tally", description: "AES-256 encrypted backup of your whole computer with instant 1-click restore." },
+          { id: "tp-capital", label: "TallyCapital", href: "/products/tallycapital", description: "Check MSME loan eligibility and compare lender offers from inside TallyPrime." },
         ]
       },
     ],

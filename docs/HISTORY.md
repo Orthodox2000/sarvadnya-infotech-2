@@ -19,6 +19,7 @@
 
 ### 2026-11
 
+- [2026-11-30 — Products hover gaps fixed: Silver, Gold, Tally Cloud Access, TallyDrive and TallyCapital had no `description` in the nav catalogue, so lifted rows rendered a bare label and an empty block; added short on-page-grounded one-liners so both columns read as a consistent list](history/2026-11-30-products-hover-missing-descriptions-fixed.md)
 - [2026-11-30 — All six pending commits documented as one inventory (`612ad4a` → `61706f9`) and pushed to `origin` only; I Have U withdrawn net of the batch, final names TallyDrive / Cloud Backup Solution, news verification 39/0; unrelated WhatsApp/brochure edits left uncommitted](history/2026-11-30-all-pending-commits-documented-and-pushed-origin.md)
 - [2026-11-30 — "I Have U" removed at owner request (not a product): real names restored — TallyDrive for the paid product, Cloud Backup Solution for the service page; kept whole-computer + AES-256 copy and no-pricing wording, news article retitled "Why Do Mumbai Businesses Need Cloud Backup?"; seed 3 updates, verification 39/0](history/2026-11-30-ihaveu-name-removed.md)
 - [2026-11-30 — TallyDrive rebranded as "I Have U Cloud Backup": whole-computer backup (Tally data + local files) led by AES-256/RBAC/MFA encryption, no pricing copy on the backup page, menu label stays Cloud Backup Solution, all public mentions and SEO/Sara/news copy updated while slugs, SKUs, IDs and checkout stay unchanged; seed 3 updates, verification 39/0](history/2026-11-30-ihaveu-backup-rebrand.md)
