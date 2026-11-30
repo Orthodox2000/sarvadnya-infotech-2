@@ -8,8 +8,13 @@
 // CHANGE: 2026-10-13 — extended for the Search Console batch: the 4 new posts
 // (lock data in TallyPrime, GST number in Tally ERP 9, what is TallyCapital, document
 // management for Tally) plus the tag/FAQ enrichment on tally-tss-expiry-meaning.
+// CHANGE: 2026-11-30 — owner asked to verify the WHOLE seed corpus, not just fixed batches.
+// Every exported seed slug and every STATIC_NEWS ticker slug is now checked live, including
+// today's Server/HRMS posts and the new support article. Still strictly read-only.
 import 'dotenv/config';
 import { MongoClient } from 'mongodb';
+import { readFileSync } from 'node:fs';
+import { posts } from './seed_news.mjs';
 
 const uri = process.env.MONGODB_URI;
 let passed = 0;
@@ -46,6 +51,46 @@ try {
   await client.connect();
   const db = client.db();
   const news = db.collection('news');
+
+  // CHANGE: 2026-11-30 — whole-corpus check. `posts` is the exact array the seed writes,
+  // so every headline the owner asked for is covered without maintaining a second list here.
+  const seedSlugs = posts.map((p) => p.slug);
+  const seedDocs = await news.find({ slug: { $in: seedSlugs } }, { projection: { slug: 1, title: 1 } }).toArray();
+  const liveSeedSlugs = new Set(seedDocs.map((d) => d.slug));
+  const missingSeedSlugs = seedSlugs.filter((slug) => !liveSeedSlugs.has(slug));
+  check('the seed array has unique slugs', new Set(seedSlugs).size === seedSlugs.length, `${seedSlugs.length} entries`);
+  check(`all ${seedSlugs.length} seeded article slugs are live`, missingSeedSlugs.length === 0, missingSeedSlugs.join(', '));
+
+  // The ticker snapshot is committed separately; a stale slug there would render a dead link.
+  const staticSrc = readFileSync(new URL('../lib/static-site-content.ts', import.meta.url), 'utf8');
+  const tickerBlock = staticSrc.split('export const STATIC_NEWS')[1]?.split('];')[0] ?? '';
+  const tickerSlugs = [...tickerBlock.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);
+  const tickerDocs = await news.find({ slug: { $in: tickerSlugs } }, { projection: { slug: 1, title: 1 } }).toArray();
+  const liveTickerSlugs = new Set(tickerDocs.map((d) => d.slug));
+  const missingTickerSlugs = tickerSlugs.filter((slug) => !liveTickerSlugs.has(slug));
+  const unseededTickerSlugs = tickerSlugs.filter((slug) => !seedSlugs.includes(slug));
+  check('the ticker snapshot was parsed', tickerSlugs.length > 0, `${tickerSlugs.length} slugs`);
+  check('every ticker headline is in the seed array', unseededTickerSlugs.length === 0, unseededTickerSlugs.join(', '));
+  check(`all ${tickerSlugs.length} ticker article slugs are live`, missingTickerSlugs.length === 0, missingTickerSlugs.join(', '));
+
+  // Named check for the recent owner requests so a future silent deletion is visible at a glance.
+  const RECENT_OWNER_POSTS = [
+    'bank-statement-import-tallyprime',
+    'excel-to-tally-import-vouchers-masters',
+    'tallyprime-server-for-msme-teams',
+    'tally-hrms-software-for-msme',
+    'why-our-tally-support-stands-out',
+  ];
+  const recentDocs = await news
+    .find({ slug: { $in: RECENT_OWNER_POSTS } }, { projection: { slug: 1, title: 1 } })
+    .toArray();
+  const recentLive = new Set(recentDocs.map((d) => d.slug));
+  check(
+    'recent owner-requested posts are live',
+    RECENT_OWNER_POSTS.every((slug) => recentLive.has(slug)),
+    RECENT_OWNER_POSTS.filter((slug) => !recentLive.has(slug)).join(', ')
+  );
+
   const total = await news.countDocuments();
   const exists = await news.findOne({ slug: 'tallyprime-international-licenses' }, { projection: { slug: 1, title: 1 } });
   const tss = await news.findOne({ slug: 'tally-tss-expiry-meaning' }, { projection: { slug: 1, title: 1, tags: 1, faqs: 1 } });

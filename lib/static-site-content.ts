@@ -26,9 +26,16 @@ export type TickerNews = Pick<NewsItem, 'title' | 'description' | 'slug' | 'date
 // document-management items are the performers and stay). The two ticker slots those posts held
 // now carry the new bank-statement-import and Excel-to-Tally guides, which link to the existing
 // /shop deep links. Keep slugs here in step with scripts/seed_news.mjs.
-// CHANGE: 2026-11-30 — two sales-priority headlines lead the ticker: TallyPrime Server and Tally
-// HRMS. Their slugs are seeded by scripts/seed_news.mjs, so the ticker never points at a dead URL.
+// CHANGE: 2026-11-30 — three owner-priority headlines lead the ticker: support quality,
+// TallyPrime Server and Tally HRMS. Their slugs are seeded by scripts/seed_news.mjs, so the
+// ticker never points at a dead URL.
 export const STATIC_NEWS: TickerNews[] = [
+    {
+        slug: 'why-our-tally-support-stands-out',
+        title: 'Best Tally Support: 15-Min Response, 150+ Daily Fixes',
+        date: 'November 30, 2026',
+        description: 'Average first response around 15 minutes and 150+ customer queries resolved every day - clear answers from a Tally Certified Partner since 2008.',
+    },
     {
         slug: 'tallyprime-server-for-msme-teams',
         title: 'TallyPrime Server for MSMEs: Concurrent Access Without Downtime',
@@ -264,7 +271,8 @@ export const STATIC_HOME_FAQ: { question: string; answer: string; category: stri
 /** Public contact fields only — the live `settings` map, snake_case (see lib/site-settings.ts). */
 export const STATIC_SITE_SETTINGS: SiteSettingsShape = {
     support_phone: '9821309060',
-    whatsapp_phone: '9870942557',
+    // CHANGE: 2026-11-30 — owner: 9321028664 is the official WhatsApp number.
+    whatsapp_phone: '9321028664',
     support_email: 'info@sarvadnyainfotech.com',
     office_address: '73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur, Mumbai, Maharashtra',
     // CHANGE: 2026-11-30 — owner: official company profiles everywhere. DB values win
