@@ -32,6 +32,15 @@ Anchoring it to the option fixes that. The clamp is required by the §2.7 no-hor
 floor: a naive `left-0` on the last item ("About Us") would push a 50%-wide panel past
 the right edge of the viewport.
 
+## Later the same day — Products exception
+
+The owner then asked to *"keep product hover in center, only that one"*. Products is now the
+sole exception: `openSection()` computes its centre as a numeric `left` so the
+`dropdown-enter` translateY animation cannot undo it. Every other section still opens under
+its trigger. The panel also gained `max-w-[1400px]` to match the inner wrapper, so wide
+screens no longer leave empty gutters. See
+[2026-11-30-products-hover-centred-two-column-cloud-backup.md](2026-11-30-products-hover-centred-two-column-cloud-backup.md).
+
 ## Verification / scope
 
 Per §3 (single-pass directive) no build, dev server, typecheck or check suite was run for

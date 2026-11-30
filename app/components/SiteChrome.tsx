@@ -53,6 +53,23 @@ const solutionSubItems: ProductSubItem[] = [
   { id: 'sol-by-need', label: 'Browse by business need', href: '/shop#shop-filters', description: 'Billing, credit control, stock, reports, Excel import or automation.' },
 ];
 
+// CHANGE: 2026-11-30 — Products panel groups are picked from the ONE catalogue source by id,
+// so no href/label is duplicated here. Recursive lookup lifts Silver/Gold out of their group.
+const findProductSub = (id: string, subs: ProductSubItem[] = safeSubItems('Products')): ProductSubItem | undefined => {
+  for (const sub of subs) {
+    if (sub.id === id) return sub;
+    const nested = sub.subItems && findProductSub(id, sub.subItems);
+    if (nested) return nested;
+  }
+  return undefined;
+};
+const menuItemsById = (ids: string[]): Item[] =>
+  ids.flatMap((id) => {
+    const sub = findProductSub(id);
+    if (!sub) return [];
+    return [{ label: sub.label, desc: sub.description || '', href: sub.href }];
+  });
+
 const toItems = (subs: ProductSubItem[]): Item[] =>
   subs.map((sub) => ({
     label: sub.label,
@@ -66,9 +83,28 @@ const itemMatches = (item: Item, needle: string): boolean =>
   (item.children || []).some((child) => itemMatches(child, needle));
 
 const NAV_SECTIONS: Section[] = [
-  // CHANGE: 2026-11-30 — heading follows the widened Products menu (Server, TSS, Mobile,
-  // HRMS, CRM and ready modules are now first-class entries, not all under one group).
-  { label: 'Products', columns: [{ heading: 'Products & Solutions', items: toItems(safeSubItems('Products')) }] },
+  // CHANGE: 2026-11-30 — Products is the ONLY centred panel. Left half = Tally products
+  // (Silver/Gold/Server are direct links, not buried under a group) + HRMS, ready modules
+  // and TSS. Right half = Do More with Tally, ending with CRM Implementation. Both halves
+  // carry six links so the two-column grid has no ragged empty row ("weird gaping").
+  { label: 'Products', columns: [
+    { heading: 'Tally Products', items: menuItemsById(['tp-silver', 'tp-gold', 'tp-server', 'p-hrms', 'p-ready-modules', 'p-tss']) },
+    { heading: 'Do More with Tally', items: [
+      ...menuItemsById(['tp-do-more']).map((item): Item => ({ ...item, label: 'All Do More Solutions' })),
+      ...menuItemsById(['tp-cloud']),
+      // CHANGE: 2026-11-30 — owner rebranded "TallyDrive Backup" as "Cloud Backup Solution".
+      // It points at the full-system incremental cloud backup page, not the TallyDrive page;
+      // the old "Backup for TallyPrime" duplicate is gone. Internal note: Pranit sir has the
+      // pricing details — deliberately not published as a promise.
+      ...menuItemsById(['tp-backup']).map((item): Item => ({
+        ...item,
+        label: 'Cloud Backup Solution',
+        desc: 'Incremental backup of your entire computer system, from as little as 10 GB at a very reasonable cost.',
+      })),
+      ...menuItemsById(['tp-capital', 'p-mobile', 'p-crm']).map((item): Item =>
+        item.label === 'CRM Solution' ? { ...item, label: 'CRM Implementation' } : item),
+    ] },
+  ] },
   { label: 'Modules', columns: [{ heading: 'Modules & Solutions', items: toItems([...(byLabel('Modules')?.subItems || []), ...solutionSubItems]) }] },
   { label: 'AI & Learning', columns: [
     { heading: 'AI Automation', items: toItems(aiSubItems) },
@@ -214,10 +250,17 @@ export default function SiteChrome() {
     const headerBox = header.getBoundingClientRect();
     const triggerBox = trigger.getBoundingClientRect();
     const ratio = section.label === 'Services' || section.label === 'About Us' ? 0.5 : 0.6;
-    const panelWidth = headerBox.width * ratio;
+    // The panel is capped at 1400px like its inner wrapper; without this the inner max-width
+    // leaves empty gutters on wide screens ("weird gaping").
+    const panelWidth = Math.min(headerBox.width * ratio, 1400);
     const maxLeft = Math.max(0, headerBox.width - panelWidth);
-    // Align the panel's left edge with the option, then clamp inside the header.
-    setPanelLeft(Math.min(Math.max(triggerBox.left - headerBox.left, 0), maxLeft));
+    // CHANGE: 2026-11-30 — Products is the sole exception: it stays centred. Compute the
+    // centre as a NUMBER, not with -translate-x-1/2, because the dropdown-enter animation's
+    // translateY(0) would overwrite a transform-based centring after it finishes.
+    const aligned = section.label === 'Products'
+      ? (headerBox.width - panelWidth) / 2
+      : triggerBox.left - headerBox.left;
+    setPanelLeft(Math.min(Math.max(aligned, 0), maxLeft));
   };
   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
 
@@ -382,15 +425,15 @@ export default function SiteChrome() {
         </div>
       </div>
 
-      {/* CHANGE: 2026-11-30 — ONE mega panel, anchored below the hovered option rather than
-          centred in the header. Left is measured/clamped in openSection(); no translate-X so
-          the dropdown-enter translateY animation still runs. */}
+      {/* CHANGE: 2026-11-30 — ONE mega panel: below the hovered option, EXCEPT Products,
+          which stays centred. Left is measured/clamped in openSection(); no translate-X so
+          the dropdown-enter translateY animation still runs. max-w matches the inner wrapper. */}
       {activeSection && (
         <div
           data-hover-panel
           onMouseEnter={cancelPanelClose}
           style={{ left: panelLeft }}
-          className={`dropdown-enter absolute top-full z-40 ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl`}
+          className={`dropdown-enter absolute top-full z-40 max-w-[1400px] ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl`}
         >
           <div className="mx-auto max-w-[1400px] px-4 py-3 sm:px-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-2.5">
