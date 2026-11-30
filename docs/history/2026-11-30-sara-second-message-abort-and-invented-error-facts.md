@@ -85,3 +85,20 @@ in our verified Tally documentation, and the prompt already forbade it.
 
 The remaining 429 is an **operational limit**, not a code defect: it now produces a fast, safe
 answer instead of an error. Supplying a working Gemini key removes it from the primary path.
+
+## Gemini key replaced (same day, owner-supplied)
+
+- The owner supplied a new `AQ.` key. Verified **read-only** that it is a different key from the
+  stale one (by hash, never printed) and that it returns `200 OK` via `x-goog-api-key` and
+  `?key=`, while `Bearer` still returns `401` — consistent with §5.4.
+- Updated the local `.env` (`GEMINI_API_KEY`, gitignored) and the Vercel project
+  `sarvadnya-live` variable `GEMINI_API_KEY` in **Production + Preview**, type **Secret**, with
+  `--force`. No key value was written to any tracked file or script.
+- Env-only changes do not reach an existing deployment, so the exact pushed commit was rebuilt
+  with `vercel redeploy <previous production deployment> --environment production`. New
+  deployment `sarvadnya-live-75t6a7xsr-...` was aliased to `https://sarvadnyainfotech.com`.
+- **Live production probe** (3 turns, same transcript as the local one): `200` at
+  2776 ms / 1646 ms / 1676 ms, `degraded=false` on every turn (Gemini answered, no offline
+  fallback), no `Maximum Allowed Value` / menu-path / TSS invention.
+- Operational note: if Gemini is ever rate-limited again, the Groq 429 path and the instant
+  guard-checked offline answer remain as the safety net.
