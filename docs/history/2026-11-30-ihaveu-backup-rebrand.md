@@ -1,5 +1,10 @@
 # 2026-11-30 — TallyDrive rebranded as "I Have U" Cloud Backup Solution
 
+> **SUPERSEDED later the same day.** The owner withdrew the name ("remove i have u,
+> its not prduct or anthing"). The real product names are restored in
+> `docs/history/2026-11-30-ihaveu-name-removed.md`; only the wider backup/encryption
+> and no-pricing copy from this pass was kept.
+
 ## Ask
 
 Owner: *"tallydirve we are now rebranding to name i have u, we are not just tally data backup,

@@ -178,7 +178,7 @@ const SITE_MAP = [
   ...STATIC_PAGES,
   // CHANGE: 2026-10-23 — the shop is now a destination the AI fallback can recommend.
   { title: 'Shop: all TDLs, importers, boosters and modules', url: '/shop', description: 'Search 107 ready-made TallyPrime solutions by the problem they solve.' },
-  { title: 'I Have U Cloud Backup', url: '/products#tallydrive', description: 'AES-256 encrypted backup for Tally data, local files and your whole computer.' },
+  { title: 'Cloud Backup Solution', url: '/products#tallydrive', description: 'AES-256 encrypted backup for Tally data, local files and your whole computer.' },
   { title: 'AMC Services', url: '/services/amc', description: 'Professional Tally AMC services for peace of mind.' },
   { title: 'Corporate Training', url: '/services/corporate-training', description: 'Professional Tally training for your staff.' },
   { title: 'Tally on Mobile', url: '/services/mobile-app-biz', description: 'Access Tally data on your mobile with BizAnalyst.' },

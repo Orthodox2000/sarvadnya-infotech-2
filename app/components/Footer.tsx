@@ -88,8 +88,8 @@ export default function Footer({ settings: initialSettings }: { settings?: SiteS
 
     const doMoreWithTally = [
         { name: 'Tally Cloud Access', href: '/cloud/tallycloudaccess' },
-        { name: 'I Have U for TallyPrime', href: '/products/tallydrive' },
-        { name: 'I Have U Cloud Backup', href: '/cloud/backup-for-tally' },
+        { name: 'TallyDrive Backup', href: '/products/tallydrive' },
+        { name: 'Cloud Backup Solution', href: '/cloud/backup-for-tally' },
         { name: 'HRMS Solution', href: '/hrms' },
         { name: 'TallyCapital', href: '/products/tallycapital' },
     ];

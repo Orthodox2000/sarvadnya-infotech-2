@@ -29,8 +29,8 @@ const QUICK_ACCESS_CARDS = [
   },
   {
     title: "Cloud Access",
-    description: "Secure, 24/7 remote access with Official AWS and I Have U encrypted cloud backup.",
-    shortDesc: "AWS & I Have U cloud backup",
+    description: "Secure, 24/7 remote access with Official AWS and encrypted cloud backup.",
+    shortDesc: "AWS & Cloud Backup Solution",
     href: "/cloud",
     img: "/tally on cloud.png"
   },

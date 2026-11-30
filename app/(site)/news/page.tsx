@@ -120,7 +120,7 @@ export default async function NewsPage() {
               TallyPrime Gold
             </Link>
             <Link href="/products/tallydrive" className="px-4 py-2 rounded-xl bg-white border border-[#D4EAEA] text-xs font-black uppercase tracking-widest text-[#006569] hover:bg-teal-50 transition-all">
-              I Have U
+              TallyDrive
             </Link>
             <Link href="/services/tss" className="px-4 py-2 rounded-xl bg-white border border-[#D4EAEA] text-xs font-black uppercase tracking-widest text-[#006569] hover:bg-teal-50 transition-all">
               TSS Renewal

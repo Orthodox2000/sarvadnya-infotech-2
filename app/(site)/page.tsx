@@ -22,7 +22,7 @@ export const metadata = seoMetadata({
   title: "Sarvadnya Infotech LLP — Tally Certified Partner Since 2008",
   description: "Buy TallyPrime, renew TSS or move Tally to cloud — certified partner since 2008, 1,500+ businesses served.",
   path: "/",
-  keywords: ["sarvadnya infotech", "tally certified partner", "tally partner", "tallyprime", "tally on cloud", "tally on whatsapp", "i have u"],
+  keywords: ["sarvadnya infotech", "tally certified partner", "tally partner", "tallyprime", "tally on cloud", "tally on whatsapp", "cloud backup"],
 });
 
 export default function Home() {

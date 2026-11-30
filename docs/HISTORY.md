@@ -19,6 +19,7 @@
 
 ### 2026-11
 
+- [2026-11-30 — "I Have U" removed at owner request (not a product): real names restored — TallyDrive for the paid product, Cloud Backup Solution for the service page; kept whole-computer + AES-256 copy and no-pricing wording, news article retitled "Why Do Mumbai Businesses Need Cloud Backup?"; seed 3 updates, verification 39/0](history/2026-11-30-ihaveu-name-removed.md)
 - [2026-11-30 — TallyDrive rebranded as "I Have U Cloud Backup": whole-computer backup (Tally data + local files) led by AES-256/RBAC/MFA encryption, no pricing copy on the backup page, menu label stays Cloud Backup Solution, all public mentions and SEO/Sara/news copy updated while slugs, SKUs, IDs and checkout stay unchanged; seed 3 updates, verification 39/0](history/2026-11-30-ihaveu-backup-rebrand.md)
 - [2026-11-30 — All 23 live news headlines converted to question form (How to / What / Why / Which, matching "How to Lock Data in TallyPrime"): visible titles + SERP titles rewritten, 15 ticker headlines synced, slugs and bodies untouched; verifier now compares live and ticker titles, seeded 20 updates, 39/0 pass](history/2026-11-30-all-news-headlines-question-style.md)
 - [2026-11-30 — Official WhatsApp number is 9321028664 everywhere: env + live settings + Vercel Production/Preview, app fallbacks and all UI/email/news CTA copy decoupled from the support mobile, six brochure PDFs patched, live news/learning content scrubbed; no push/deploy yet](history/2026-11-30-official-whatsapp-number-everywhere.md)

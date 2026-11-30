@@ -8,7 +8,7 @@ export const metadata = seoMetadata({
   title: "Back Up Tally Automatically",
   description: "Automated TallyPrime backup with centralised management and 1-click restore. Protect your books from data loss.",
   path: "/cloud/backup-for-tally",
-  keywords: ["backup for tally", "tally cloud backup", "tally backup", "tally data backup", "disaster recovery tally", "i have u", "whole computer backup"],
+  keywords: ["backup for tally", "tally cloud backup", "tally backup", "tally data backup", "disaster recovery tally", "cloud backup solution", "whole computer backup"],
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

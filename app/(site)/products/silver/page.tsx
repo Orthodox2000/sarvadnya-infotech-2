@@ -33,7 +33,7 @@ const features = [
   { title: 'Instant Business Insights', desc: 'Stop waiting for the accountant. See your daily cash flow, pending payments, and profit margins with a single click.' },
   { title: 'Complete Data Privacy', desc: 'Your financial data stays securely on your own local machine. You are in total control of who sees your business numbers.' },
   { title: 'Grows With Your Business', desc: 'Start small with one user. When you\'re ready to expand, easily upgrade to a multi-user setup without re-entering any of your old data.' },
-  { title: 'Cloud Backup Ready', desc: 'Pair Silver with I Have U for AES-256 encrypted backup of your Tally data and local files to the cloud.' },
+  { title: 'Cloud Backup Ready', desc: 'Pair Silver with TallyDrive for AES-256 encrypted backup of your Tally data and local files to the cloud.' },
 ];
 
 const faqs: { q: string; a: string; cta?: { label: string; type: string } | { label: string; href: string } }[] = [
@@ -731,7 +731,7 @@ export default function TallySilverPage() {
               ]}
               exploreLinks={[
                 { href: '/products/gold', label: 'TallyPrime Gold (advanced, multi-user)' },
-                { href: '/products/tallydrive', label: 'I Have U cloud backup' },
+                { href: '/products/tallydrive', label: 'Cloud Backup Solution' },
               ]}
             />
 

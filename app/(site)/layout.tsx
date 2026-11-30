@@ -41,7 +41,7 @@ const NotificationToast = dynamic(() => import("../components/NotificationToast"
 export const metadata: Metadata = {
   title: { default: 'Sarvadnya Infotech LLP — Tally Certified Partner Since 2008', template: '%s | Sarvadnya Infotech LLP' },
   description:
-    'Tally Certified Partner trusted by 1500+ businesses. TallyPrime, Tally on Cloud, AMC, Tally on WhatsApp, I Have U encrypted cloud backup, HRMS, TDL customization & corporate training.' + CONTACT_SUFFIX,
+    'Tally Certified Partner trusted by 1500+ businesses. TallyPrime, Tally on Cloud, AMC, Tally on WhatsApp, encrypted cloud backup, HRMS, TDL customization & corporate training.' + CONTACT_SUFFIX,
 };
 
 // CHANGE: 2026-11-25 — removed getSettingsData() and the layout's DB read entirely.

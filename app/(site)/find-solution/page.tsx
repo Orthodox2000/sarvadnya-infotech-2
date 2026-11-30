@@ -188,7 +188,7 @@ const RECOMMENDATION_MAP: Record<string, { label: string, category: string }> = 
   tallyServer: { label: 'TallyPrime Server', category: 'CORE SOFTWARE' },
   tss: { label: 'TSS Renewal', category: 'SERVICES' },
   cloud: { label: 'AWS Cloud for Tally', category: 'CLOUD' },
-  backup: { label: 'I Have U Cloud Backup', category: 'SECURITY' },
+  backup: { label: 'Cloud Backup Solution', category: 'SECURITY' },
   amc: { label: 'Priority AMC Support', category: 'SERVICES' },
   tdl: { label: 'Process Automation (TDL)', category: 'AUTOMATION' },
   mobile: { label: 'BizAnalyst Mobile App', category: 'MOBILE' },

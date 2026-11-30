@@ -92,7 +92,7 @@ const NAV_SECTIONS: Section[] = [
     { heading: 'Do More with Tally', items: [
       ...menuItemsById(['tp-do-more']).map((item): Item => ({ ...item, label: 'All Do More Solutions' })),
       ...menuItemsById(['tp-cloud']),
-      // CHANGE: 2026-11-30 — owner rebranded the backup product as "I Have U". The menu
+      // CHANGE: 2026-11-30 — owner rebranded the backup product as "TallyDrive". The menu
       // label stays "Cloud Backup Solution"; it opens the full-system incremental backup
       // page (AES-256 encrypted, including local files). No price promise in public copy.
       ...menuItemsById(['tp-backup']).map((item): Item => ({

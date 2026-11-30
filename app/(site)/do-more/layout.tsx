@@ -6,9 +6,9 @@ import { seoMetadata } from "@/lib/seo";
 // CHANGE: 2026-10-29 — action-first title + tightened description for CTR (impressions without clicks).
 export const metadata = seoMetadata({
   title: "Do More With Tally: Cloud & HRMS",
-  description: "Cloud access, I Have U encrypted cloud backup, HRMS and TallyCapital financing — add-ons that extend what TallyPrime does.",
+  description: "Cloud access, encrypted cloud backup, HRMS and TallyCapital financing — add-ons that extend what TallyPrime does.",
   path: "/do-more",
-  keywords: ["do more with tally", "tally cloud access", "i have u", "tally hrms", "tallycapital"],
+  keywords: ["do more with tally", "tally cloud access", "cloud backup", "tally hrms", "tallycapital"],
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

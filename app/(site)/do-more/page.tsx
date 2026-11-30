@@ -35,7 +35,7 @@ export default function DoMorePage() {
       logo: "/tally on cloud.png"
     },
     {
-      name: "I Have U Cloud Backup",
+      name: "Cloud Backup Solution",
       description: "Automatic encrypted backup of your entire computer - Tally data, documents and local files - with 1-click restore.",
       tags: ["AUTO BACKUP", "1-CLICK RESTORE", "BANK-LEVEL SECURITY"],
       link: "/products/tallydrive",

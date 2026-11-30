@@ -51,7 +51,7 @@ export const SITE_KEYWORDS = [
 ];
 
 export const SITE_DESCRIPTION =
-  'Tally Certified Partner trusted by 1500+ MSMEs. TallyPrime (Silver, Gold, Server), Tally on Cloud, AMC, Tally on WhatsApp, I Have U encrypted cloud backup, HRMS, TDL customization & corporate training.' + CONTACT_SUFFIX;
+  'Tally Certified Partner trusted by 1500+ MSMEs. TallyPrime (Silver, Gold, Server), Tally on Cloud, AMC, Tally on WhatsApp, encrypted cloud backup, HRMS, TDL customization & corporate training.' + CONTACT_SUFFIX;
 
 const parallelPath = (path: string) =>
   path === '' ? SITE_URL : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;

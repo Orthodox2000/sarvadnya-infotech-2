@@ -418,7 +418,7 @@ export default function TSSPage() {
             { href: '/news/tally-tss-expiry-meaning', label: "TSS expiry: what 'TSS Expired' means on your licence" },
           ]}
           exploreLinks={[
-            { href: '/products/tallydrive', label: 'I Have U cloud backup' },
+            { href: '/products/tallydrive', label: 'Cloud Backup Solution' },
             { href: '/products/gold', label: 'TallyPrime Gold (advanced, multi-user)' },
           ]}
         />
