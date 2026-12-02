@@ -89,6 +89,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // CHANGE: 2026-11-30 — new premium consulting service page.
     '/services/expert-advice',
     '/services/mobile-app-biz',
+    // CHANGE: 2026-12-01 — installation page for the mobile app (linked from the service page).
+    '/services/mobile-app-biz/download',
     '/services/tally-on-whatsapp',
     '/services/tdl',
     '/services/tss',
@@ -114,6 +116,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/services',
     '/services/expert-advice',
   ]);
+  // CHANGE: 2026-12-01 — the new 2027 renewal hub is a campaign target, so it gets the
+  // commercial weight (0.9) instead of the 0.7 given to the rest of the news archive.
+  // This does not add a URL: articleEntries already comes from getNews(), so the article
+  // is listed the moment it is seeded and never becomes a stale hand-written sitemap row.
+  const priorityArticleSlugs = new Set(['how-to-renew-tss-in-2027']);
   const staticEntries = routes.map((route) => ({
     url: `${baseUrl}${route}`,
     changeFrequency: 'weekly' as const,
@@ -133,7 +140,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           // publish date must not claim it was modified on every crawl.
           lastModified: iso ? new Date(iso) : undefined,
           changeFrequency: 'weekly' as const,
-          priority: 0.7,
+          priority: priorityArticleSlugs.has(n.slug) ? 0.9 : 0.7,
         };
       });
   } catch (e) {

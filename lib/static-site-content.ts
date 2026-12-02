@@ -31,7 +31,23 @@ export type TickerNews = Pick<NewsItem, 'title' | 'description' | 'slug' | 'date
 // ticker never points at a dead URL.
 // CHANGE: 2026-11-30 - owner: all ticker headlines now use the question style of the seeded
 // articles, so the snapshot and /news/[slug] show the same question.
+// CHANGE: 2026-12-01 - the 2027 TSS renewal hub leads the ticker; the two retitled TSS posts
+// (ERP 9 closure, offline renewal) are updated here in the same pass because the ticker reads
+// this snapshot, not the DB. Titles must stay byte-identical to scripts/seed_news.mjs - the
+// read-only verifier compares them.
 export const STATIC_NEWS: TickerNews[] = [
+    {
+        slug: 'free-trial-tally-on-mobile',
+        title: 'How to Start the Free 7-Day Trial of Tally on Your Mobile Phone',
+        date: 'December 1, 2026',
+        description: 'Start the 7-day free trial of Tally on your mobile phone: install the connector on the Tally computer, add your company, then sign in on the app.',
+    },
+    {
+        slug: 'how-to-renew-tss-in-2027',
+        title: 'How to Renew TSS in 2027: TallyPrime, Tally Website or a Partner',
+        date: 'December 1, 2026',
+        description: 'Renew TSS in 2027: inside TallyPrime (Alt+R or F9), on the Tally Solutions website, or through a Tally partner with GST invoice and online payment.',
+    },
     {
         slug: 'why-our-tally-support-stands-out',
         title: 'Why Choose Our Tally Support? 15-Min Average Reply, 150+ Daily Fixes',
@@ -76,9 +92,9 @@ export const STATIC_NEWS: TickerNews[] = [
     },
     {
         slug: 'how-to-renew-tally-tss-offline',
-        title: 'How to Renew Tally TSS Offline: Steps, Requirements & When to Contact Us',
+        title: 'How to Renew TSS Offline in 2027 When Online Renewal Fails',
         date: 'October 22, 2026',
-        description: 'Guide to renewing Tally Software Services (TSS) offline when online renewal is not possible - the process, the serial number you need, and how a Tally partner can help.',
+        description: 'Renew TSS offline when online renewal is not possible: the process, the serial number you need, and how a Tally partner can help.',
     },
     {
         slug: 'what-is-tally-capital',

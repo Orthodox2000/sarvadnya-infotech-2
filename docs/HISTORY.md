@@ -17,6 +17,20 @@
 
 ## Index (newest first)
 
+### 2026-12
+
+- [2026-12-02 — Mobile trial copy scrubbed of all cost/payment-method wording (only the 7-day term remains), "We can install it for you" now opens the pre-filled site form, every setup step carries WhatsApp/call support, and both mobile pages pass width + modal probes at 360-1440 px; seed updated 1, verified 39/0, clean build 182/182](history/2026-12-02-mobile-trial-wording-modal-and-width-audit.md)
+
+- [2026-12-01 — Cookie notice's hand-drawn 20px icon (sub-pixel crumbs) replaced with legible `lucide-react` `Cookie`/`X` glyphs, and the navbar mega panel's `autoFocus` removed so hovering a nav item no longer scroll-jumps the sticky page](history/2026-12-01-cookie-icon-and-nav-hover-scroll.md)
+
+- [2026-12-01 — `/services/tss` gains a linear "How to Renew TSS" section with exactly two routes (inside TallyPrime via Alt+R/F9, and on our website via the renewal form), no card grid; FAQ JSON-LD and cross-link label aligned](history/2026-12-01-tss-renewal-2027-article-and-news-title-pass.md#9-services-tss-linear-two-route-renewal-steps)
+
+- [2026-12-01 — Sitemap gives the 2027 renewal hub 0.9 priority (all other articles stay 0.7), and seven descriptive hub titles become action/question-first (`/news`, `/services`, `/products`, `/cloud`, `/cloud/windows`, `/cloud/tallycloudaccess`, `/modules`), all ≤60 chars incl. brand](history/2026-12-01-tss-renewal-2027-article-and-news-title-pass.md#8-follow-up-same-day-sitemap--actionquestion-title-pass)
+
+- [2026-12-01 — New "How to Renew TSS in 2027" article covering all three routes (TallyPrime `Alt+R`/`F9`, the Tally Solutions website, and a partner with GST invoice + website payment), plus a 2027 title pass that re-scopes the ERP 9 and offline posts instead of duplicating the hub, retitles `/services/tss` for `renew tss 2027`, syncs the ticker snapshot, and seeds the live cluster (1 inserted, 2 updated)](history/2026-12-01-tss-renewal-2027-article-and-news-title-pass.md)
+
+- [2026-12-01 — Tally on Mobile page renamed and given a dedicated download page built around the single tracking link `?SARVAD-SIWEB` (device-aware: store on a mobile phone, connector on desktop). The flow is framed as claiming the 7-day free trial (7-day term, no coupon; account creation starts it): two halves "your mobile phone, then Tally", five self-hosted setup screenshots, trial chips/FAQs, and a news article `free-trial-tally-on-mobile` ("How to Start the Free 7-Day Trial of Tally on Your Mobile Phone") seeded live (1 inserted, 24 unchanged, 25 total) and verified 39/0; unverifiable claims removed](history/2026-12-01-tally-on-mobile-rename-and-download-page.md)
+
 ### 2026-11
 
 - [2026-11-30 — Products hover gaps fixed: Silver, Gold, Tally Cloud Access, TallyDrive and TallyCapital had no `description` in the nav catalogue, so lifted rows rendered a bare label and an empty block; added short on-page-grounded one-liners so both columns read as a consistent list](history/2026-11-30-products-hover-missing-descriptions-fixed.md)

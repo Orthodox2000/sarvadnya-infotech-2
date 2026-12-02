@@ -65,6 +65,104 @@ const REMOVED_NEWS_SLUGS = [
 // SAME title/description values instead of keeping a second copy that silently drifts.
 const ALL_POSTS = [
   {
+    // CHANGE: 2026-12-01 — owner: publish the free-trial process for the Tally on Mobile app in
+    // the news section. Facts are limited to what the vendor publishes about the trial: 7 days,
+    // the 7-day term, and the connector account being the thing that starts it.
+    // Cost and payment-method wording was removed at the owner's request. No price is quoted
+    // (the site publishes no app prices), no rating and no user count.
+    slug: 'free-trial-tally-on-mobile',
+    title: 'How to Start the Free 7-Day Trial of Tally on Your Mobile Phone',
+    seoTitle: 'Tally Free Trial on Mobile Phone',
+    date: 'December 1, 2026',
+    category: 'Tally on Mobile',
+    description: 'Start the 7-day free trial of Tally on your mobile phone: install the connector on the Tally computer, add your company, then sign in on the app.',
+    tags: ['tally mobile app free trial', 'free trial tally on mobile', 'tally on mobile phone', 'tally app free trial', 'tally mobile app setup', 'tally on mobile download'],
+    link: '/services/mobile-app-biz/download',
+    author: 'Sarvadnya Infotech LLP',
+    faqs: [
+      {
+        q: 'Is the Tally on Mobile trial really free?',
+        a: 'Yes. The trial runs for 7 days. There is no coupon code or separate trial form either - the account you create in the connector during setup is the trial.'
+      },
+      {
+        q: 'Do I need a Tally licence to use the trial?',
+        a: 'Yes. The app reads a company that is open in Tally, so a working Tally licence on the computer is required. The trial is for the mobile app and its connector, not for Tally itself.',
+      },
+      {
+        q: 'Can I install the app on my mobile phone first?',
+        a: 'You can, but the app will show no data until the connector has added your company and finished the first sync. Either order works as long as you use the same email on the mobile phone and in the connector.',
+      },
+      {
+        q: 'What happens after the 7 days end?',
+        a: 'The app needs an active plan to keep syncing with Tally. The trial ends after 7 days and you decide then whether to continue. When you are ready, ask us for the current plan for your number of companies and users and we will send a GST invoice.'
+      },
+      {
+        q: 'Is my Tally data safe during the trial?',
+        a: 'Your books stay in your own Tally. The connector sends them to the app encrypted while they travel, and the last synced data stays readable on the mobile phone without a network.',
+      },
+    ],
+    content: `If you already run Tally, you can use the Tally on Mobile app free for 7 days before you pay anything. It is not a demo with sample data: the app reads the companies that are already in your Tally, so the dashboard shows your own sales, stock and outstanding from the first sync.
+
+What the 7-day trial covers:
+
+- Dashboard with cash and bank position, daily sales and profit
+- Party ledgers, ageing and outstanding lists
+- Godown-wise stock, item movement and business reports
+- Payment reminders and invoice sharing over WhatsApp, email or SMS
+- Data entry from the app - sales and purchase invoices, orders, receipts and payments
+- Geo-tagged check-in and check-out for a sales team, with limited access per user
+- Multiple companies under the same login
+
+The trial runs for 7 days. There is no coupon code and no separate trial form - the account you create during setup is the trial.
+
+What you need before you start:
+
+- A Tally licence running on a 64-bit Windows 10 or later computer (TallyPrime, or Tally ERP 9 for existing users)
+- The company you want to see on the mobile phone, opened in Tally
+- A mobile phone with an internet connection - Android 4.0 and above, or an iPhone or iPad with about 2 GB free
+- About 10 minutes
+
+Step 1 - Open the download link on the Tally computer
+
+On a computer the link opens the desktop application download instead of an app store. That desktop application is the connector: it reads Tally and syncs your data to the mobile phone. Install it, then enter the email address you want to use for the account.
+
+Step 2 - Create the account or sign in
+
+If you are new, sign up with your name, email, mobile number and a password. If the email is already registered, sign in with the same password. This account is what starts the 7-day trial, so keep the email and password ready - the same ones go into the app on the mobile phone.
+
+Step 3 - Add your company
+
+Keep the company open in Tally. When Tally runs on the usual port 9000, the connector finds it automatically; if the port was changed, type the number. Select the company you want on the mobile phone and press Add.
+
+Step 4 - Choose the start month, press Done, then Restart
+
+Pick the timezone and the month from which you want the data, then press Done. When the connector asks, press Restart. The first sync then runs in the background and can take a few minutes depending on how many vouchers you have. Leave Tally open until it finishes.
+
+Step 5 - Install the app on your mobile phone
+
+Open the same download link on your mobile phone. It reads the device and opens Google Play on Android or the App Store on iPhone and iPad - you do not choose a store. Install the app and open it.
+
+Step 6 - Sign in with the same email
+
+Use the email and password from step 2. The app picks up the company you added and shows the dashboard, reports and outstanding lists. From then on the last synced data stays readable on the mobile phone even without a network, and new entries appear after the next sync with Tally.
+
+If the app shows no data:
+
+- Check that the connector is still running on the Tally computer and that the company is open in Tally
+- Check that the mobile phone has internet for the first sync
+- Reopen the app after the sync finishes
+
+What happens after the 7 days:
+
+The app needs an active plan to keep syncing with Tally. The trial ends after 7 days and you decide then whether to continue. When you are ready, ask us for the current plan for your number of companies and users - you get a GST invoice and a licensed setup rather than a fresh install.
+
+Need the trial set up for you?
+
+This is the part most businesses prefer to hand over. We are a Tally Certified Partner since 2008 and we install the connector, add your companies and hand the app over to your team in one remote session, so the trial is spent using the app instead of setting it up. Message us on WhatsApp at +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com.
+
+To do it yourself, start on our download page at /services/mobile-app-biz/download - the link there is the same one for the mobile phone and for the Tally computer.`,
+  },
+  {
     slug: 'tally-partner-mumbai',
     title: 'How to Choose the Right Tally Partner in Mumbai: Checklist (Star Rating, TSS, AMC)',
     seoTitle: 'Tally Partner in Mumbai: Checklist',
@@ -131,20 +229,24 @@ If your team is still fixing reports in Excel after Tally exports them, evaluate
     // CHANGE: 2026-11-03 — GSC 28d: 59 impressions, 0 clicks, position 6.78. "What Changed" is
     // vague; the change itself (ERP 9 TSS renewal discontinued 16 August 2026) is the hook and
     // is already the article's own first fact.
+    // CHANGE: 2026-12-01 — owner: 2027 title pass. The new hub post
+    // (how-to-renew-tss-in-2027) owns "how to renew tss" intent, so this post keeps the ERP 9
+    // closure intent it actually ranks for and carries 2027 in the title instead of duplicating
+    // the hub. Body gets one sentence so a 2027 reader knows the closure still stands.
     slug: 'tally-tss-renewal-2026',
-    title: 'How to Renew Tally TSS in 2026 After ERP 9 Renewals Stopped',
-    seoTitle: 'How to Renew Tally TSS in 2026',
+    title: "Why Can't You Renew TSS on Tally ERP 9 in 2027?",
+    seoTitle: 'Tally ERP 9 TSS Renewal 2027',
     date: 'August 28, 2026',
     category: 'TSS & Renewals',
-    description: 'TSS renewal on Tally.ERP 9 was discontinued from 16 August 2026. What that means for your licence, who gets a free TallyPrime upgrade, and how to renew.',
-    tags: ['tally renewal', 'tally tss', 'tally prime renewal', 'tally tss renewal', 'tally erp 9 tss renewal', 'tally erp 9 upgrade to tallyprime'],
+    description: 'Tally.ERP 9 TSS renewal was discontinued on 16 August 2026, so 2027 has no renewal to buy. Who upgrades to TallyPrime free, and what to plan.',
+    tags: ['tally renewal', 'tally tss', 'tally prime renewal', 'tally tss renewal', 'tally erp 9 tss renewal', 'tally erp 9 tss renewal 2027', 'tally erp 9 upgrade to tallyprime'],
     link: '/services/tss',
     author: 'Sarvadnya Infotech LLP',
     content: `Tally TSS (Tally Software Services) is the annual subscription behind a TallyPrime licence - it keeps the software current with statutory releases, provides the connected services a business actually uses every week, and keeps support available. When TSS lapses, you can still open your data and enter vouchers, but compliance updates and connected features stop.
 
-The 2026 change that matters most is not a price change. It is a closure.
+The change that matters most for ERP 9 users is not a price change. It is a closure - and it is still the rule in 2027.
 
-From 16 August 2026, TSS renewal on Tally.ERP 9 has been discontinued for all customers. If you are still running Tally.ERP 9, there is no renewal left to buy - the decision in front of you is an upgrade to TallyPrime, not another year of ERP 9. That changes the arithmetic completely: a business that had budgeted for a renewal now has to budget for a licence, and the earlier that is planned, the less disruptive it is.
+From 16 August 2026, TSS renewal on Tally.ERP 9 has been discontinued for all customers. The calendar has moved on, but the position has not: if you are still running Tally.ERP 9, there is no renewal left to buy. The decision in front of you is an upgrade to TallyPrime, not another year of ERP 9. That changes the arithmetic completely: a business that had budgeted for a renewal now has to budget for a licence, and the earlier that is planned, the less disruptive it is.
 
 Who upgrades free and who pays:
 
@@ -173,6 +275,122 @@ A practical checklist before you renew:
 - If you are on ERP 9, treat it as an upgrade decision and ask for the free-eligibility check before assuming a cost
 
 Sarvadnya Infotech handles TSS renewals and ERP 9 to TallyPrime upgrades for businesses anywhere in India - metro, city or town. We check your serial number, confirm whether the upgrade is free or paid, and handle the migration. If your renewal date is within the next two months, get in touch so nothing stops working while you decide.`,
+  },
+  {
+    // CHANGE: 2026-12-01 — owner: new 2027 renewal hub. The brief named all three routes
+    // (inside TallyPrime, on the Tally website, through a partner) and asked for the partner
+    // route to be promoted, including website-based payment. Every step below is checked
+    // against TallyHelp's "Renew TSS" page and tallysolutions.com/renew-tss: Alt+R only
+    // appears when renewal is due, F9 renews from Manage License, the licence is updated with
+    // Ctrl+F5 (Tally.NET ID + administrator password), a rental renewal carries TSS for the
+    // rental period, and Tally.ERP 9 has had no renewal since 16 August 2026. No price, no
+    // discount and no "bonus month" is claimed - the pinned TSS facts in AGENTS.md section 5.3
+    // forbid all three. ASCII-only, per the seed-file rule.
+    slug: 'how-to-renew-tss-in-2027',
+    title: 'How to Renew TSS in 2027: TallyPrime, Tally Website or a Partner',
+    seoTitle: 'How to Renew TSS in 2027',
+    date: 'December 1, 2026',
+    category: 'TSS & Renewals',
+    description: 'Renew TSS in 2027: inside TallyPrime (Alt+R or F9), on the Tally Solutions website, or through a Tally partner with GST invoice and online payment.',
+    tags: ['how to renew tss in 2027', 'tss renewal 2027', 'renew tss in tallyprime', 'tss renewal online', 'tss renewal through tally partner', 'tally software services', 'tally tss renewal', 'tss validity 1 year 2 years'],
+    link: '/services/tss',
+    author: 'Sarvadnya Infotech LLP',
+    faqs: [
+      {
+        q: 'How do I renew TSS in 2027?',
+        a: 'You can renew in any of three ways: from inside TallyPrime (press Alt+R when the renewal is due, or F1 (Help) > Settings > License > Manage License and then F9 (Renew TSS)), on the Tally Solutions TSS renewal page in a browser, or through an authorised Tally partner who renews the subscription against your serial number. Every route renews the same serial number for 1 year or 2 years.',
+      },
+      {
+        q: 'What is TSS used for?',
+        a: 'TSS (Tally Software Services) covers the connected side of TallyPrime: e-invoicing and e-way bill generation, GST return filing and GSTR-2A/2B downloads, connected banking and auto bank reconciliation, anywhere access to reports, data sync across locations, WhatsApp reports, product updates and statutory releases, and technical support against the serial number. It is separate from the licence itself.',
+      },
+      {
+        q: 'Can I renew TSS myself without a partner?',
+        a: 'Yes. From the Gateway of Tally press Alt+R (Manage TSS Renewal) when the option is shown, or open F1 (Help) > Settings > License > Manage License and press F9 (Renew TSS). TallyPrime opens the Tally Solutions renewal page with your licence details filled in, where you choose 1 year or 2 years and pay online. After payment, update the licence from Manage License so the new end date appears.',
+      },
+      {
+        q: 'Can I renew TSS after it has expired?',
+        a: 'Yes. A lapsed TSS can still be renewed against the same serial number. The alternative to renewing is a longer gap in which statutory updates, e-invoicing, e-way bills, GST filing utilities and connected banking stop working, so renew as soon as the expiry is noticed and confirm the coverage start and end dates at renewal.',
+      },
+      {
+        q: 'Does renewing a rental licence renew TSS too?',
+        a: 'Yes. On a TallyPrime rental licence, TSS is renewed automatically for the rental period when the rental licence is renewed. A perpetual licence is different: the licence itself never expires, so only TSS has a renewal date.',
+      },
+      {
+        q: 'Can I still renew TSS for Tally.ERP 9 in 2027?',
+        a: 'No. Tally discontinued TSS renewal on Tally.ERP 9 for all customers from 16 August 2026, so there is no renewal to buy in 2027. The path forward is an upgrade to TallyPrime - free where TSS was active on or after 9 November 2020, paid otherwise - and the existing data file is converted rather than re-entered.',
+      },
+    ],
+    content: `Renewing TSS in 2027 comes down to three routes: renew it inside TallyPrime, renew it on the Tally Solutions website, or hand the serial number to an authorised Tally partner. All three renew the same serial number for the same 1-year or 2-year term, so pick the route by how you want to pay and who should hold the GST invoice.
+
+What TSS is used for:
+
+- Connected services: e-invoice generation, e-way bills, GSTR-2A/2B downloads, GSTIN validation and GST return filing from inside TallyPrime
+- Product updates: new releases and statutory changes, including the latest TallyPrime release
+- Banking: connected banking, auto bank reconciliation and updated cheque formats
+- Anywhere access: business reports in a browser or through TVU, plus remote access to TallyPrime
+- Data sync: branches, warehouses and offices working on the same books
+- WhatsApp: sending invoices and reports to customers from TallyPrime
+- Support: technical support against a valid serial number
+
+TSS is not the licence, and the difference decides how much a renewal matters. A perpetual TallyPrime licence never expires - you own it - so when TSS lapses the software still opens, your vouchers and masters stay intact, but updates, statutory changes, connected services and support stop. A TallyPrime rental licence is different: it carries its own end date, the software stops when that period ends, and renewing the rental also renews TSS for the rental period.
+
+Keep these ready before you start:
+
+- Serial number - F1 (Help) > Settings > License > Manage License
+- Tally Account ID - the registered e-mail / Tally.NET ID on the licence; licence information is also shown under F1 (Help) > About
+- GSTIN, billing name, address and state, because the renewal is invoiced against them
+- Current TSS coverage end date, so you renew the right licence and nothing you have retired
+- Whether you want 1 year or 2 years
+
+Route 1 - renew inside TallyPrime (no partner involved):
+
+1. Open TallyPrime. When the renewal is due, the Gateway of Tally shows the Alt+R (Manage TSS Renewal) option.
+2. Or press F1 (Help) > Settings > License > Manage License, then F9 (Renew TSS).
+3. TallyPrime opens the Tally Solutions renewal page with your licence details filled in. Choose a 1-year or 2-year term.
+4. Check the GST and billing details, accept the commercial agreement and privacy policy, and pay online - the payment screen lists the accepted modes, and net banking is one of them.
+5. On successful payment, the confirmation reaches your registered e-mail address.
+6. Back in TallyPrime, open Manage License and press Ctrl+F5 (Update). Enter the Tally.NET ID and the administrator password. The new coverage end date appears only after this update.
+
+If the renewal is not due yet, Alt+R will not be visible - that is normal, not a missing licence. When the prompt does appear you can also press I (Snooze Until Next Release) or M (Remind Me After 7 Days) to move the reminder instead of renewing immediately.
+
+Route 2 - renew on the Tally Solutions website:
+
+1. Open the TSS renewal page on tallysolutions.com and scroll to the Renew TSS section.
+2. Choose 1 year or 2 years.
+3. Review the licence details, then select Renew Now.
+4. In the Online Buy screen, fill in the billing details and the serial number.
+5. Accept the Commercial Agreement and the Privacy Policy, then select Proceed to payment and pay by your preferred mode. For net banking, pick Net Banking on the payment screen and follow your bank's steps.
+6. Update the licence from Manage License (Ctrl+F5) so the new end date shows in TallyPrime.
+
+This route is useful when the machine running TallyPrime has no reliable internet connection or the in-product renewal does not open. On a rental licence you do not need a separate TSS purchase at all - renewing the rental licence covers TSS for that rental period.
+
+Route 3 - renew through an authorised Tally partner (the route most SMEs use):
+
+1. Share the serial number, or the Tally Account ID shown under F1 (Help) > About, with the partner.
+2. The partner verifies the licence edition (Silver, Gold or Server) or the Auditor plan, the expiry date and the exact period you need.
+3. You receive a quote with GST against your company details, and pay by UPI, NEFT/RTGS or card - or directly on the partner's website, so the invoice and the payment record stay together.
+4. The partner processes the renewal against your serial number and shares the confirmation.
+5. Update the licence in TallyPrime, and confirm the new coverage end date with the partner in writing.
+
+This is the route we handle at Sarvadnya Infotech LLP. We have been a Tally Certified Partner since 2008, work from CBD Belapur in Navi Mumbai, and have renewed TSS for 1,500+ businesses - Silver, Gold and Server licences, plus the Auditor plan - for companies anywhere in India, fully remotely. You get the GST invoice, the renewed serial number confirmed back to you, and one person to ask if the date does not look right. Payment can be made on our website or by UPI, NEFT/RTGS or card.
+
+After the renewal, do two things:
+
+- Update the licence from Manage License, then confirm the new end date on the same screen
+- Install any pending release: TallyPrime shows a red dot near F1 (Help) and an Upgrade to Latest Release button when a new version is available. A renewal restores your right to the update; it does not install it for you.
+
+How to plan the 2027 renewal cycle:
+
+- Put the TSS expiry date in your compliance calendar next to the GST due dates
+- Check it once a quarter on the Manage License screen, not once a year
+- Renew before expiry so no filing week runs on a restricted licence
+- Confirm the coverage start and end dates at renewal rather than assuming the new period begins on a particular date
+- If you run several companies or machines, list every serial number first so you renew what is live and drop what is retired
+
+One closure still matters in 2027: TSS renewal on Tally.ERP 9 was discontinued for all customers from 16 August 2026. There is no ERP 9 renewal to buy, so the decision there is an upgrade to TallyPrime, not another year of the old subscription.
+
+Need the renewal done for you? Send the serial number to Sarvadnya Infotech LLP on WhatsApp at +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. You can also see the 1-year and 2-year plan options and pay online on our TSS renewal page once the period is confirmed.`,
   },
   {
     slug: 'tally-3-star-partner-mumbai',
@@ -869,13 +1087,16 @@ See the TallyPrime license options on our products page, or contact Sarvadnya In
     // closure (that licence can no longer be renewed at all) and the licence-update step that
     // has to happen before the new date shows. Description switched to ASCII (it carried a
     // curly apostrophe, which the seed file's ASCII-only rule forbids).
+    // CHANGE: 2026-12-01 — owner: 2027 title pass. 2027 added to the headline and SERP title.
+    // The offline route is a distinct intent from the new online-renewal hub
+    // (how-to-renew-tss-in-2027), so the two keep separate titles.
     slug: 'how-to-renew-tally-tss-offline',
-    title: 'How to Renew Tally TSS Offline: Steps, Requirements & When to Contact Us',
-    seoTitle: 'How to Renew Tally TSS Offline',
+    title: 'How to Renew TSS Offline in 2027 When Online Renewal Fails',
+    seoTitle: 'How to Renew TSS Offline in 2027',
     date: 'October 22, 2026',
     category: 'Tally Prime',
-    description: 'Guide to renewing Tally Software Services (TSS) offline when online renewal is not possible - the process, the serial number you need, and how a Tally partner can help.',
-    tags: ['tss renewal', 'tss offline renewal', 'renew tally tss', 'tally prime tss renewal', 'tally software services'],
+    description: 'Renew TSS offline when online renewal is not possible: the process, the serial number you need, and how a Tally partner can help.',
+    tags: ['tss renewal', 'tss offline renewal', 'tss offline renewal 2027', 'renew tally tss', 'tally prime tss renewal', 'tally software services'],
     link: '/services/tss',
     author: 'Sarvadnya Infotech LLP',
     content: `Tally Software Services (TSS) keeps your TallyPrime updated with the latest statutory changes like GST, e-Invoice, e-Way Bill and other compliance updates. In some cases the online renewal option may not work - because of network issues, licence conditions, or because the renewal prompt does not appear.

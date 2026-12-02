@@ -7,7 +7,7 @@ export const metadata = seoMetadata({
   title: "Track Tally Sales on Your Phone",
   description: "Access live Tally data, track your field sales team and send WhatsApp payment reminders from your phone.",
   path: "/services/mobile-app-biz",
-  keywords: ["tally mobile app", "biz analyst", "tally on mobile", "mobile tally", "sales tracking", "gps sales tracking"],
+  keywords: ["tally mobile app", "tally on mobile", "mobile tally", "sales tracking", "gps sales tracking"],
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
