@@ -66,6 +66,25 @@ Owner's list of unwanted metrics was `draft`, `TSS renewal` (total) and `FAQ ent
 Mail-originated visits therefore land as `source=email` leads and appear in the new UTM
 ranking panel and the submissions filter.
 
+## 4b. Follow-up — the lead graph no longer looks stretched (2026-12-02)
+
+Owner feedback after the first pass: *"graph design is bad and feels streched"*. The first
+rebuild kept `preserveAspectRatio="none"` over a fixed 320×88 viewBox, so on the wide 2/3
+dashboard card the SVG was scaled horizontally non-uniformly — the line looked flattened and
+the circular points rendered as ellipses.
+
+`Sparkline` in `sarvadnya-advanced/app/admin/page.tsx` now:
+
+- measures its container with `ResizeObserver` and renders the SVG **1:1 at that pixel width**
+  (no `preserveAspectRatio="none"`), so points stay round and stroke widths stay true;
+- derives a height from the measured width (`96–160 px`), so a wide card gets a taller chart
+  instead of a short stretched strip;
+- adds an axis label for the peak value and zero, dashed horizontal guides and a solid
+  baseline, keeps the gradient area, the last-point emphasis and the per-point `<title>`
+  tooltips;
+- moves the day labels inside the SVG, anchored to each point (first start / last end), so
+  they can never drift away from the data.
+
 ## 5. Verification
 
 Per the standing single-pass directive (root `AGENTS.md` §3) **no build, dev server,
