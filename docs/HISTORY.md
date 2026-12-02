@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-02 — Submission blocklist guards contact/email forms (blocked numbers saved for audit, no email, generic success), careers /me and IdCard show applied positions or "no applications yet" after account creation/apply, and indexable all-caps Tally UI/prompt labels normalized to proper case; reported fake number 6312969962 blocklisted and two fake submissions marked in prod DB](history/2026-12-02-blocklist-careers-status-and-tally-caps.md)
+
 - [2026-12-02 — Mobile trial copy scrubbed of all cost/payment-method wording (only the 7-day term remains), "We can install it for you" now opens the pre-filled site form, every setup step carries WhatsApp/call support, and both mobile pages pass width + modal probes at 360-1440 px; seed updated 1, verified 39/0, clean build 182/182](history/2026-12-02-mobile-trial-wording-modal-and-width-audit.md)
 
 - [2026-12-01 — Cookie notice's hand-drawn 20px icon (sub-pixel crumbs) replaced with legible `lucide-react` `Cookie`/`X` glyphs, and the navbar mega panel's `autoFocus` removed so hovering a nav item no longer scroll-jumps the sticky page](history/2026-12-01-cookie-icon-and-nav-hover-scroll.md)

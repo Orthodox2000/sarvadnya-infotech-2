@@ -9,18 +9,21 @@ import { ReferralCard } from './ReferralCard';
 // CHANGE: 2026-10-17 — candidate's own details, locked by default (unlock to edit).
 import { PersonalDetailsCard } from './PersonalDetailsCard';
 
+type CareersApplicationSummary = { jobId: string; jobTitle: string; appliedAt: string | null };
+
 interface IdCardProps {
   user: any;
   onLogout: () => Promise<void>;
   // CHANGE: 2026-10-17 — lets the account cards push a freshly-updated user back to the page so
   // the header (name/email) and application autofill reflect a saved edit without a reload.
   onUpdate?: (user: any) => void;
+  applications?: CareersApplicationSummary[];
 }
 
 // CHANGE: 2026-10-05 — the outer wrapper's `mb-6` was removed. It assumed IdCard was always the top
 // of a full-width section; inside the new /careers auth column that trailing margin pushed the
 // layout around. The gap is now owned by the call site (careers-client.tsx, profile/page.tsx).
-export function IdCard({ user, onLogout, onUpdate }: IdCardProps) {
+export function IdCard({ user, onLogout, onUpdate, applications = [] }: IdCardProps) {
   const [loggingOut, setLoggingOut] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [showChangePwd, setShowChangePwd] = useState(false);
@@ -117,6 +120,34 @@ export function IdCard({ user, onLogout, onUpdate }: IdCardProps) {
       {/* CHANGE: 2026-10-16 — referral code card sits with the other account settings
           (Change Password / Resume) because it is a per-account, display-only detail. */}
       <ReferralCard user={user} />
+
+      {/* CHANGE: 2026-12-02 — make application state explicit. Users were creating accounts
+          but not submitting forms; show "no applications yet" or list applied positions. */}
+      <div className="mt-4 rounded-2xl border border-[#E5F4F4] bg-[#F5F4ED]/30 p-4 relative z-10">
+        <div className="flex items-center justify-between gap-3">
+          <h4 className="text-xs font-black uppercase tracking-widest text-slate-500">Applications</h4>
+          <span className="text-[10px] font-bold text-slate-400">{applications.length}</span>
+        </div>
+        {applications.length === 0 ? (
+          <p className="mt-2 text-sm font-semibold text-slate-600">
+            You have not applied for any positions yet.
+          </p>
+        ) : (
+          <div className="mt-2 space-y-2">
+            <p className="text-xs font-semibold text-slate-500">You have applied for the following positions:</p>
+            <ul className="space-y-1.5">
+              {applications.map((app, idx) => (
+                <li key={`${app.jobId}-${app.jobTitle}-${idx}`} className="flex items-start justify-between gap-3 text-sm">
+                  <span className="font-semibold text-slate-800">{app.jobTitle}</span>
+                  {app.appliedAt ? (
+                    <span className="shrink-0 text-[11px] text-slate-400">{new Date(app.appliedAt).toLocaleDateString('en-IN')}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
 
       {/* CHANGE: 2026-10-17 — candidate details (locked by default; unlock to edit). Sits with
           the other account sections; the same values autofill the job application form. */}

@@ -7,14 +7,24 @@ import { useCallback, useEffect, useState } from 'react';
 // and NO job openings at all. It is no longer a gate. The contract is now a plain provider that
 // always renders `children` and merely SUPPLIES auth state, so the /careers two-column layout can
 // render openings on the left and the login/profile card on the right at the same time.
+export interface CareersApplicationSummary {
+  jobId: string;
+  jobTitle: string;
+  appliedAt: string | null;
+}
+
 export interface CareersAuthState {
   /** The signed-in candidate, or null while signed out / before the check resolves. */
   user: any;
+  /** Job applications linked to the signed-in account email. */
+  applications: CareersApplicationSummary[];
   /** False until the `/api/auth/careers/me` round-trip settles. The auth COLUMN waits on this;
    *  the openings list never does. */
   isAuthReady: boolean;
   /** Adopt a freshly authenticated candidate. Handed to <AuthForms onSuccess>. */
   setUser: (user: any) => void;
+  /** Re-fetch account + applications from /me. */
+  refreshAuth: () => Promise<void>;
   /** POST logout, then drop the local user so the column falls back to the login form. */
   signOut: () => Promise<void>;
 }
@@ -25,39 +35,67 @@ interface CareersAuthProviderProps {
 
 export function CareersAuthProvider({ children }: CareersAuthProviderProps) {
   const [user, setUser] = useState<any>(null);
+  const [applications, setApplications] = useState<CareersApplicationSummary[]>([]);
   const [isAuthReady, setIsAuthReady] = useState(false);
 
-  useEffect(() => {
-    // CHANGE: 2026-10-05 — the `cancelled` guard was added with the provider rename: this is a
-    // component that no longer unmounts on a state change (the old gate could swap branches
-    // mid-flight), so a slow /me response can resolve after the tree is gone.
-    let cancelled = false;
+  const refreshAuth = useCallback(async () => {
+    try {
+      const response = await fetch('/api/auth/careers/me', { cache: 'no-store' });
+      if (response.ok) {
+        const data = await response.json();
+        setUser(data.user || null);
+        setApplications(Array.isArray(data.applications) ? data.applications : []);
+        return;
+      }
+    } catch (err) {
+      console.error('Auth check failed:', err);
+    }
+    setUser(null);
+    setApplications([]);
+  }, []);
 
-    const checkAuth = async () => {
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
       try {
-        const response = await fetch('/api/auth/careers/me');
-        if (response.ok) {
+        const response = await fetch('/api/auth/careers/me', { cache: 'no-store' });
+        if (!cancelled && response.ok) {
           const data = await response.json();
-          if (!cancelled) setUser(data.user);
+          setUser(data.user || null);
+          setApplications(Array.isArray(data.applications) ? data.applications : []);
+        } else if (!cancelled) {
+          setUser(null);
+          setApplications([]);
         }
       } catch (err) {
         console.error('Auth check failed:', err);
+        if (!cancelled) {
+          setUser(null);
+          setApplications([]);
+        }
       } finally {
         if (!cancelled) setIsAuthReady(true);
       }
-    };
-
-    checkAuth();
-
+    })();
     return () => {
       cancelled = true;
     };
   }, []);
 
+  const setUserAndRefresh = useCallback((nextUser: any) => {
+    setUser(nextUser);
+    if (nextUser) {
+      void refreshAuth();
+    } else {
+      setApplications([]);
+    }
+  }, [refreshAuth]);
+
   const signOut = useCallback(async () => {
     await fetch('/api/auth/careers/logout', { method: 'POST' });
     setUser(null);
+    setApplications([]);
   }, []);
 
-  return <>{children({ user, isAuthReady, setUser, signOut })}</>;
+  return <>{children({ user, applications, isAuthReady, setUser: setUserAndRefresh, refreshAuth, signOut })}</>;
 }

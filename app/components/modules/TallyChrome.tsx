@@ -121,7 +121,8 @@ export function TallyChrome({
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#C5E3E3] bg-[#E5F4F4] px-3 py-1.5 text-[10px] text-[#033B38]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold">TALLY MAIN</span>
+            {/* CHANGE: 2026-12-02 — proper case for indexable/visible UI text (GSC indexing). */}
+            <span className="font-bold">Tally Main</span>
             <span aria-hidden="true">→</span>
             <span className="font-bold text-[#006569]">{crumb}</span>
           </div>

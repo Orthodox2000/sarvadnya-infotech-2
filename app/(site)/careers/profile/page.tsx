@@ -6,10 +6,13 @@ import Link from 'next/link';
 import Footer from '@/app/components/Footer';
 import { IdCard } from '@/app/components/careers/IdCard';
 
+type CareersApplicationSummary = { jobId: string; jobTitle: string; appliedAt: string | null };
+
 export default function CareersProfilePage() {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [user, setUser] = useState<any>(null);
+  const [applications, setApplications] = useState<CareersApplicationSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,10 +23,11 @@ export default function CareersProfilePage() {
 
   const checkAuth = async () => {
     try {
-      const res = await fetch('/api/auth/careers/me');
+      const res = await fetch('/api/auth/careers/me', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         setUser(data.user);
+        setApplications(Array.isArray(data.applications) ? data.applications : []);
       } else {
         // CHANGE: 2026-10-05 — was '/careers/login', which now itself redirects to /careers.
         // Pointing straight at /careers avoids a pointless double hop.
@@ -122,7 +126,7 @@ export default function CareersProfilePage() {
                   transitionDelay: '100ms',
                 }}
               >
-                <IdCard user={user} onLogout={handleLogout} onUpdate={handleUpdateUser} />
+                <IdCard user={user} onLogout={handleLogout} onUpdate={handleUpdateUser} applications={applications} />
               </div>
 
               {/* Account meta. CHANGE: 2026-10-17 — the old "Profile Details" grid (Name/Email/Phone)

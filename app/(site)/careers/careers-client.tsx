@@ -75,7 +75,7 @@ export function CareersClient() {
 
   return (
     <CareersAuthProvider>
-      {({ user, isAuthReady, setUser, signOut }) => {
+      {({ user, applications, isAuthReady, setUser, refreshAuth, signOut }) => {
         const isAuthenticated = !!user;
 
         // CHANGE: 2026-10-05 — applying is now a signed-in action (owner request). While signed out
@@ -243,7 +243,7 @@ export function CareersClient() {
                       <h2 className="mb-3 text-sm font-black uppercase tracking-widest text-slate-900">
                         Your account
                       </h2>
-                      <IdCard user={user} onLogout={signOut} onUpdate={setUser} />
+                      <IdCard user={user} onLogout={signOut} onUpdate={setUser} applications={applications} />
                     </div>
                   ) : (
                     <AuthForms onSuccess={setUser} focusSignal={loginFocusSignal} />
@@ -351,7 +351,10 @@ export function CareersClient() {
           {isAuthenticated ? (
             <QuickApplyModal
               isOpen={isModalOpen}
-              onClose={() => setIsModalOpen(false)}
+              onClose={() => {
+                setIsModalOpen(false);
+                void refreshAuth();
+              }}
               job={selectedJob}
               user={user}
             />

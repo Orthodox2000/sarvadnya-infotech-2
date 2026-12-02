@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { saveSubmission } from '@/lib/mongodb-utils';
 import { isValidEmail } from '@/lib/email';
 import { sendEmailDirect } from '@/lib/email-queue';
+import { isBlockedSubmissionContact, normalizeSubmissionContact } from '@/lib/submission-blocklist';
 import {
   getRequestMeta,
   lookupGeo,
@@ -138,8 +139,12 @@ export async function POST(request: Request) {
       content: String(rawData.utmParams.content || '').slice(0, 200) || undefined,
     } : undefined;
 
+    const normalizedContact = normalizeSubmissionContact(data.contact);
+    const blockedContact = await isBlockedSubmissionContact(normalizedContact);
     const submissionData = {
       ...data,
+      ...(normalizedContact ? { contactNormalized: normalizedContact } : {}),
+      ...(blockedContact ? { blocked: true, blockedReason: 'blocked-contact' } : {}),
       ip: meta.ip,
       userAgent: meta.userAgent || undefined,
       geo,
@@ -150,11 +155,30 @@ export async function POST(request: Request) {
     visitorLog('debug', 'submission enriched', {
       session: sessionId.slice(0, 8),
       country: geo?.country ?? null,
+      blockedContact,
     });
 
     // Always persist the submission first so no enquiry is ever lost
     const result = await saveSubmission(submissionData);
     const submissionId = result.insertedId.toString();
+
+    // CHANGE: 2026-12-02 — blocked contact numbers are saved for audit but never
+    // emailed. The form still receives a normal success response so bots do not
+    // learn which numbers are filtered.
+    if (blockedContact) {
+      visitorLog('warn', 'blocked contact — submission saved, no email sent', {
+        ip: maskIp(meta.ip),
+        destination,
+        contact: normalizedContact,
+      });
+      return NextResponse.json({
+        ok: true,
+        saved: true,
+        sent: false,
+        blocked: true,
+        clientEmailSent: false,
+      });
+    }
 
     // CHANGE: 2026-08-18 — Background reverse DNS lookup (non-blocking, best-effort).
     lookupReverseDns(meta.ip)
