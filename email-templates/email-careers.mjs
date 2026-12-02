@@ -24,7 +24,7 @@ import { DEFAULT_COMPANY } from './email-autoreply.mjs';
 // wordmark-only header, so hiring mail looked different from every other email.
 // The shared brand header/footer (email-templates/email-brand.mjs) is now rendered by every
 // template in this file, logo included.
-import { renderBrandHeader, renderBrandFooter } from './email-brand.mjs';
+import { renderBrandHeader, renderBrandFooter, utmLink } from './email-brand.mjs';
 
 function esc(value) {
   return String(value ?? '')
@@ -361,7 +361,8 @@ export function buildAccountCreatedHtml({ name, email, referralCode, referrerNam
   const referrer = String(referrerName || '').trim();
 
   const fallbackLogin = `${String(comp.website || DEFAULT_COMPANY.website).replace(/\/+$/, '')}/careers/login`;
-  const href = safeUrl(loginUrl) || safeUrl(fallbackLogin);
+  // CHANGE: 2026-12-02 — login CTA carries UTM so candidate portal visits are attributable.
+  const href = safeUrl(loginUrl) || safeUrl(utmLink(String(comp.website || DEFAULT_COMPANY.website), '/careers/login', 'email_careers_login'));
 
   const loginButton = href
     ? `<p style="margin:0 0 18px;"><a href="${esc(href)}" style="display:inline-block;background:#006569;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px;">Sign in to your account</a></p>`

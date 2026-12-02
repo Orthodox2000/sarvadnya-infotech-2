@@ -19,6 +19,10 @@
 
 ### 2026-12
 
+- [2026-12-02 — Admin UTM tracking/filtering added (submissions source/medium/campaign + "UTM only" filters and export), dashboard graph relabelled and a UTM campaign ranking panel added, unwanted draft/TSS-total/FAQ tiles removed while accounts + job applications were promoted, and mail templates now tag every site link with `utm_source=email` (brand header/footer, careers login CTA) plus a UTM row in internal lead mail](history/2026-12-02-admin-utm-tracking-dashboard-and-mail-utm.md)
+
+- [2026-12-02 — Hidden honeypot anti-bot field added across public forms/APIs (silent reject, no save/email), official WhatsApp normalized to 9321028664, and pending SEO/TSS/UI/template/brochure batch documented and build-verified](history/2026-12-02-pending-batch-honeypot-whatsapp-seo.md)
+
 - [2026-12-02 — Submission blocklist guards contact/email forms (blocked numbers saved for audit, no email, generic success), careers /me and IdCard show applied positions or "no applications yet" after account creation/apply, and indexable all-caps Tally UI/prompt labels normalized to proper case; reported fake number 6312969962 blocklisted and two fake submissions marked in prod DB](history/2026-12-02-blocklist-careers-status-and-tally-caps.md)
 
 - [2026-12-02 — Mobile trial copy scrubbed of all cost/payment-method wording (only the 7-day term remains), "We can install it for you" now opens the pre-filled site form, every setup step carries WhatsApp/call support, and both mobile pages pass width + modal probes at 360-1440 px; seed updated 1, verified 39/0, clean build 182/182](history/2026-12-02-mobile-trial-wording-modal-and-width-audit.md)

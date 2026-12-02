@@ -20,6 +20,8 @@ export const EMAIL_LOGO_HEIGHT: number;
 export const EMAIL_COMPANY_LOGO_WIDTH: number;
 export const EMAIL_COMPANY_LOGO_HEIGHT: number;
 
+// CHANGE: 2026-12-02 — UTM-tagged site links for mail templates.
+export function utmLink(website: string, path?: string, campaign?: string): string;
 export function brandLogoSrc(logo: EmailLogo, company?: EmailBrandCompany): string;
 export function renderBrandHeader(options?: {
   company?: EmailBrandCompany;

@@ -35,6 +35,8 @@ export interface FormSubmissionPayload {
   sessionId?: string;
   // CHANGE: 2026-11-20 — optional Tally serial number on license-renewal enquiries.
   serialNumber?: string;
+  // CHANGE: 2026-12-02 — campaign attribution forwarded into the notification mail.
+  utmParams?: { source?: string; medium?: string; campaign?: string; term?: string; content?: string };
 }
 
 export interface SendResult {
@@ -167,6 +169,18 @@ export function buildFormEmailHtml(
     { label: 'IP Address', value: ipValue },
     ...(connection ? [{ label: 'Connection', value: connection }] : []),
     ...(device ? [{ label: 'Device', value: device }] : []),
+    ...(submission.utmParams && Object.values(submission.utmParams).some(Boolean)
+      ? [{
+          label: 'Campaign (UTM)',
+          value: [
+            submission.utmParams.source ? `source=${submission.utmParams.source}` : '',
+            submission.utmParams.medium ? `medium=${submission.utmParams.medium}` : '',
+            submission.utmParams.campaign ? `campaign=${submission.utmParams.campaign}` : '',
+            submission.utmParams.term ? `term=${submission.utmParams.term}` : '',
+            submission.utmParams.content ? `content=${submission.utmParams.content}` : '',
+          ].filter(Boolean).join(' · '),
+        }]
+      : []),
     { label: 'Message', value: submission.description || '—' },
   ];
 

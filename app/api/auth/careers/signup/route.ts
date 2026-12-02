@@ -166,7 +166,9 @@ export async function POST(req: NextRequest) {
         referralCode,
         // CHANGE: 2026-11-04 — names the person the referral code belongs to.
         referrerName,
-        loginUrl: `${siteUrl}/careers/login`,
+        // CHANGE: 2026-12-02 — UTM-tagged login link so candidate-portal visits from
+        // mail are attributable in the admin dashboard's UTM ranking.
+        loginUrl: `${siteUrl}/careers/login?utm_source=email&utm_medium=email&utm_campaign=email_careers_welcome`,
         company,
         // A cid: reference is only correct when the attachment is really there.
         logo: inlineLogo ? { cid: 'sarvadnya-logo' } : undefined,

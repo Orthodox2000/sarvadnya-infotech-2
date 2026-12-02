@@ -36,6 +36,16 @@ export const EMAIL_LOGO_HEIGHT = 51;
 export const EMAIL_COMPANY_LOGO_WIDTH = 64;
 export const EMAIL_COMPANY_LOGO_HEIGHT = 64;
 
+// CHANGE: 2026-12-02 — UTM-tagged website links so traffic from mail is attributable
+// in the admin panel (utm_source=email). Only site links are tagged — never mailto:,
+// tel: or social URLs. Campaign defaults per placement via the caller.
+export function utmLink(website, path = '', campaign = 'email') {
+  const base = String(website || 'https://sarvadnyainfotech.com').replace(/\/+$/, '');
+  const suffix = `utm_source=email&utm_medium=email&utm_campaign=${encodeURIComponent(campaign)}`;
+  if (!path) return `${base}/?${suffix}`;
+  return `${base}${path}${path.includes('?') ? '&' : '?'}${suffix}`;
+}
+
 export function brandLogoSrc(logo, company) {
   if (logo && logo.cid) return `cid:${esc(logo.cid)}`;
   if (logo && logo.data) return esc(logo.data);
@@ -62,9 +72,10 @@ export function renderBrandHeader({
   const textAlign = align === 'left' ? 'left' : 'center';
   const name = esc(comp.name || 'Sarvadnya Infotech LLP');
   const website = String(comp.website || 'https://sarvadnyainfotech.com').replace(/\/+$/, '');
+  const homeUrl = utmLink(website, '', 'email_header');
   return `<tr>
               <td style="background:#FBFAF6;padding:28px 24px 24px;text-align:${textAlign};border-bottom:3px solid #006569;">
-                <a href="${esc(website)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;border:0;text-decoration:none;">
+                <a href="${esc(homeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;border:0;text-decoration:none;">
                   <img
                     src="${brandLogoSrc(logo, comp)}"
                     alt="${name}"
@@ -94,7 +105,7 @@ export function renderBrandFooter({ company, footerHtml, align = 'center' } = {}
     ? `<p style="margin:0;color:#8a9a92;font-size:11px;line-height:1.6;">${note}</p>`
     : '';
   const link = (path, label) =>
-    `<a href="${esc(website)}${path}" target="_blank" rel="noopener noreferrer" style="color:#8a9a92;text-decoration:none;">${label}</a>`;
+    `<a href="${esc(utmLink(website, path, 'email_footer'))}" target="_blank" rel="noopener noreferrer" style="color:#8a9a92;text-decoration:none;">${label}</a>`;
   // CHANGE: 2026-11-20 — legal link set copied from the signature footer example
   // (email-signature.html). Every path is a current site route; no old placement,
   // retired route, or individual's name appears anywhere in the shared footer.
