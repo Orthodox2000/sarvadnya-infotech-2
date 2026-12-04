@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { saveSubmission } from '@/lib/mongodb-utils';
-import { isValidEmail } from '@/lib/email';
+import { isValidEmail, sendBlockedSubmissionNotice } from '@/lib/email';
 import { sendEmailDirect } from '@/lib/email-queue';
 import { getDestinationFromPath } from '@/lib/form-destinations';
 import { isBlockedSubmissionContact, normalizeSubmissionContact } from '@/lib/submission-blocklist';
@@ -108,6 +108,13 @@ export async function POST(request: Request) {
   try {
     const rawData = await request.json();
 
+    // CHANGE: 2026-12-02 — honeypot: hidden CSS field; bots often fill every field.
+    // Silently reject (generic success, no save, no email) so bots get no signal.
+    if (String(rawData.companyWebsite || '').trim()) {
+      visitorLog('warn', 'honeypot triggered — submission dropped', { ip: maskIp(getRequestMeta(request).ip) });
+      return NextResponse.json({ message: 'Submission successful', ok: true, saved: false, sent: false, honeypot: true });
+    }
+
     // Data Sanitization
     const destination = resolveDestination(rawData, request);
     const data = {
@@ -167,13 +174,20 @@ export async function POST(request: Request) {
     const submissionId = result.insertedId.toString();
 
     // CHANGE: 2026-12-02 — blocked contact numbers are saved for audit but never
-    // emailed. The form still receives a normal success response so bots do not
-    // learn which numbers are filtered.
+    // forwarded to the team. The form still receives a normal success response so bots do
+    // not learn which numbers are filtered.
+    // CHANGE: 2026-12-04 — owner: a blocked submission now gets a generic rejection email.
+    // It is sent only to the submitter (never CC'd to the team) and carries no hint that a
+    // blocklist exists.
     if (blockedContact) {
-      visitorLog('warn', 'blocked contact — submission saved, no email sent', {
+      const rejection = isValidEmail(submissionData.email)
+        ? await sendBlockedSubmissionNotice(submissionData)
+        : { ok: false, sentTo: undefined, error: 'no-submitter-email' };
+      visitorLog('warn', 'blocked contact — submission saved, rejection email attempted', {
         ip: maskIp(meta.ip),
         destination,
         contact: normalizedContact,
+        rejectionSent: rejection.ok,
       });
       return NextResponse.json({
         message: 'Submission successful',
@@ -181,7 +195,7 @@ export async function POST(request: Request) {
         saved: true,
         sent: false,
         blocked: true,
-        clientEmailSent: false,
+        clientEmailSent: rejection.ok,
       });
     }
 

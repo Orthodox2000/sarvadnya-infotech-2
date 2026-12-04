@@ -648,6 +648,91 @@ export async function sendClientAutoreply(
   return { ok: true, sentTo: submission.email, messageId: data?.id };
 }
 
+// CHANGE: 2026-12-04 — rejection notice for a submission whose contact number is on the
+// blocklist (owner: "accept form, don't trigger emails, send error email back to user").
+// Deliberately NOT sendTemplatedEmail(): that path applies the destination-scoped global CC,
+// and a blocked attempt must never copy the team (it would defeat the "no internal email"
+// rule). It also must not reveal that a blocklist exists, so the copy stays generic. It is
+// NOT gated by AUTO_REPLY_ENABLED — the owner asked for this reply specifically.
+export const BLOCKED_SUBMISSION_SUBJECT = 'Your enquiry could not be submitted';
+
+function escapeEmailHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export async function sendBlockedSubmissionNotice(
+  submission: FormSubmissionPayload
+): Promise<AutoreplySendResult> {
+  if (!isValidEmail(submission.email)) {
+    return { ok: false, skipped: true, error: 'No valid submitter email for the rejection notice' };
+  }
+  const { apiKey, from: configuredFrom } = await getEmailConfig();
+  if (!apiKey) return { ok: false, error: 'RESEND_API_KEY is not configured' };
+  if (!isValidEmail(configuredFrom)) {
+    return { ok: false, error: `Invalid sender address: ${configuredFrom}` };
+  }
+
+  let settings: Record<string, any> = {};
+  try {
+    settings = await getSettings();
+  } catch {
+    settings = {};
+  }
+  const fromName =
+    String(settings.AUTO_REPLY_FROM_NAME || process.env.AUTO_REPLY_FROM_NAME || '').trim() ||
+    AUTOREPLY_SENDER_NAME;
+  const replyToRaw = String(settings.AUTO_REPLY_REPLY_TO || process.env.AUTO_REPLY_REPLY_TO || '').trim();
+  const replyTo = isValidEmail(replyToRaw) ? replyToRaw : AUTOREPLY_REPLY_TO;
+  const siteUrl =
+    String(process.env.SITE_URL || '').replace(/\/+$/, '') || 'https://sarvadnyainfotech.com';
+  const company = await getCompanyContact();
+  const logo = { url: `${siteUrl}/logo.png` };
+  const name = escapeEmailHtml(submission.name || 'there');
+
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${BLOCKED_SUBMISSION_SUBJECT}</title></head>
+<body style="margin:0;padding:0;background:#F4F8F8;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F8F8;padding:24px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #D9E8E8;border-radius:12px;overflow:hidden;">
+        ${renderBrandHeader({ company, logo })}
+        <tr><td style="padding:28px 24px;">
+          <p style="margin:0 0 14px;color:#1f2937;font-size:15px;line-height:1.7;">Hello ${name},</p>
+          <p style="margin:0 0 14px;color:#1f2937;font-size:15px;line-height:1.7;">We could not process the enquiry you submitted through our website. The contact details provided did not pass our verification check, so the request was not forwarded to our team.</p>
+          <p style="margin:0 0 14px;color:#1f2937;font-size:15px;line-height:1.7;">If this was a genuine enquiry, please reply to this email or contact us directly and we will be glad to help.</p>
+          <p style="margin:0;color:#1f2937;font-size:15px;line-height:1.7;">Regards,<br>${escapeEmailHtml(company.name || 'Sarvadnya Infotech LLP')}</p>
+          <p style="margin:18px 0 0;color:#6b7280;font-size:12px;line-height:1.7;">Contact: ${escapeEmailHtml((company.phoneLines || []).join(' / ') || '')}${company.email ? ` &middot; ${escapeEmailHtml(company.email)}` : ''}</p>
+        </td></tr>
+        ${renderBrandFooter({ company })}
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
+
+  const resend = new Resend(apiKey);
+  const { data, error } = await resend.emails.send({
+    from: withSenderName(fromName, configuredFrom),
+    to: [submission.email],
+    subject: BLOCKED_SUBMISSION_SUBJECT,
+    html,
+    replyTo,
+    tags: [
+      { name: 'source', value: 'web-form-blocked' },
+      { name: 'form_type', value: submission.formType || 'general' },
+    ],
+  });
+
+  if (error) {
+    return { ok: false, sentTo: submission.email, error: error.message || 'Resend rejection send failed' };
+  }
+  return { ok: true, sentTo: submission.email, messageId: data?.id };
+}
+
 // CHANGE: 2026-10-30 — Generic templated send, used by the careers emails
 // (resume saved / job application). WHY a second sender path at all: the form
 // copy is built from FormSubmissionPayload and the client thank-you is a fixed

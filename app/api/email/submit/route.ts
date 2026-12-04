@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { saveSubmission } from '@/lib/mongodb-utils';
-import { isValidEmail } from '@/lib/email';
+import { isValidEmail, sendBlockedSubmissionNotice } from '@/lib/email';
 import { sendEmailDirect } from '@/lib/email-queue';
 import { isBlockedSubmissionContact, normalizeSubmissionContact } from '@/lib/submission-blocklist';
 import {
@@ -88,6 +88,13 @@ export async function POST(request: Request) {
   try {
     const rawData = await request.json();
 
+    // CHANGE: 2026-12-02 — honeypot: hidden CSS field; bots often fill every field.
+    // Silently reject (generic success, no save, no email) so bots get no signal.
+    if (String(rawData.companyWebsite || '').trim()) {
+      visitorLog('warn', 'honeypot triggered — submission dropped', { ip: maskIp(getRequestMeta(request).ip) });
+      return NextResponse.json({ ok: true, saved: false, sent: false, honeypot: true });
+    }
+
     // Data Sanitization
     const destination = sanitizeDestination(rawData.destination);
     const data = {
@@ -163,20 +170,24 @@ export async function POST(request: Request) {
     const submissionId = result.insertedId.toString();
 
     // CHANGE: 2026-12-02 — blocked contact numbers are saved for audit but never
-    // emailed. The form still receives a normal success response so bots do not
+    // emailed to the team. The form still receives a normal success response so bots do not
     // learn which numbers are filtered.
+    // CHANGE: 2026-12-04 — owner: a blocked submission now gets a generic rejection email
+    // addressed to the submitter only (no team copy, no CC, no blocklist disclosure).
     if (blockedContact) {
-      visitorLog('warn', 'blocked contact — submission saved, no email sent', {
+      const rejection = await sendBlockedSubmissionNotice(submissionData);
+      visitorLog('warn', 'blocked contact — submission saved, rejection email attempted', {
         ip: maskIp(meta.ip),
         destination,
         contact: normalizedContact,
+        rejectionSent: rejection.ok,
       });
       return NextResponse.json({
         ok: true,
         saved: true,
         sent: false,
         blocked: true,
-        clientEmailSent: false,
+        clientEmailSent: rejection.ok,
       });
     }
 

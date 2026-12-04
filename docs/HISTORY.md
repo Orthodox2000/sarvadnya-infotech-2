@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-04 — Blocked contacts now get a generic rejection email (submitter only, no team copy/CC), an Admin → Blocklist screen manages numbers without a deploy, the dashboard lead graph's stuck skeleton is fixed and `/api/admin/stats` cached for 60 s, Sara answers in the visitor's language (Hindi/Marathi/Hinglish/other scripts detected from the newest message, with translated deterministic guard replies), and `test:all` caught a missing comma in the shop catalogue that had broken the offline matcher (`keywords` was `true`)](history/2026-12-04-blocklist-rejection-admin-graph-and-sara-language.md)
+
 - [2026-12-02 — Admin UTM tracking/filtering added (submissions source/medium/campaign + "UTM only" filters and export), dashboard graph relabelled and a UTM campaign ranking panel added, unwanted draft/TSS-total/FAQ tiles removed while accounts + job applications were promoted, and mail templates now tag every site link with `utm_source=email` (brand header/footer, careers login CTA) plus a UTM row in internal lead mail](history/2026-12-02-admin-utm-tracking-dashboard-and-mail-utm.md)
 
 - [2026-12-02 — Hidden honeypot anti-bot field added across public forms/APIs (silent reject, no save/email), official WhatsApp normalized to 9321028664, and pending SEO/TSS/UI/template/brochure batch documented and build-verified](history/2026-12-02-pending-batch-honeypot-whatsapp-seo.md)

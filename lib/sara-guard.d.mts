@@ -25,18 +25,18 @@ export function sanitizeShortcutButtons(text?: string): {
 
 export function buildNoCodeReply(
   userQuery?: string,
-  options?: { isLearn?: boolean }
+  options?: { isLearn?: boolean; language?: string }
 ): string;
 
 export function buildDiscoveryBlock(
   userQuery?: string,
-  options?: { isLearn?: boolean; includeButton?: boolean }
+  options?: { isLearn?: boolean; includeButton?: boolean; language?: string }
 ): string;
 
 export function isOffTopicQuery(query?: string): boolean;
 export function stripCtaButtons(text?: string): string;
 export function isDiscountQuery(query?: string): boolean;
-export function buildDiscountReply(query?: string): string;
+export function buildDiscountReply(query?: string, options?: { language?: string }): string;
 
 export type ConsultantGuardAction =
   | 'none'
@@ -51,7 +51,7 @@ export type ConsultantGuardAction =
 export function applyConsultantGuard(
   reply: string,
   userQuery?: string,
-  options?: { isLearn?: boolean; allowDepth?: boolean }
+  options?: { isLearn?: boolean; allowDepth?: boolean; language?: string }
 ): {
   reply: string;
   action: ConsultantGuardAction;

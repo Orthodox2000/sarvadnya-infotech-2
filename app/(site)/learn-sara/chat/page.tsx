@@ -11,6 +11,10 @@ import { useVisitor } from '@/app/components/VisitorProvider';
 // thing left to do here is record the transcript — which /api/chats/* already does.
 import { findMatchingTutorials, type Tutorial } from '@/lib/tutorial-matcher';
 import { matchTopic, getTeachingFallbackResponse, type Topic } from '@/lib/sara-topics';
+// CHANGE: 2026-12-04 — language support. A topic match returns one of our written English
+// answers; a Hindi/Marathi/Hinglish question must go to the AI instead so the lesson is taught
+// in the visitor's language.
+import { detectLanguage } from '@/lib/sara-language.mjs';
 
 type Message = {
   id: string;
@@ -357,7 +361,9 @@ export default function LearnSaraPage() {
     }]);
     appendTurn('user', query);
 
-    const result = matchTopic(query);
+    // CHANGE: 2026-12-04 — only use the written English topic answer for an English question.
+    // For any other language the AI teaches the same topic in that language.
+    const result = detectLanguage(query) === 'en' ? matchTopic(query) : null;
     if (result) {
       respondWithDelay(result.topic.answer, result.topic.followUp, query);
     } else {
