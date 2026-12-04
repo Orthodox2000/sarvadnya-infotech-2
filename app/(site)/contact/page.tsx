@@ -43,7 +43,8 @@ export default function ContactPage() {
     email: '',
     phone: '',
     serviceSector: '',
-    message: ''
+    message: '',
+    companyWebsite: '' // CHANGE: 2026-12-02 — honeypot, hidden by CSS; bots fill it.
   });
 
   // CHANGE: 2026-11-25 — removed the mount-time /api/settings fetch (see import note).
@@ -76,7 +77,9 @@ export default function ContactPage() {
           contact: formData.phone,
           service: formData.serviceSector,
           formType: 'general',
-          description: formData.message
+          description: formData.message,
+          // CHANGE: 2026-12-02 — honeypot field; server silently rejects when filled.
+          companyWebsite: formData.companyWebsite,
         })
       });
 
@@ -84,7 +87,7 @@ export default function ContactPage() {
       if (data.error) throw new Error(data.error);
 
       setIsSuccess(true);
-      setFormData({ firstName: '', email: '', phone: '', serviceSector: '', message: '' });
+      setFormData({ firstName: '', email: '', phone: '', serviceSector: '', message: '', companyWebsite: '' });
       setTimeout(() => setIsSuccess(false), 5000);
     } catch (err) {
       console.error('Submission error:', err);
@@ -105,7 +108,12 @@ export default function ContactPage() {
   };
 
   const supportPhone = settings?.support_phone || process.env.NEXT_PUBLIC_SUPPORT_PHONE || "9821309060";
-  const whatsappPhone = settings?.whatsapp_phone || supportPhone;
+  // CHANGE: 2026-11-30 — official WhatsApp number is independent of the support
+  // mobile: 9321028664. Never fall back to supportPhone here.
+  const whatsappPhone = settings?.whatsapp_phone || '9321028664';
+  // CHANGE: 2026-11-30 — wa.me needs the country code; the stored value is 10 digits.
+  const whatsappDigits = whatsappPhone.replace(/\D/g, '');
+  const whatsappUrl = `https://wa.me/${whatsappDigits.length === 10 ? `91${whatsappDigits}` : whatsappDigits}`;
   const supportEmail = settings?.support_email || process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "info@sarvadnyainfotech.com";
 
   const getMapSrc = (input: string) => {
@@ -124,7 +132,7 @@ export default function ContactPage() {
   const mapSrc = getMapSrc(settings?.map_iframe_url || process.env.NEXT_PUBLIC_MAP_IFRAME_URL || "") || "https://maps.google.com/maps?q=73%2C%20Vindhya%20Commercial%20Premises%2C%20Sector%2011%2C%20CBD%20Belapur%2C%20Mumbai%2C%20MH&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
   const socialMedia = [
-    { name: 'WhatsApp', handle: whatsappPhone, url: `https://wa.me/${whatsappPhone.replace(/\D/g, '')}`, iconColor: 'text-[#25D366]', bgColor: 'bg-[#25D366]/10' },
+    { name: 'WhatsApp', handle: whatsappPhone, url: whatsappUrl, iconColor: 'text-[#25D366]', bgColor: 'bg-[#25D366]/10' },
     { name: 'Facebook', handle: settings?.facebook_handle || 'Sarvadnya Infotech', url: settings?.facebook_url || process.env.NEXT_PUBLIC_FACEBOOK_URL || '#', iconColor: 'text-[#1877F2]', bgColor: 'bg-[#1877F2]/10' },
     { name: 'Instagram', handle: settings?.instagram_handle || '@sarvadnyainfotech', url: settings?.instagram_url || process.env.NEXT_PUBLIC_INSTAGRAM_URL || '#', iconColor: 'text-[#E4405F]', bgColor: 'bg-[#E4405F]/10' },
     { name: 'LinkedIn', handle: settings?.linkedin_handle || 'Sarvadnya Infotech LLP', url: settings?.linkedin_url || process.env.NEXT_PUBLIC_LINKEDIN_URL || '#', iconColor: 'text-[#0077B5]', bgColor: 'bg-[#0077B5]/10' },
@@ -332,6 +340,20 @@ export default function ContactPage() {
                     placeholder="How can we help you today?"
                     rows={4}
                     className="w-full bg-transparent border-b border-[#033B38]/20 py-2.5 text-sm text-[#033B38] placeholder:text-[#033B38]/30 focus:outline-none focus:border-[#006569] transition-colors resize-none"
+                  />
+                </div>
+
+                {/* CHANGE: 2026-12-02 — honeypot: hidden from humans, bots fill it; server silently rejects. */}
+                <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
+                  <label htmlFor="companyWebsite">Website</label>
+                  <input
+                    type="text"
+                    id="companyWebsite"
+                    name="companyWebsite"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.companyWebsite}
+                    onChange={e => setFormData({...formData, companyWebsite: e.target.value})}
                   />
                 </div>
 

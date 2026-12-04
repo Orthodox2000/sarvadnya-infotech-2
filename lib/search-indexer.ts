@@ -19,8 +19,8 @@ export const SEMANTIC_INDEX: SemanticMapping[] = [
   {
     keywords: ['renew', 'renewal', 'tss', 'expiry', 'validity', 'update tally'],
     target: {
-      title: 'Renew Tally Software Services (TSS)',
-      description: 'Ensure your TallyPrime is up-to-date with the latest features, statutory updates, and remote access by renewing your TSS subscription.',
+      title: 'Renew Tally TSS in 2027',
+      description: 'Renew TSS for 2027: 1 or 2 years, GST invoice, online payment - and keep e-invoicing, statutory updates and connected banking running.',
       url: '/contact?reason=renewal',
       type: 'Action',
       icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15'
@@ -123,7 +123,7 @@ export function findSemanticResults(query: string): any[] {
   const matchedResults: any[] = [];
 
   SEMANTIC_INDEX.forEach(mapping => {
-    const hasMatch = mapping.keywords.some(kw => 
+    const hasMatch = mapping.keywords.some(kw =>
       normalizedQuery.includes(kw) || kw.includes(normalizedQuery)
     );
 

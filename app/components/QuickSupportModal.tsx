@@ -600,6 +600,8 @@ export default function QuickSupportModal({ isOpen, onClose, initialQuestion, pa
           requestId: leadRequestIdRef.current,
           ...(sessionId ? { sessionId } : {}),
           ...(utmParams ? { utmParams } : {}),
+          // CHANGE: 2026-12-02 — honeypot: hidden field, bots fill it; server silently rejects.
+          companyWebsite: '',
         }),
       });
       const data = await res.json().catch(() => ({}));

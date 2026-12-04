@@ -58,9 +58,10 @@ export default function ModulesPageClient({ modules }: { modules: Module[] }) {
 
       <section className="border-b-2 border-[#033B38] bg-[#E5F4F4] px-5 py-12 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-7xl">
+          {/* CHANGE: 2026-11-30 — owner: 9321028664 is the official WhatsApp number. Comment must sit outside the ternary; JSX comments are not expressions. */}
           {modules.length === 0 ? (
             <p className="rounded-2xl border border-[#C5E3E3] bg-white p-8 text-center text-sm font-semibold text-slate-600">
-              Module list is unavailable right now. Call 022 49647959 or WhatsApp +91 98709 42557 and
+              Module list is unavailable right now. Call 022 49647959 or WhatsApp +91 93210 28664 and
               we will send the brochures directly.
             </p>
           ) : (

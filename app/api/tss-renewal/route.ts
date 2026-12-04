@@ -35,6 +35,12 @@ export async function POST(request: Request) {
   try {
     const rawData = await request.json();
 
+    // CHANGE: 2026-12-02 — honeypot: hidden CSS field; bots often fill every field.
+    if (String(rawData.companyWebsite || '').trim()) {
+      visitorLog('warn', 'honeypot triggered — renewal dropped', { ip: maskIp(getRequestMeta(request).ip) });
+      return NextResponse.json({ message: 'TSS renewal request received', saved: false, sent: false, honeypot: true });
+    }
+
     const data = {
       serialNumber: sanitize(rawData.serialNumber),
       name: sanitize(rawData.name),

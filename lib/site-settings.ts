@@ -60,8 +60,9 @@ export function normaliseSettings(input?: Record<string, unknown> | null): SiteS
   // their client-side /api/settings fetch instead of freezing on empty values.
   if (!found) return null;
 
-  // Same fallback the /api/settings route uses: an unset WhatsApp number is the support number.
-  if (!out.whatsapp_phone) out.whatsapp_phone = out.support_phone;
+  // CHANGE: 2026-11-30 — the official WhatsApp number (9321028664) is now independent
+  // of the support mobile, matching /api/settings. Never fall back to support_phone.
+  if (!out.whatsapp_phone) out.whatsapp_phone = '9321028664';
 
   return out;
 }

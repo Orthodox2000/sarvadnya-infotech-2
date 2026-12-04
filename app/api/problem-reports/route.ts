@@ -50,6 +50,12 @@ export async function POST(request: Request) {
   try {
     const rawData = await request.json();
 
+    // CHANGE: 2026-12-02 — honeypot: hidden CSS field; bots often fill every field.
+    if (String(rawData.companyWebsite || '').trim()) {
+      visitorLog('warn', 'honeypot triggered — report dropped', { ip: maskIp(getRequestMeta(request).ip) });
+      return NextResponse.json({ message: 'Problem report submitted successfully', saved: false, sent: false, honeypot: true });
+    }
+
     const data = {
       name: sanitize(rawData.name, 120),
       email: sanitize(rawData.email, 160),

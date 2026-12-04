@@ -36,6 +36,9 @@
 
 import { memo, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+// CHANGE: 2026-12-01 — the hand-rolled cookie mark (1.6px ring + sub-pixel crumbs) rendered as a
+// broken/missing icon at 20px on low-DPI phones. Use lucide's Cookie/X — already a site dependency.
+import { Cookie, X } from 'lucide-react';
 
 // Dismissal flag. Named svd_* to match the existing `svd_vid` cookie convention.
 //
@@ -148,22 +151,15 @@ function ConsentBanner() {
         className="animate-in fade-in slide-in-from-bottom-2 w-[calc(100vw-2rem)] max-w-[21rem] duration-300"
       >
         <div className="flex items-start gap-2.5 rounded-2xl border border-[#D4EAEA] bg-white/95 px-3.5 py-3 shadow-[0_8px_28px_-12px_rgba(0,101,105,0.35)] backdrop-blur-md">
-          {/* Cookie mark — a chip with three crumbs. aria-hidden: the sentence beside
-              it already carries the meaning, so a screen reader should not hear it twice. */}
-          <svg
-            viewBox="0 0 20 20"
+          {/* CHANGE: 2026-12-01 — cookie mark now uses lucide's Cookie icon. The old hand-authored
+              SVG had crumbs of radius 0.7–0.9 in a 20-unit viewBox: at 20px they anti-aliased into
+              near-invisible specks, so the mark read as broken / not rendered. aria-hidden stays —
+              the sentence beside it already carries the meaning for screen readers. */}
+          <Cookie
             aria-hidden="true"
             className="mt-[1px] h-5 w-5 shrink-0 text-[#006569]"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          >
-            <circle cx="10" cy="10" r="7.2" />
-            <circle cx="7.6" cy="7.8" r="0.9" fill="currentColor" stroke="none" />
-            <circle cx="12.3" cy="9.6" r="0.7" fill="currentColor" stroke="none" />
-            <circle cx="9" cy="12.6" r="0.8" fill="currentColor" stroke="none" />
-          </svg>
+            strokeWidth={1.8}
+          />
 
           <p className="min-w-0 flex-1 text-[11px] leading-[1.5] text-slate-600 sm:text-xs">
             Our website uses cookies to make your experience better!
@@ -183,9 +179,7 @@ function ConsentBanner() {
             aria-label="Dismiss cookie notice"
             className="-mr-1 -mt-0.5 shrink-0 rounded-full p-1 text-slate-400 transition-colors hover:bg-[#E5F4F4] hover:text-[#006569] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006569]"
           >
-            <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M4 4l8 8M12 4l-8 8" />
-            </svg>
+            <X aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.2} />
           </button>
         </div>
       </div>

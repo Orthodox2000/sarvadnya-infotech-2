@@ -41,7 +41,8 @@ export default function ModuleCta({
   // message does not read "… for TallyPrime in TallyPrime" and the price heading is clean.
   const moduleName = title.replace(/ (for|in) TallyPrime$/, "").trim() || title;
   const service = `Module: ${title}`;
-  const whatsapp = `https://wa.me/919870942557?text=${encodeURIComponent(
+  // CHANGE: 2026-11-30 — owner: 9321028664 is the official WhatsApp number.
+  const whatsapp = `https://wa.me/919321028664?text=${encodeURIComponent(
     `Hi Sarvadnya Infotech, I would like a demo of the ${moduleName} in TallyPrime.`,
   )}`;
 
@@ -103,11 +104,11 @@ export default function ModuleCta({
 
             <div className="mt-6 space-y-2.5">
               <a
-                href="tel:+919870942557"
+                href="tel:+919321028664"
                 className="flex items-center gap-3 rounded-lg border border-[#C5E3E3]/30 bg-[#045A57] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#006569]"
               >
                 <Phone className="h-4 w-4 text-[#D4EAEA]" aria-hidden="true" />
-                +91 98709 42557
+                +91 93210 28664
               </a>
               <a
                 href="tel:+919821309060"
@@ -167,7 +168,7 @@ export default function ModuleCta({
                   Download the brochure (PDF)
                 </a>
                 <span aria-hidden="true">·</span>
-                <a href="tel:+919870942557" className="font-bold text-[#006569] underline hover:text-[#033B38]">
+                <a href="tel:+919321028664" className="font-bold text-[#006569] underline hover:text-[#033B38]">
                   Call the module team
                 </a>
               </div>

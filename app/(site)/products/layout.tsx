@@ -8,8 +8,9 @@ import { seoMetadata } from "@/lib/seo";
 // TallyPrime Edition" names no edition; the title now leads with the product names people
 // compare ("tally prime silver", "tally gold", "tally server"). "Editions" keeps it textually
 // distinct from the comparison post /news/tallyprime-silver-gold-server-difference.
+// CHANGE: 2026-12-01 — owner: SEO title pass. Descriptive label -> action intent.
 export const metadata = seoMetadata({
-  title: "Tally Prime Silver, Gold & Server Editions",
+  title: "Compare TallyPrime Editions",
   description: "Compare TallyPrime Silver, Gold and Server editions: users, multi-user access and the right fit.",
   path: "/products",
   keywords: ["tallyprime products", "tally silver", "tally gold", "tally server", "tallyprime pricing"],

@@ -26,7 +26,8 @@ export default function SupportButton({ initialSettings }: { initialSettings?: a
   // reopening the chat manually never resurfaces an old question.
   const [initialQuestion, setInitialQuestion] = useState('');
   const [whatsappPhone] = useState(
-    initialSettings?.whatsapp_phone || initialSettings?.support_phone || STATIC_SITE_SETTINGS.whatsapp_phone
+    // CHANGE: 2026-11-30 — official WhatsApp number is independent of support_phone.
+    initialSettings?.whatsapp_phone || STATIC_SITE_SETTINGS.whatsapp_phone
   );
 
   // CHANGE: 2026-10-23 — listen for the `sara:ask` event (lib/ask-sara.ts).
@@ -56,8 +57,8 @@ export default function SupportButton({ initialSettings }: { initialSettings?: a
     return () => clearTimeout(timer);
   }, [isHomePage]);
 
-  const whatsappNumber = whatsappPhone.replace(/\D/g, '').length === 10 
-    ? '91' + whatsappPhone.replace(/\D/g, '') 
+  const whatsappNumber = whatsappPhone.replace(/\D/g, '').length === 10
+    ? '91' + whatsappPhone.replace(/\D/g, '')
     : whatsappPhone.replace(/\D/g, '');
 
   useEffect(() => {

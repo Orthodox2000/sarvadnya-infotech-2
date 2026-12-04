@@ -1463,7 +1463,7 @@ We install and validate the update, keep your data on a verified backup, and che
     sectionId: 'tss-licensing-cloud',
     sectionTitle: 'TSS, Licensing, Upgrades & Tally Cloud Access',
     order: 2,
-    title: 'How to Renew Tally TSS Offline: Steps, Requirements and When to Contact Us',
+    title: 'How to Renew TSS Offline in 2027: Steps and When to Contact Us',
     intro:
       'Renew Tally Software Services offline when the online option will not load - what you need before you start, the exact steps, and how Sarvadnya Infotech processes the renewal.',
     bodyMd:

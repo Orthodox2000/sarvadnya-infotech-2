@@ -9,6 +9,7 @@ type ReportForm = {
   pageUrl: string;
   issueType: string;
   description: string;
+  companyWebsite: string; // CHANGE: 2026-12-02 — honeypot, hidden by CSS.
 };
 
 const issueOptions = [
@@ -24,7 +25,8 @@ const initialForm: ReportForm = {
   contact: '',
   pageUrl: '',
   issueType: 'other',
-  description: ''
+  description: '',
+  companyWebsite: ''
 };
 
 export default function ReportProblemPage() {
@@ -160,6 +162,20 @@ export default function ReportProblemPage() {
                   placeholder="Tell us what you expected, what happened, and any steps to reproduce it."
                 />
               </label>
+
+              {/* CHANGE: 2026-12-02 — honeypot: hidden from humans, bots fill it; server silently rejects. */}
+              <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
+                <label htmlFor="companyWebsite">Website</label>
+                <input
+                  type="text"
+                  id="companyWebsite"
+                  name="companyWebsite"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.companyWebsite}
+                  onChange={e => updateField('companyWebsite', e.target.value)}
+                />
+              </div>
 
               {error && (
                 <div className="rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-700">

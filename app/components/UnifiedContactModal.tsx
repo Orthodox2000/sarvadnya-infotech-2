@@ -19,9 +19,9 @@ interface UnifiedContactModalProps {
   destination?: string;
 }
 
-export default function UnifiedContactModal({ 
-  isOpen, 
-  onClose, 
+export default function UnifiedContactModal({
+  isOpen,
+  onClose,
   type = 'general',
   prefillService = '',
   prefillDetails = '',
@@ -36,7 +36,8 @@ export default function UnifiedContactModal({
     contact: '',
     service: prefillService,
     description: prefillDetails,
-    serialNumber: ''
+    serialNumber: '',
+    companyWebsite: '' // CHANGE: 2026-12-02 — honeypot, hidden by CSS; bots fill it.
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -56,7 +57,8 @@ export default function UnifiedContactModal({
       setFormData(prev => ({
         ...prev,
         service: prefillService,
-        description: prefillDetails
+        description: prefillDetails,
+        companyWebsite: ''
       }));
     } else {
       document.body.style.overflow = 'unset';
@@ -78,7 +80,7 @@ export default function UnifiedContactModal({
     e.preventDefault();
     setIsSubmitting(true);
     // CHANGE: 2026-11-20 — keep the optional serial number out of non-renewal payloads.
-    const { serialNumber, ...restFormData } = formData;
+    const { serialNumber, companyWebsite, ...restFormData } = formData;
 
     try {
       const endpoint = dest ? '/api/email/submit' : '/api/contact';
@@ -103,6 +105,8 @@ export default function UnifiedContactModal({
           ...(sessionId ? { sessionId } : {}),
           ...(dest ? { destination: dest, requestId } : {}),
           ...(Object.keys(utmParams).length > 0 ? { utmParams } : {}),
+          // CHANGE: 2026-12-02 — honeypot field; server silently rejects when filled.
+          companyWebsite,
         })
       });
 
@@ -119,7 +123,8 @@ export default function UnifiedContactModal({
           contact: '',
           service: prefillService,
           description: prefillDetails,
-          serialNumber: ''
+          serialNumber: '',
+          companyWebsite: ''
         });
       }, 2500);
     } catch (err) {
@@ -156,7 +161,7 @@ export default function UnifiedContactModal({
 
   return (
     <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-[#0f0529]/60 backdrop-blur-md animate-in fade-in duration-300" onClick={onClose}>
-      <div 
+      <div
         className="w-full max-w-lg md:max-w-[614px] lg:max-w-[410px] bg-white rounded-[2rem] overflow-hidden shadow-[0_32px_80px_rgba(15,23,42,0.5)] relative animate-in zoom-in-95 duration-300 border border-white/20"
         onClick={e => e.stopPropagation()}
       >
@@ -164,8 +169,8 @@ export default function UnifiedContactModal({
         <div className="bg-white sm:p-6 p-6 md:p-8 lg:p-4 text-slate-900 relative overflow-hidden border-b border-slate-100">
           <div className="absolute top-0 right-0 w-32 h-32 bg-teal-50 rounded-full blur-[60px] opacity-60 -mr-16 -mt-16" />
           <div className="absolute bottom-0 left-0 w-24 h-24 bg-violet-50 rounded-full blur-[50px] opacity-40 -ml-12 -mb-12" />
-          
-          <button 
+
+          <button
             className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors z-[20] w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100"
             onClick={(e) => {
               e.preventDefault();
@@ -280,6 +285,21 @@ export default function UnifiedContactModal({
                 />
               </div>
 
+              {/* CHANGE: 2026-12-02 — honeypot field: hidden from humans via CSS.
+                  Bots often fill every field; server silently rejects when filled. */}
+              <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
+                <label htmlFor="companyWebsite">Website</label>
+                <input
+                  type="text"
+                  id="companyWebsite"
+                  name="companyWebsite"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.companyWebsite}
+                  onChange={e => setFormData({...formData, companyWebsite: e.target.value})}
+                />
+              </div>
+
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -299,7 +319,7 @@ export default function UnifiedContactModal({
             </form>
           )}
         </div>
-        
+
         <div className="px-8 md:px-10 lg:px-6 pb-4 md:pb-5 lg:pb-3 bg-slate-50/50">
           {/* CHANGE: 2026-10-03 — name stays on one line (owner: single-line brand) */}
           <p className="text-center text-[10px] text-slate-400 font-medium">

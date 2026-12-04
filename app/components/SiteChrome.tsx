@@ -443,8 +443,11 @@ export default function SiteChrome() {
               <label className="relative block w-full max-w-sm">
                 <span className="sr-only">Search {activeSection.label}</span>
                 <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#006569]" />
+                {/* CHANGE: 2026-12-01 — no autoFocus in a HOVER panel. It sits under a sticky
+                    header, so focusing its input on open made the browser scroll the element
+                    into view: the page jumped on every nav hover (and again on each reopen).
+                    This is a hover panel, not a dialog — visitors click or Tab into the field. */}
                 <input
-                  autoFocus
                   value={menuQuery}
                   onChange={(e) => setMenuQuery(e.target.value)}
                   placeholder={`Search ${activeSection.label}...`}

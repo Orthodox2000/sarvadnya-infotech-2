@@ -171,6 +171,11 @@ export default function TssExpiryCheckerPage() {
             <Link href="/news/tally-tss-renewal-2026" className="font-bold text-[#006569] underline decoration-[#B8DEDE] underline-offset-2 hover:decoration-[#006569]">
               upgrade to TallyPrime
             </Link>
+            . For the full walkthrough of all three routes - inside TallyPrime, on the Tally Solutions
+            website, and through a Tally partner - read{" "}
+            <Link href="/news/how-to-renew-tss-in-2027" className="font-bold text-[#006569] underline decoration-[#B8DEDE] underline-offset-2 hover:decoration-[#006569]">
+              how to renew TSS in 2027
+            </Link>
             .
           </p>
         </section>

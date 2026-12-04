@@ -63,8 +63,10 @@ const TSS_FAQS: { q: string; a: string }[] = [
     a: 'It depends on the licence type, not on TSS. A perpetual TallyPrime licence keeps working and your data and vouchers stay usable after TSS expires - what you lose is updates, statutory compliance changes, connected services and support. A TallyPrime rental subscription is different: it has its own end date, and the software stops working when that period ends.',
   },
   {
+    // CHANGE: 2026-12-01 — aligned with the two linear routes above; this answer is also
+    // rendered into FAQPage JSON-LD, so it must not describe a third route.
     q: 'How do I renew an expired TSS?',
-    a: 'Share the serial number from your Manage License screen with a Tally certified partner and they will process the renewal against that serial number. You can also renew yourself from inside TallyPrime: press F1 (Help) > Settings > License > Manage License, then F9 (Renew TSS). Confirm the coverage start and end dates when you renew, then update the licence so TallyPrime shows the new date.',
+    a: 'You can renew in two ways: inside TallyPrime, press F1 (Help) > Settings > License > Manage License, then F9 (Renew TSS); or enter your serial number in the renewal form on this website and we will process it for you. Confirm the coverage start and end dates, then update the licence with Ctrl+F5 so TallyPrime shows the new date.',
   },
   {
     // CHANGE: 2026-10-26 — the single most consequential TSS fact for anyone still on
@@ -194,7 +196,7 @@ export default function TSSPage() {
             className="h-full w-auto"
           />
         </div>
-        
+
         <div className="max-w-7xl mx-auto w-full px-6 relative z-10 py-12">
           <div className="max-w-2xl lg:pr-6">
             <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/40 border border-[#006569]/10 text-[#006569] text-[10px] font-bold uppercase tracking-widest mb-6 backdrop-blur-sm">
@@ -209,13 +211,71 @@ export default function TSSPage() {
               Don&apos;t let your E-invoicing and GST features expire. Renew your TSS today to keep generating 1-click E-way bills, auto-reconcile your bank statements, and stay perfectly compliant with the latest tax laws.
             </p>
             <div className="flex flex-wrap gap-4">
-              <button 
+              <button
                 onClick={() => openModal('quote')}
                 className="px-8 py-4 bg-[#006569] text-white rounded-2xl font-black text-xs uppercase tracking-widest transition-all shadow-xl shadow-[#006569]/20"
               >
                 Get Renewal Pricing
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CHANGE: 2026-12-01 — owner: add renewal steps in a linear, numbered reading flow
+          (no cards/boxes). Exactly two routes are named here: inside TallyPrime, and on our
+          website. Facts are the pinned TSS ones (Alt+R only when due, F9, 1 or 2 years,
+          Ctrl+F5 licence update); no price, discount or day-count claim. */}
+      <section className="py-12 px-6 max-w-4xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-3">How to Renew TSS</h2>
+        <p className="text-sm md:text-base text-slate-500 font-medium mb-10">
+          One serial number, two ways to renew it. Pick the one that suits you.
+        </p>
+
+        <div className="space-y-10">
+          <div>
+            <h3 className="text-lg md:text-xl font-black text-[#006569] mb-3">1. Renew inside TallyPrime</h3>
+            <ol className="list-decimal pl-5 space-y-2 text-sm md:text-base text-slate-600 leading-relaxed marker:text-[#006569]">
+              <li>
+                Open TallyPrime. When the renewal is due, the Gateway of Tally shows the{" "}
+                <strong className="font-bold text-slate-900">Alt+R (Manage TSS Renewal)</strong> option.
+              </li>
+              <li>
+                Or press <strong className="font-bold text-slate-900">F1 (Help) &gt; Settings &gt; License &gt; Manage License</strong>, then{" "}
+                <strong className="font-bold text-slate-900">F9 (Renew TSS)</strong>.
+              </li>
+              <li>
+                Choose 1 year or 2 years, check the billing and GST details, and pay on the Tally
+                Solutions page that opens.
+              </li>
+              <li>
+                Back in TallyPrime, open Manage License and press{" "}
+                <strong className="font-bold text-slate-900">Ctrl+F5 (Update)</strong> with your Tally.NET ID
+                and administrator password. The new coverage end date appears after this update.
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 className="text-lg md:text-xl font-black text-[#006569] mb-3">2. Renew on our website</h3>
+            <ol className="list-decimal pl-5 space-y-2 text-sm md:text-base text-slate-600 leading-relaxed marker:text-[#006569]">
+              <li>
+                Find your serial number on{" "}
+                <strong className="font-bold text-slate-900">F1 (Help) &gt; Settings &gt; License &gt; Manage License</strong>.
+              </li>
+              <li>
+                Enter it in the renewal form below, or use Get Renewal Pricing above, and choose
+                1 year or 2 years.
+              </li>
+              <li>
+                We confirm the exact period, send a GST quote and renew against your serial number;
+                you pay on this website by UPI, card or net banking.
+              </li>
+              <li>
+                We send the confirmation with the coverage dates. Update the licence in TallyPrime
+                with <strong className="font-bold text-slate-900">Ctrl+F5</strong> so the new end date shows.
+              </li>
+            </ol>
           </div>
         </div>
       </section>
@@ -243,10 +303,10 @@ export default function TSSPage() {
       <section className="py-12 px-6 bg-[linear-gradient(90deg,rgba(249,251,245,1)_0%,rgba(244,242,234,1)_53%,rgba(238,236,223,1)_100%)]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-video bg-white">
-             <Image 
-                src="/tssgold.png" 
-                alt="TSS Benefits Overview" 
-                fill 
+             <Image
+                src="/tssgold.png"
+                alt="TSS Benefits Overview"
+                fill
                 className="object-fill"
              />
           </div>
@@ -414,6 +474,9 @@ export default function TSSPage() {
       <div className="max-w-7xl mx-auto px-6">
         <SeoCrossLinks
           newsLinks={[
+            // CHANGE: 2026-12-01 — the new 2027 renewal hub leads the cross-links. The label
+            // is route-neutral: this page presents two routes only.
+            { href: '/news/how-to-renew-tss-in-2027', label: 'How to renew TSS in 2027: step-by-step guide' },
             { href: '/news/how-to-renew-tally-tss-offline', label: 'How to renew Tally TSS offline: steps & when to contact us' },
             { href: '/news/tally-tss-expiry-meaning', label: "TSS expiry: what 'TSS Expired' means on your licence" },
           ]}
@@ -445,8 +508,8 @@ export default function TSSPage() {
         </div>
       </section>
 
-      <UnifiedContactModal 
-        isOpen={modalConfig.isOpen} 
+      <UnifiedContactModal
+        isOpen={modalConfig.isOpen}
         onClose={() => setModalConfig(prev => ({ ...prev, isOpen: false }))}
         type={modalConfig.type}
         prefillService={modalConfig.service}

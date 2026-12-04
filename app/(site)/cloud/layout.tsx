@@ -7,8 +7,9 @@ import { seoMetadata } from "@/lib/seo";
 // CHANGE: 2026-11-03 — GSC 28d: /cloud 68 impressions, 1 click, position 5.2. "Move Tally to
 // Cloud, Work Anywhere" is a verb phrase no searcher types; the hub now leads with
 // "Tally on Cloud", the head term, and lets the child page own "tally cloud access".
+// CHANGE: 2026-12-01 — owner: SEO title pass. Descriptive label -> action intent.
 export const metadata = seoMetadata({
-  title: "Tally on Cloud: Hosting & Access",
+  title: "Run TallyPrime on the Cloud",
   description: "Run TallyPrime on AWS, Oracle or Windows Server and open it from any device, with daily backups.",
   path: "/cloud",
   keywords: ["tally on cloud", "tally cloud", "tally cloud access", "cloud backup for tally", "tally aws", "tally windows cloud"],

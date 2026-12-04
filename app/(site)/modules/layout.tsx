@@ -7,8 +7,10 @@ import { seoMetadata } from "@/lib/seo";
 // CHANGE: 2026-11-02 — action-oriented listing title/description to lift low click-through.
 // WHY: impressions were high but clicks low; the old title read generic, the new one names
 // the outcome (billing/operations) and stays under the brand-truncated limit.
+// CHANGE: 2026-12-01 — owner: SEO title pass. Descriptive label -> action intent; the old
+// 50-char title was already past the 60-char SERP budget once the brand suffix was added.
 export const metadata = seoMetadata({
-  title: "TallyPrime Industry Modules — Add Billing, LR & More",
+  title: "Find TallyPrime Industry Modules",
   description:
     "Ready-made TallyPrime modules for CFA, transport, container handling, societies, agents and garments — with a free demo.",
   path: "/modules",

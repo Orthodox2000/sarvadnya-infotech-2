@@ -13,8 +13,9 @@ export const revalidate = 21600;
 // CHANGE: 2026-08-31 — Metadata strengthened with target keywords; cards link internally to /news/[slug].
 // CHANGE: 2026-10-29 — action-first title + tightened description for CTR (impressions without
 // clicks). The "tally partner / software companies in Navi Mumbai" targets stay in `keywords`.
+// CHANGE: 2026-12-01 — owner: SEO title pass. Descriptive label -> question intent.
 export const metadata = seoMetadata({
-  title: "Tally News, TSS & Cloud Updates",
+  title: "What's New in TallyPrime and TSS?",
   description:
     "Latest TSS renewal, cloud and TallyPrime updates from a certified partner in Belapur, Navi Mumbai. Read the guides and checklists.",
   path: "/news",
@@ -33,12 +34,12 @@ export default async function NewsPage() {
     <div className="min-h-screen bg-white text-slate-900">
       {/* Centered Tighter Hero Section */}
       <section className="bg-white pt-8 pb-8 md:pt-12 md:pb-12 px-6 text-center relative overflow-hidden flex flex-col items-center border-b border-[#006569]/10">
-       
+
         <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
           <div className="absolute top-0 right-0 w-[70%] h-[70%] bg-white/10 blur-[130px] -mr-32 -mt-32" />
           <div className="absolute bottom-0 left-0 w-[50%] h-[50%] bg-teal-200/20 blur-[110px] -ml-24 -mb-24" />
         </div>
-        
+
         <div className="max-w-4xl mx-auto relative z-10 w-full flex flex-col items-center">
           <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-900/5 border border-slate-900/10 text-slate-600 text-[6px] font-bold uppercase tracking-widest mb-3 backdrop-blur-sm">
             <span className="flex h-0.5 w-0.5 rounded-full bg-slate-400"></span>
@@ -57,8 +58,8 @@ export default async function NewsPage() {
         {/* News Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {newsItems.map((item) => (
-            <Link 
-              key={(item as any)._id || item.id} 
+            <Link
+              key={(item as any)._id || item.id}
               href={`/news/${item.slug}`}
               className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col"
             >
@@ -73,11 +74,11 @@ export default async function NewsPage() {
                   <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">· {item.readingTime} min read</span>
                 )}
               </div>
-              
+
               <h2 className="text-xl font-bold text-slate-900 mb-4 group-hover:text-[#006569] transition-colors leading-tight">
                 {item.title}
               </h2>
-              
+
               <div className="flex flex-col gap-3 flex-grow mb-6">
                 <p className="text-slate-600 text-sm leading-relaxed">
                   {item.excerpt || item.description}
@@ -95,7 +96,7 @@ export default async function NewsPage() {
             </Link>
           ))}
         </div>
-        
+
         {newsItems.length === 0 && (
           <div className="text-center py-20 bg-white/50 backdrop-blur-sm rounded-3xl border border-dashed border-slate-200">
             <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">No news items found.</p>
