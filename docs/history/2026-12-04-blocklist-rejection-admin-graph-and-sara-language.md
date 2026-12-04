@@ -391,8 +391,10 @@ validator in CI so the tracker cannot drift again.
 
 ## 8. Deployment / follow-ups
 
-- Both repos are committed and pushed on the owner's 2026-12-04 instruction; see the daily log for
-  commit hashes. Pushing does **not** deploy — Vercel deploys from the pushed commits.
+- Both repos are committed and pushed on the owner's 2026-12-04 instruction. Root:
+  `6eb1435` (pending 2026-12-02 batch), `9d284e7` (this session's code/docs) and a follow-up
+  commit recording the hashes. Nested: `4432572`. Pushing does **not** deploy — Vercel deploys
+  from the pushed commits.
 - The admin blocklist screen and the graph fix live only in `sarvadnya-advanced/`; they are not in
   the public site's tree and cannot appear in a commit here.
 - Existing spam submissions were **not** edited or deleted in this session (the 2026-12-02 session
