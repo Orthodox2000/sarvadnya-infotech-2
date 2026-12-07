@@ -2,18 +2,38 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLinkStatus } from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import SearchBar from "./SearchBar";
 import NavCartButton from "./cart/NavCartButton";
+
+// CHANGE: 2026-12-07 — show a small pending indicator on nav links during slow route transitions.
+function NavPendingDot({ className = "" }: { className?: string }) {
+  const { pending } = useLinkStatus();
+  if (!pending) return null;
+  return (
+    <span
+      className={`inline-block h-2.5 w-2.5 animate-spin rounded-full border-[1.5px] border-current border-t-transparent ${className}`}
+      aria-hidden="true"
+    />
+  );
+}
 
 // CHANGE: 2026-09-18 — removed unreferenced SiteSettings type (Navbar is fully
 // hardcoded; the type was dead — Footer defines the live SiteSettings type).
 // CHANGE: 2026-08-26 — Navbar is fully hardcoded (no /api/settings or DB dependency).
 // Removed the settings state/fetch: support_phone helpers were never rendered in the output.
 export default function Navbar() {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   // CHANGE: 2026-08-24 — Track Productbar visibility to show a small bottom shadow only while it is hidden.
   const [productBarHidden, setProductBarHidden] = useState(false);
+
+  // CHANGE: 2026-12-07 — close mobile menu on route change so the drawer/hovered state never lingers after navigation.
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
 
   // CHANGE: 2026-08-24 — Listen for Productbar visibility events; shadow appears when it hides, disappears when it returns.
   useEffect(() => {
@@ -90,12 +110,14 @@ export default function Navbar() {
               <path d="M350.064,460.312c-4.826,0-8.961-3.444-9.836-8.188c-6.6-35.85-12.584-57.686-25.291-70.393 c-12.709-12.708-34.543-18.692-70.393-25.292c-4.744-0.873-8.188-5.01-8.188-9.834c0-4.826,3.444-8.962,8.188-9.836 c35.85-6.599,57.686-12.584,70.393-25.292s18.691-34.543,25.291-70.392c0.875-4.745,5.012-8.189,9.836-8.189 s8.961,3.445,9.834,8.189c6.602,35.849,12.586,57.686,25.293,70.392c12.707,12.708,34.543,18.693,70.393,25.292 c4.744,0.874,8.188,5.01,8.188,9.836c0,4.824-3.443,8.961-8.188,9.834c-35.85,6.6-57.686,12.584-70.393,25.292 c-12.707,12.707-18.691,34.543-25.293,70.393C359.025,456.868,354.889,460.312,350.064,460.312z M290.773,346.604 c33.689,10.467,48.824,25.602,59.291,59.292c10.465-33.69,25.602-48.825,59.291-59.292 c-33.689-10.466-48.824-25.601-59.291-59.292C339.598,321.003,324.463,336.138,290.773,346.604z"/>
             </svg>
             Smart Suggest
+            <NavPendingDot className="ml-2 text-[#006569]" />
           </Link>
           <Link
             href="/careers"
             className="inline-flex items-center justify-center rounded-lg border-[0.5px] px-4 py-2 text-[11px] font-bold uppercase tracking-wider transition-all duration-500 ease-in-out shadow-sm text-[#006569] border-[#006569] bg-white hover:bg-teal-50"
           >
             Careers
+            <NavPendingDot className="ml-2 text-[#006569]" />
           </Link>
            
           {/* CHANGE: 2026-10-02 — site-wide cart trigger (badge + drawer). Desktop variant
@@ -107,6 +129,7 @@ export default function Navbar() {
             className="inline-flex items-center justify-center rounded-lg bg-[#006569] text-white px-4 py-2 text-[11px] font-bold uppercase tracking-wider shadow-lg shadow-[#4B6780]/20 transition-all duration-500 ease-in-out border border-transparent hover:bg-white hover:text-[#006569] hover:border-[#006569]"
           >
             Contact
+            <NavPendingDot className="ml-2 text-current" />
           </Link>
         </div>
 
@@ -188,7 +211,8 @@ export default function Navbar() {
                 <path d="M173.073,349.604c-4.825,0-8.961-3.444-9.835-8.188c-10.587-57.508-20.312-92.657-41.352-113.697 S65.695,196.954,8.189,186.367C3.444,185.493,0,181.357,0,176.532s3.445-8.961,8.189-9.835c57.506-10.586,92.657-20.311,113.697-41.352 s30.765-56.191,41.352-113.697c0.874-4.745,5.01-8.189,9.835-8.189s8.961,3.445,9.835,8.189 c10.586,57.506,20.312,92.657,41.352,113.697c21.041,21.04,56.191,30.765,113.697,41.352 c4.746,0.874,8.189,5.01,8.189,9.835s-3.445,8.961-8.189,9.835c-57.506,10.586-92.656,20.312-113.697,41.352 c-21.04,21.04-30.765,56.191-41.352,113.697C182.034,346.16,177.897,349.604,173.073,349.604z M58.669,176.532 c35.099,8.738,59.633,19.319,77.359,37.044s28.307,42.26,37.044,77.359c8.738-35.099,19.319-59.633,37.044-77.359 s42.261-28.307,77.358-37.044c-35.098-8.738-59.632-19.319-77.358-37.044s-28.307-42.26-37.044-77.359 c-8.738,35.099-19.319,59.633-37.044,77.359S93.768,167.794,58.669,176.532z"/>
                 <path d="M350.064,460.312c-4.826,0-8.961-3.444-9.836-8.188c-6.6-35.85-12.584-57.686-25.291-70.393 c-12.709-12.708-34.543-18.692-70.393-25.292c-4.744-0.873-8.188-5.01-8.188-9.834c0-4.826,3.444-8.962,8.188-9.836 c35.85-6.599,57.686-12.584,70.393-25.292s18.691-34.543,25.291-70.392c0.875-4.745,5.012-8.189,9.836-8.189 s8.961,3.445,9.834,8.189c6.602,35.849,12.586,57.686,25.293,70.392c12.707,12.708,34.543,18.693,70.393,25.292 c4.744,0.874,8.188,5.01,8.188,9.836c0,4.824-3.443,8.961-8.188,9.834c-35.85,6.6-57.686,12.584-70.393,25.292 c-12.707,12.707-18.691,34.543-25.293,70.393C359.025,456.868,354.889,460.312,350.064,460.312z M290.773,346.604 c33.689,10.467,48.824,25.602,59.291,59.292c10.465-33.69,25.602-48.825,59.291-59.292 c-33.689-10.466-48.824-25.601-59.291-59.292C339.598,321.003,324.463,336.138,290.773,346.604z"/>
               </svg>
-            Smart Suggest
+              Smart Suggest
+              <NavPendingDot className="ml-2 text-[#006569]" />
             </Link>
             <Link
               href="/careers"
@@ -196,6 +220,7 @@ export default function Navbar() {
               className="flex items-center justify-center h-12 rounded-lg border border-[#E5E2D9] bg-[#F7F6F2] text-[11px] font-black uppercase tracking-widest text-[#4A4A4A] shadow-sm hover:bg-gray-50"
             >
               Join Our Team
+              <NavPendingDot className="ml-2 text-[#006569]" />
             </Link>
             <Link
               href="/contact"
@@ -203,6 +228,7 @@ export default function Navbar() {
               className="flex items-center justify-center h-12 rounded-lg bg-[#244777] text-white text-[11px] font-black uppercase tracking-widest shadow-xl shadow-[#4B6780]/20"
             >
               Get Priority Support
+              <NavPendingDot className="ml-2 text-white" />
             </Link>
           </div>
 

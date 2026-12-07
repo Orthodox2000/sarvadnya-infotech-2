@@ -19,6 +19,10 @@
 
 ### 2026-12
 
+- [2026-12-07 — Productbar mega-menu closes on route change (no lingering hover/open state after SPA nav) and nav links show a small pending spinner during slow transitions; mobile drawer also closes on route change; Tally on Mobile hero headline refocused on controlling orders and the sales team from mobile](history/2026-12-07-navbar-hover-close-loading-and-mobile-headline.md)
+
+- [2026-12-05 — Email signature re-themed to `#135CAE` (tinted background only on the services band with no top border, logo band stays white), the legal line is removed, social icons moved under the addresses in the brand column, Mobile + WhatsApp rows both show the actual number `9769359060`, and the business-hours line (9:30 AM – 6:30 PM, Mon–Sat) is added](history/2026-12-05-email-signature-blue-services-mobile-whatsapp-hours.md)
+
 - [2026-12-04 — Blocked contacts now get a generic rejection email (submitter only, no team copy/CC), an Admin → Blocklist screen manages numbers without a deploy, the dashboard lead graph's stuck skeleton is fixed and `/api/admin/stats` cached for 60 s, Sara answers in the visitor's language (Hindi/Marathi/Hinglish/other scripts detected from the newest message, with translated deterministic guard replies), and `test:all` caught a missing comma in the shop catalogue that had broken the offline matcher (`keywords` was `true`)](history/2026-12-04-blocklist-rejection-admin-graph-and-sara-language.md)
 
 - [2026-12-02 — Admin UTM tracking/filtering added (submissions source/medium/campaign + "UTM only" filters and export), dashboard graph relabelled and a UTM campaign ranking panel added, unwanted draft/TSS-total/FAQ tiles removed while accounts + job applications were promoted, and mail templates now tag every site link with `utm_source=email` (brand header/footer, careers login CTA) plus a UTM row in internal lead mail](history/2026-12-02-admin-utm-tracking-dashboard-and-mail-utm.md)

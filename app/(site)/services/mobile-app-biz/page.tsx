@@ -126,12 +126,13 @@ export default function MobileAppBizPage() {
               </div>
               
             </div>
+            {/* CHANGE: 2026-12-07 — headline/content refocused on the mobile app use-case (orders + sales team control on mobile). */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-5 sm:mb-6 leading-tight tracking-tight">
-              Total Control Over Your Business{' '}
-              <span className="text-[#006569]">&amp; Cash Flow</span>
+              Control Orders &amp; Your Sales Team{' '}
+              <span className="text-[#006569]">From Your Mobile</span>
             </h1>
             <p className="text-slate-600 text-base md:text-lg max-w-xl leading-relaxed mb-7 sm:mb-8 font-semibold">
-              Stop calling your accountant for reports. Access live Tally data, track your field sales team, and send WhatsApp payment reminders directly from your smartphone—anytime, anywhere.
+              Manage orders, track collections, and stay connected with your field sales team from the Tally on Mobile app. Check live Tally data, book orders, and follow up on payments—right from your phone.
             </p>
             <div className="flex flex-wrap gap-3 sm:gap-4">
               {/* CHANGE: 2026-12-01 — "Get Now" replaced by "Download Now" (owner). It opens our
