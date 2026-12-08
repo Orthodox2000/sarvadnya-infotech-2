@@ -1,6 +1,7 @@
 import dynamic from 'next/dynamic'
 import type { CSSProperties } from "react";
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 // CHANGE: 2026-11-26 — the owner-approved /demo chrome is now the production chrome.
 // SiteChrome replaces NewsFeed + Navbar + Productbar: two bars (25px ticker + navbar),
 // hover panels carrying every catalogue destination, real cart/search/AI actions.
@@ -77,7 +78,9 @@ export default function SiteLayout({
             (NewsFeed + Navbar + Productbar) is gone; the 20px ticker is now the 25px news bar
             and the teal product bar is replaced by the hover panels inside SiteChrome. */}
         <div className="sticky top-0 z-[2000] w-full flex flex-col overflow-x-clip">
-          <SiteChrome />
+          <Suspense fallback={null}>
+            <SiteChrome />
+          </Suspense>
         </div>
 
         <VisitorProvider>
