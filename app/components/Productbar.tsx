@@ -225,10 +225,10 @@ const Productbar = () => {
                 className={`absolute top-full w-[90vw] sm:w-screen max-w-70 sm:max-w-120 animate-in fade-in slide-in-from-top-1 duration-200 pointer-events-auto
                   ${index <= 1 ? '-left-2 sm:left-0' : index >= 3 ? '-right-2 sm:right-0' : 'left-1/2 -translate-x-1/2'}
                 `}
-                onClick={(e) => e.stopPropagation()}
                 onClickCapture={(e) => {
                   // CHANGE: 2026-12-08 — close the mega-menu when any navigable link inside it is clicked
-                  // (covers all nesting levels; prevents the menu lingering after SPA navigation).
+                  // (covers all nesting levels; prevents the menu lingering after SPA navigation / same-path query changes).
+                  // Do NOT stopPropagation here: the window click-outside handler also closes the menu.
                   const target = e.target as HTMLElement | null;
                   if (target?.closest('a[href]')) setActiveMenu(null);
                 }}
@@ -240,7 +240,7 @@ const Productbar = () => {
                       <div key={subItem.id} className="flex flex-col gap-1">
                         <Link
                           href={subItem.href}
-                          className="flex flex-col rounded-lg px-3 py-2 transition-all group/item border border-transparent hover:bg-teal-100"
+                          className="flex flex-col rounded-lg px-3 py-2 transition-all group/item border border-transparent hover:bg-teal-100 active:bg-teal-200/60"
                           onClick={handleLinkClick}
                           onMouseEnter={() => {
                             if (subItem.href.includes('section=')) prefetchData(`/api/content?section=${subItem.href.split('section=')[1]}`);
@@ -266,7 +266,7 @@ const Productbar = () => {
                               <div key={nestedItem.id} className="flex flex-col gap-0.5">
                                 <Link
                                   href={nestedItem.href}
-                                  className="inline-flex items-center gap-2 py-1 px-3 rounded-md text-[12px] font-bold text-slate-500 hover:text-[#0C3353] transition-all hover:bg-teal-100"
+                                  className="inline-flex items-center gap-2 py-1 px-3 rounded-md text-[12px] font-bold text-slate-500 hover:text-[#0C3353] transition-all hover:bg-teal-100 active:bg-teal-200/60"
                                   onClick={handleLinkClick}
                                 >
                                   <span>{nestedItem.label}</span>
@@ -282,7 +282,7 @@ const Productbar = () => {
                                       <Link
                                         key={deepItem.id}
                                         href={deepItem.href}
-                                        className="inline-flex items-center gap-2 py-1 px-2 rounded-md text-[11px] font-semibold text-slate-500 hover:text-[#0C3353] transition-all hover:bg-teal-100"
+                                        className="inline-flex items-center gap-2 py-1 px-2 rounded-md text-[11px] font-semibold text-slate-500 hover:text-[#0C3353] transition-all hover:bg-teal-100 active:bg-teal-200/60"
                                         onClick={handleLinkClick}
                                       >
                                         <span>{deepItem.label}</span>
