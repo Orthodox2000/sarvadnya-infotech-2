@@ -3,17 +3,17 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useLinkStatus } from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { productItems, type ProductItem, type ProductSubItem } from "@/lib/product-nav";
 import { prefetchData } from "@/lib/client-api";
 
 // CHANGE: 2026-12-07 — small pending indicator so slow navigations feel responsive.
-function NavPendingDot({ className = "" }: { className?: string }) {
+function NavPendingDot({ className = "", force = false }: { className?: string; force?: boolean }) {
   const { pending } = useLinkStatus();
-  if (!pending) return null;
+  if (!pending && !force) return null;
   return (
     <span
-      className={`inline-block h-2.5 w-2.5 animate-spin rounded-full border-[1.5px] border-current border-t-transparent ${className}`}
+      className={`inline-block h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent ${className}`}
       aria-hidden="true"
     />
   );
@@ -45,16 +45,21 @@ const iconMap: Record<string, React.ReactNode> = {
 
 const Productbar = () => {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const searchKey = searchParams.toString();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [pendingLabel, setPendingLabel] = useState<string | null>(null);
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollYRef = useRef(0);
   const scrollThresholdRef = useRef(0);
 
   // CHANGE: 2026-12-07 — close any open mega-menu on route change so hover/open state
   // never lingers after a navigation (SPA navigation keeps this component mounted).
+  // CHANGE: 2026-12-08 — also watch search params (same-path query/hash-like navigations like /shop?group=...).
   useEffect(() => {
     setActiveMenu(null);
-  }, [pathname]);
+    setPendingLabel(null);
+  }, [pathname, searchKey]);
 
   // Scroll-based hide/show with threshold — only 2 states: visible or hidden
   useEffect(() => {
@@ -241,14 +246,14 @@ const Productbar = () => {
                         <Link
                           href={subItem.href}
                           className="flex flex-col rounded-lg px-3 py-2 transition-all group/item border border-transparent hover:bg-teal-100 active:bg-teal-200/60"
-                          onClick={handleLinkClick}
+                          onClick={() => { setActiveMenu(null); setPendingLabel(subItem.id); }}
                           onMouseEnter={() => {
                             if (subItem.href.includes('section=')) prefetchData(`/api/content?section=${subItem.href.split('section=')[1]}`);
                           }}
                         >
                           <span className="text-[13px] sm:text-[14px] font-bold text-slate-900 group-hover/item:text-[#0C3353] transition-colors flex items-center gap-1.5">
                             {subItem.label}
-                            <NavPendingDot className="ml-1 text-[#006569]" />
+                            <NavPendingDot className="ml-1 text-[#006569]" force={pendingLabel === subItem.id} />
                             <svg className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-[#0C3353]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
                             </svg>
@@ -267,10 +272,10 @@ const Productbar = () => {
                                 <Link
                                   href={nestedItem.href}
                                   className="inline-flex items-center gap-2 py-1 px-3 rounded-md text-[12px] font-bold text-slate-500 hover:text-[#0C3353] transition-all hover:bg-teal-100 active:bg-teal-200/60"
-                                  onClick={handleLinkClick}
+                                  onClick={() => { setActiveMenu(null); setPendingLabel(nestedItem.id); }}
                                 >
                                   <span>{nestedItem.label}</span>
-                                  <NavPendingDot className="text-[#006569]" />
+                                  <NavPendingDot className="text-[#006569]" force={pendingLabel === nestedItem.id} />
                                 </Link>
                                 {/* CHANGE: 2026-11-17 — third level, needed by the Document Management
                                     link under Business Boosters. The type has always been recursive but
@@ -283,10 +288,10 @@ const Productbar = () => {
                                         key={deepItem.id}
                                         href={deepItem.href}
                                         className="inline-flex items-center gap-2 py-1 px-2 rounded-md text-[11px] font-semibold text-slate-500 hover:text-[#0C3353] transition-all hover:bg-teal-100 active:bg-teal-200/60"
-                                        onClick={handleLinkClick}
+                                        onClick={() => { setActiveMenu(null); setPendingLabel(deepItem.id); }}
                                       >
                                         <span>{deepItem.label}</span>
-                                        <NavPendingDot className="text-[#006569]" />
+                                        <NavPendingDot className="text-[#006569]" force={pendingLabel === deepItem.id} />
                                       </Link>
                                     ))}
                                   </div>
