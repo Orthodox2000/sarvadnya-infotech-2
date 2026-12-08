@@ -241,12 +241,15 @@ export default function SiteChrome() {
   const [activeSection, setActiveSection] = useState<Section | null>(null);
   const [menuQuery, setMenuQuery] = useState('');
 
+  const [navPending, setNavPending] = useState(false);
+
   // CHANGE: 2026-12-08 — close hover/mobile nav on route changes (including same-path query changes).
   useEffect(() => {
     if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
     setActiveSection(null);
     setMenuQuery('');
     setMobileOpen(false);
+    setNavPending(false);
   }, [pathname, searchKey]);
   // CHANGE: 2026-11-30 — the mega panel opens UNDER the hovered nav option, not in the
   // middle of the header. Measure the trigger against the header and clamp the left edge
@@ -449,6 +452,13 @@ export default function SiteChrome() {
         </div>
       </div>
 
+      {navPending && !activeSection && (
+        <div className="pointer-events-none absolute right-4 top-full z-40 mt-2 inline-flex items-center gap-2 rounded-full border border-teal-100 bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#006569] shadow-sm">
+          <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+          Loading...
+        </div>
+      )}
+
       {/* CHANGE: 2026-11-30 — ONE mega panel: below the hovered option, EXCEPT Products,
           which stays centred. Left is measured/clamped in openSection(); no translate-X so
           the dropdown-enter translateY animation still runs. max-w matches the inner wrapper. */}
@@ -456,25 +466,18 @@ export default function SiteChrome() {
         <div
           data-hover-panel
           onMouseEnter={cancelPanelClose}
-          onPointerDownCapture={(e) => {
-            // CHANGE: 2026-12-08 — close the desktop mega panel immediately when any link is clicked/pressed.
-            const target = e.target as HTMLElement | null;
-            if (target?.closest('a[href]')) {
-              if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
-              setActiveSection(null);
-              setMenuQuery('');
-            }
-          }}
           onClickCapture={(e) => {
+            // CHANGE: 2026-12-08 — close visually on nav link click, but keep mounted until route change
+            // so Next/Link navigation is not cancelled by unmounting the link mid-click.
             const target = e.target as HTMLElement | null;
-            if (target?.closest('a[href]')) {
+            const link = target?.closest('a[href]') as HTMLAnchorElement | null;
+            if (link) {
               if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
-              setActiveSection(null);
-              setMenuQuery('');
+              setNavPending(true);
             }
           }}
           style={{ left: panelLeft }}
-          className={`dropdown-enter absolute top-full z-40 max-w-[1400px] ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl`}
+          className={`dropdown-enter absolute top-full z-40 max-w-[1400px] ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl ${navPending ? 'pointer-events-none opacity-0' : ''}`}
         >
           <div className="mx-auto max-w-[1400px] px-4 py-3 sm:px-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-2.5">
