@@ -195,13 +195,24 @@ const Productbar = () => {
     <div 
       className={`w-full border-b border-white/10 relative z-30 flex items-center justify-center no-scrollbar transition-opacity duration-300 ease-in-out shadow-sm bg-teal-700 h-7 
         ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none invisible'}`}
+      onPointerDownCapture={(e) => {
+        // CHANGE: 2026-12-08 — close menu immediately on press (before click/navigation) so it never lingers.
+        const target = e.target as HTMLElement | null;
+        const link = target?.closest('a[href]') as HTMLAnchorElement | null;
+        if (link) {
+          setActiveMenu(null);
+          const label = link.getAttribute('data-nav-label');
+          setPendingLabel(label || link.getAttribute('href') || 'nav');
+        }
+      }}
       onClickCapture={(e) => {
         // CHANGE: 2026-12-08 — fallback: close menu on any in-bar link click.
         const target = e.target as HTMLElement | null;
-        if (target?.closest('a[href]')) {
+        const link = target?.closest('a[href]') as HTMLAnchorElement | null;
+        if (link) {
           setActiveMenu(null);
-          const label = target.closest('a[href]')?.getAttribute('data-nav-label');
-          if (label) setPendingLabel(label);
+          const label = link.getAttribute('data-nav-label');
+          setPendingLabel(label || link.getAttribute('href') || 'nav');
         }
       }}
     >
