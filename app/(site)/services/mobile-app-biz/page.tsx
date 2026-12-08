@@ -128,8 +128,8 @@ export default function MobileAppBizPage() {
             </div>
             {/* CHANGE: 2026-12-07 — headline/content refocused on the mobile app use-case (orders + sales team control on mobile). */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-5 sm:mb-6 leading-tight tracking-tight">
-              Control Orders &amp; Your Sales Team{' '}
-              <span className="text-[#006569]">From Your Mobile</span>
+              Live Orders &amp; Sales Tracking{' '}
+              <span className="text-[#006569]">in Your Pocket</span>
             </h1>
             <p className="text-slate-600 text-base md:text-lg max-w-xl leading-relaxed mb-7 sm:mb-8 font-semibold">
               Manage orders, track collections, and stay connected with your field sales team from the Tally on Mobile app. Check live Tally data, book orders, and follow up on payments—right from your phone.
