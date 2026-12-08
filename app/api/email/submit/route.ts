@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { saveSubmission } from '@/lib/mongodb-utils';
-import { isValidEmail, sendBlockedSubmissionNotice } from '@/lib/email';
+import { isValidEmail } from '@/lib/email';
 import { sendEmailDirect } from '@/lib/email-queue';
 import { isBlockedSubmissionContact, normalizeSubmissionContact } from '@/lib/submission-blocklist';
 import {
@@ -172,22 +172,20 @@ export async function POST(request: Request) {
     // CHANGE: 2026-12-02 — blocked contact numbers are saved for audit but never
     // emailed to the team. The form still receives a normal success response so bots do not
     // learn which numbers are filtered.
-    // CHANGE: 2026-12-04 — owner: a blocked submission now gets a generic rejection email
-    // addressed to the submitter only (no team copy, no CC, no blocklist disclosure).
+    // CHANGE: 2026-12-08 — owner: blocked submissions must not trigger any mail (no team mail,
+    // no submitter mail). Record is saved for admin visibility/notification in Blocklist > Blocked leads.
     if (blockedContact) {
-      const rejection = await sendBlockedSubmissionNotice(submissionData);
-      visitorLog('warn', 'blocked contact — submission saved, rejection email attempted', {
+      visitorLog('warn', 'blocked contact — submission saved, no mail sent', {
         ip: maskIp(meta.ip),
         destination,
         contact: normalizedContact,
-        rejectionSent: rejection.ok,
       });
       return NextResponse.json({
         ok: true,
         saved: true,
         sent: false,
         blocked: true,
-        clientEmailSent: rejection.ok,
+        clientEmailSent: false,
       });
     }
 

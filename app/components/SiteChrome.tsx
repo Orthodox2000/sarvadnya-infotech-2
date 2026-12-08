@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useLinkStatus } from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 // CHANGE: 2026-11-26 — production port of the owner-approved /demo two-bar chrome. It replaces
 // NewsFeed + Navbar + Productbar in app/(site)/layout.tsx. The hover panels replace the old
@@ -12,6 +13,13 @@ import NewsFeed from '@/app/components/NewsFeed';
 import { useCart } from '@/lib/cart/store';
 import { productItems, type ProductSubItem } from '@/lib/product-nav';
 import { STATIC_NEWS } from '@/lib/static-site-content';
+
+// CHANGE: 2026-12-08 — small pending indicator so desktop mega-menu clicks feel responsive.
+function NavPendingDot({ className = '' }: { className?: string }) {
+  const { pending } = useLinkStatus();
+  if (!pending) return null;
+  return <span className={`inline-block h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent ${className}`} aria-hidden="true" />;
+}
 
 type Item = { label: string; desc: string; href: string; children?: Item[] };
 type Section = { label: string; columns: { heading: string; items: Item[] }[] };
@@ -153,9 +161,15 @@ function ItemLinks({ items, depth = 0, compact = false, className, onNavigate }:
                   // CHANGE: 2026-11-26 — third-level leaf options are tighter than their parents.
                   : 'block rounded-md px-2 py-1 text-slate-500 transition-colors hover:bg-teal-100 hover:text-[#006569]'}
             >
-              {compact ? item.label : (
+              {compact ? (
+                <span className="inline-flex items-center gap-2">
+                  <span>{item.label}</span>
+                  <NavPendingDot className="text-[#006569]" />
+                </span>
+              ) : (
                 <span className={titleClass}>
                   {item.label}
+                  <NavPendingDot className="ml-1 text-[#006569]" />
                   {depth === 0 && (
                     <svg className="h-3.5 w-3.5 -translate-x-1 text-[#006569] opacity-0 transition-all group-hover/item:translate-x-0 group-hover/item:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -214,6 +228,9 @@ const CHROME_STYLES = `
 
 export default function SiteChrome() {
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const searchKey = searchParams.toString();
   // CHANGE: 2026-11-26 — the rail cart is the REAL cart trigger; the demo's local counter and
   // toast are gone. CartDrawer is mounted once by the site layout.
   const { totals, hydrated, openDrawer } = useCart();
@@ -223,6 +240,14 @@ export default function SiteChrome() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<Section | null>(null);
   const [menuQuery, setMenuQuery] = useState('');
+
+  // CHANGE: 2026-12-08 — close hover/mobile nav on route changes (including same-path query changes).
+  useEffect(() => {
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+    setActiveSection(null);
+    setMenuQuery('');
+    setMobileOpen(false);
+  }, [pathname, searchKey]);
   // CHANGE: 2026-11-30 — the mega panel opens UNDER the hovered nav option, not in the
   // middle of the header. Measure the trigger against the header and clamp the left edge
   // so right-hand items (About Us) never push the panel past the viewport (no h-overflow).
@@ -431,6 +456,23 @@ export default function SiteChrome() {
         <div
           data-hover-panel
           onMouseEnter={cancelPanelClose}
+          onPointerDownCapture={(e) => {
+            // CHANGE: 2026-12-08 — close the desktop mega panel immediately when any link is clicked/pressed.
+            const target = e.target as HTMLElement | null;
+            if (target?.closest('a[href]')) {
+              if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+              setActiveSection(null);
+              setMenuQuery('');
+            }
+          }}
+          onClickCapture={(e) => {
+            const target = e.target as HTMLElement | null;
+            if (target?.closest('a[href]')) {
+              if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+              setActiveSection(null);
+              setMenuQuery('');
+            }
+          }}
           style={{ left: panelLeft }}
           className={`dropdown-enter absolute top-full z-40 max-w-[1400px] ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl`}
         >
@@ -465,6 +507,7 @@ export default function SiteChrome() {
                     {items.length > 0 ? (
                       <ItemLinks
                         items={items}
+                        onNavigate={() => { if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; } setActiveSection(null); setMenuQuery(''); }}
                         className={`grid grid-cols-1 gap-x-5 gap-y-3 ${activeSection.label === 'Modules' ? 'sm:grid-cols-2 lg:grid-cols-4' : activeSection.label === 'AI & Learning' ? '' : 'sm:grid-cols-2'}`}
                       />
                     ) : (
