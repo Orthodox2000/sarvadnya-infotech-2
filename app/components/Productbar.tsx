@@ -152,8 +152,9 @@ const Productbar = () => {
 
   // Background warmer for sub-items on hover
   const handleItemHover = (label: string) => {
-    // Only set active menu on hover for desktop
-    if (window.innerWidth >= 640) {
+    // Only set active menu on hover for desktop pointers (prevents touch-emulated hover from reopening).
+    const canHover = typeof window !== 'undefined' && window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+    if (window.innerWidth >= 640 && canHover && !pendingLabel) {
       setActiveMenu(label);
       // CHANGE: 2026-11-25 — dropped the Learning prefetch: /api/tutorials was 23 uncached
       // invocations / 3.4 s CPU and the Sara modal now fetches it only when opened.
@@ -216,6 +217,12 @@ const Productbar = () => {
         }
       }}
     >
+      {pendingLabel && (
+        <span
+          className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 animate-spin rounded-full border-2 border-white/70 border-t-transparent"
+          aria-hidden="true"
+        />
+      )}
       <div className="w-full max-w-7xl  flex justify-around items-start h-full">
         
 
