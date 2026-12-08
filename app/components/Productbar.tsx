@@ -195,6 +195,15 @@ const Productbar = () => {
     <div 
       className={`w-full border-b border-white/10 relative z-30 flex items-center justify-center no-scrollbar transition-opacity duration-300 ease-in-out shadow-sm bg-teal-700 h-7 
         ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none invisible'}`}
+      onClickCapture={(e) => {
+        // CHANGE: 2026-12-08 — fallback: close menu on any in-bar link click.
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('a[href]')) {
+          setActiveMenu(null);
+          const label = target.closest('a[href]')?.getAttribute('data-nav-label');
+          if (label) setPendingLabel(label);
+        }
+      }}
     >
       <div className="w-full max-w-7xl  flex justify-around items-start h-full">
         
@@ -245,6 +254,7 @@ const Productbar = () => {
                       <div key={subItem.id} className="flex flex-col gap-1">
                         <Link
                           href={subItem.href}
+                          data-nav-label={subItem.id}
                           className="flex flex-col rounded-lg px-3 py-2 transition-all group/item border border-transparent hover:bg-teal-100 active:bg-teal-200/60"
                           onClick={() => { setActiveMenu(null); setPendingLabel(subItem.id); }}
                           onMouseEnter={() => {
@@ -271,6 +281,7 @@ const Productbar = () => {
                               <div key={nestedItem.id} className="flex flex-col gap-0.5">
                                 <Link
                                   href={nestedItem.href}
+                                  data-nav-label={nestedItem.id}
                                   className="inline-flex items-center gap-2 py-1 px-3 rounded-md text-[12px] font-bold text-slate-500 hover:text-[#0C3353] transition-all hover:bg-teal-100 active:bg-teal-200/60"
                                   onClick={() => { setActiveMenu(null); setPendingLabel(nestedItem.id); }}
                                 >
@@ -287,6 +298,7 @@ const Productbar = () => {
                                       <Link
                                         key={deepItem.id}
                                         href={deepItem.href}
+                                        data-nav-label={deepItem.id}
                                         className="inline-flex items-center gap-2 py-1 px-2 rounded-md text-[11px] font-semibold text-slate-500 hover:text-[#0C3353] transition-all hover:bg-teal-100 active:bg-teal-200/60"
                                         onClick={() => { setActiveMenu(null); setPendingLabel(deepItem.id); }}
                                       >
