@@ -226,6 +226,12 @@ const Productbar = () => {
                   ${index <= 1 ? '-left-2 sm:left-0' : index >= 3 ? '-right-2 sm:right-0' : 'left-1/2 -translate-x-1/2'}
                 `}
                 onClick={(e) => e.stopPropagation()}
+                onClickCapture={(e) => {
+                  // CHANGE: 2026-12-08 — close the mega-menu when any navigable link inside it is clicked
+                  // (covers all nesting levels; prevents the menu lingering after SPA navigation).
+                  const target = e.target as HTMLElement | null;
+                  if (target?.closest('a[href]')) setActiveMenu(null);
+                }}
               >
                 <div className="bg-white/95 backdrop-blur-xl border border-[#E9F1FA] rounded-b-2xl shadow-2xl overflow-hidden">
                   <div className="p-3 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 max-h-[70vh] overflow-y-auto no-scrollbar">
