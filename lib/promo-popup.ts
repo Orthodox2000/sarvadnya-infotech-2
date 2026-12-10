@@ -13,11 +13,11 @@
 //     shuffles the remaining slides behind it. Preloaded URL === first visible slide, always.
 //   - The last starting image is stored in localStorage and is never used first again on the next
 //     visit: if the random pick lands on it, the pick moves one step on.
-//   - Repeat visits: the last show time is stored in localStorage and no card appears again for
-//     10 minutes (`PROMO_COOLDOWN_MS`), so a visitor who stays or reloads sooner is left alone and
-//     a genuinely later visit still sees the promotion.
-//   - With storage blocked (private mode) the in-memory ref still allows one popup per page load;
-//     the anti-repeat memory is simply unavailable.
+//   - Every page load is a visit: the card is scheduled `PROMO_DELAY_MS` after landing on each load.
+//     There is NO cooldown (owner, 2026-12-10 — "remove cooldown, every visit must trigger popup in
+//     specified time"); only the in-memory ref stops a second card within the same page load.
+//   - With storage blocked (private mode) the popup still shows; only the "don't repeat last
+//     visit's first image" memory is unavailable.
 //
 // HOW TO ADD AN IMAGE:
 //   1. drop the file into public/promo-popup/ (jpg, png, webp, avif all work)
@@ -92,10 +92,6 @@ export const PROMO_MANUAL_SLIDE_MS = 10_000;
 /** Payment/test routes where a promotional overlay must not appear. */
 export const PROMO_SKIP_PATHS = ['/checkout', '/demo'] as const;
 
-/** localStorage: Date.now() of the last show. Nothing again until `PROMO_COOLDOWN_MS` passes. */
-export const PROMO_SHOWN_KEY = 'svd_promo_2026_shown_at';
-/** Repeat-visit cooldown (owner, 2026-12-10): 10 minutes, then the card may appear again. */
-export const PROMO_COOLDOWN_MS = 10 * 60 * 1000;
 /** localStorage: src of the image the LAST visit started on (never used first again). */
 export const PROMO_LAST_KEY = 'svd_promo_2026_last';
 /** window field written by the <head> script: this visit's first slide index. */
@@ -131,9 +127,9 @@ export function isPromoFileHref(href: string): boolean {
 
 /**
  * Inline <head> script. Runs during HTML parse, before React hydration, and preloads ONLY the
- * image this visit will start on. It repeats the skip-path / 10-minute cooldown checks, picks the
- * random first slide (skipping the last visit's) and publishes that index on `window` so the
- * component starts on exactly the preloaded file.
+ * image this visit will start on. It repeats the skip-path check, picks the random first slide
+ * (skipping the last visit's) and publishes that index on `window` so the component starts on
+ * exactly the preloaded file. No cooldown: every page load preloads and may show the card.
  */
 export function buildPromoPreloadScript(): string {
   const srcs = PROMO_IMAGES.map((image) => image.src);
@@ -141,8 +137,6 @@ export function buildPromoPreloadScript(): string {
     '(function(){try{' +
     `var p=location.pathname,s=${JSON.stringify(PROMO_SKIP_PATHS)};` +
     "for(var i=0;i<s.length;i++){if(p===s[i]||p.indexOf(s[i]+'/')===0)return}" +
-    `var shown=Number(localStorage.getItem(${JSON.stringify(PROMO_SHOWN_KEY)})||0)||0;` +
-    `if(shown&&Date.now()-shown<${JSON.stringify(PROMO_COOLDOWN_MS)})return;` +
     `var m=${JSON.stringify(srcs)};` +
     'var n=m.length;if(!n)return;' +
     `var last=localStorage.getItem(${JSON.stringify(PROMO_LAST_KEY)})||'';` +

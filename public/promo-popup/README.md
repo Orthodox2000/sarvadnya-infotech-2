@@ -44,9 +44,9 @@ here and register it in `PROMO_IMAGES` in `lib/promo-popup.ts`.
 
 ## Rotation behaviour
 
-The popup opens when 10 minutes have passed since the last show (a stored timestamp, so a reload
-right after closing stays quiet), 7 s after landing, on a randomly chosen image; the rest of the
-lineup is shuffled behind it, and the previous visit's first image is never used first again. It
+The popup opens **7 s after every page load** — there is no cooldown, so a reload counts as a new
+visit and the card appears again. It opens on a randomly chosen image; the rest of the lineup is
+shuffled behind it, and the previous visit's first image is never used first again. It
 auto-advances every 5 s and closes itself after 10 s. The moment someone taps an arrow or a dot,
 auto-advance slows to 10 s and auto-close moves to 30 s from that click (the bar under the image
 restarts), so the visitor can read at their own pace or close it with X / Escape / the backdrop.

@@ -32,8 +32,8 @@ ways to test."
 | After 10 s | Close itself (`PROMO_DISPLAY_MS`), with the normal exit animation. |
 | Close / Escape / backdrop | Close immediately. |
 | Arrows / dots | Manual navigation; from that click auto-advance is 10 s and auto-close 30 s. |
-| Reload / client-side navigation | No second card within the 10-minute cooldown. |
-| After 10 minutes | The next page load may show the card again (new random first slide). |
+| Reload / page load | A new visit: the card is shown again after the 7 s delay (one card per page load). |
+| Client-side navigation (no reload) | The mounted component does not re-run its reveal effect, so no second card in that SPA session; a full page load shows it again. |
 
 ## Random line-up design (why consecutive visits differ)
 
@@ -45,16 +45,16 @@ ways to test."
   preloaded URL is always the visible first slide.
 - `pickPromoStart`/`PROMO_CURSOR_KEY`/`promoAdvanceStep` were removed with the old deterministic
   cursor — the only persisted rotation state is the last starting `src`.
-- Repeat visits are gated by a **10-minute cooldown**: `svd_promo_2026_shown_at` in localStorage
-  holds the last show time, and nothing appears again until `PROMO_COOLDOWN_MS` (10 min) has
-  passed. A reload right after closing stays quiet; a genuinely later visit sees the promotion.
-- Blocked storage cannot break the page: reads/writes are wrapped, and an in-memory ref still
-  allows only one card per page load.
+- Repeat visits are **not** gated: there is no cooldown (Update 5 removed it), so every page load
+  schedules the card 7 s after landing. Only the in-memory ref prevents a second card in the same
+  page load.
+- Blocked storage cannot break the page: reads/writes are wrapped and the popup still shows; only
+  the "don't reuse the last visit's first image" memory is unavailable.
 
 ## Stability notes
 
-- Reveal is mount-only. The timer is cleared on unmount; the effect re-checks the skip path and
-  the 10-minute cooldown at reveal time because the visitor can navigate during the 7 s.
+- Reveal is mount-only. The timer is cleared on unmount; the effect re-checks the skip path at
+  reveal time because the visitor can navigate during the 7 s.
 - Auto-close and auto-advance are separate effects. A manual slide change resets only the advance
   interval (`advanceEpoch`), never the 10 s close budget.
 - `close()` is idempotent via `closeTimerRef`; `prefers-reduced-motion` skips the exit wait and
@@ -139,11 +139,24 @@ after 10 min, people can see popup modal".
   only one card per page load when storage is blocked.
 - `public/promo-popup/README.md` and the behaviour table above are updated to the 10-minute rule.
 
+## Update 5 (same day) — cooldown removed: every visit shows the popup
+
+Owner: "remove cooldown , every visit must trigger popup in specified time".
+
+- Deleted `PROMO_SHOWN_KEY` and `PROMO_COOLDOWN_MS`, and the `inCooldown()` checks from both
+  `PromoPopup.tsx` and `buildPromoPreloadScript()`. Every page load now schedules the card
+  `PROMO_DELAY_MS` (7 s) after landing, and the `<head>` preload always prepares its first image.
+- The in-memory `shownRef` remains: it only stops a second card within the same mounted page load
+  (the reveal effect can re-run), never across visits.
+- `svd_promo_2026_last` (last starting image) is kept, so consecutive visits still open on
+  different slides.
+- `public/promo-popup/README.md` and the behaviour table above are updated.
+
 ## Verification
 
 Not run during the edit passes — owner working mode (single pass, no lint/build loop).
 
-**Run on request (2026-12-10), no dev server running:**
+**Run on request (2026-12-10), no dev server running (carousel + links + hero + email signature):**
 
 - `npm run typecheck` — clean (`tsc --noEmit`, no diagnostics).
 - `npm run build` — succeeded; `.next/BUILD_ID` written, every route in the route table built
@@ -151,9 +164,16 @@ Not run during the edit passes — owner working mode (single pass, no lint/buil
   sitemap/robots).
 - `npm run test:all` — the full `&&` chain ran to the last suite (`careers-email: 36 passed,
   0 failed`; `draft-contact: 23/23`), so no earlier suite stopped the chain.
-- The promo manifest was exercised directly: 5 entries, one file href
-  (`/brochures/dms-module-brochure.pdf`), and the `<head>` preload script emits nothing inside the
-  10-minute window and preloads exactly one image after it.
+- The promo manifest was exercised directly: 5 entries and one file href
+  (`/brochures/dms-module-brochure.pdf`).
+
+**Run again on request after Update 5 (cooldown removed):**
+
+- `npm run typecheck` — clean.
+- `npm run build` — succeeded.
+- `npm run test:all` — the full chain reached the last suite (`careers-email`, all passing).
+- `buildPromoPreloadScript()` now emits exactly one image preload on every page load and has no
+  cooldown gate.
 
 ## Removal
 

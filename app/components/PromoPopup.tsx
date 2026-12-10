@@ -9,9 +9,8 @@
 //
 // WHY A SHUFFLE PLUS A LAST-SHOWN MEMORY: the owner did not want every visit to open on the same
 // banner, so the whole order is shuffled. The image the previous visit started on is stored and
-// skipped, so two consecutive visits never open on the same slide. A 10-minute cooldown (stored
-// show time, not a session flag) stops a reload from showing it again immediately, while a later
-// visit still gets the promotion.
+// skipped, so two consecutive visits never open on the same slide. Every page load is a new visit
+// and is scheduled normally — there is no cooldown (owner, 2026-12-10).
 //
 // WHY images are `unoptimized`: the <head> preload script (buildPromoPreloadScript) requests the
 // raw public/ URL. next/image's optimizer would serve a /_next/image?... URL instead, so the
@@ -26,14 +25,12 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import {
-  PROMO_COOLDOWN_MS,
   PROMO_DELAY_MS,
   PROMO_DISPLAY_MS,
   PROMO_IMAGES,
   PROMO_LAST_KEY,
   PROMO_MANUAL_DISPLAY_MS,
   PROMO_MANUAL_SLIDE_MS,
-  PROMO_SHOWN_KEY,
   PROMO_SKIP_PATHS,
   PROMO_SLIDE_MS,
   PROMO_START_GLOBAL,
@@ -151,9 +148,9 @@ export default function PromoPopup() {
     [],
   );
 
-  // Reveal after the landing delay unless the 10-minute cooldown is still running. Storage is
-  // read/written inside the effect (never during render) so hydration is clean. The show time is
-  // recorded at SHOW time, not close time, so navigating away mid-show still starts the cooldown.
+  // Reveal after the landing delay on EVERY page load — no cooldown (owner, 2026-12-10). The order
+  // is shuffled per visit. Storage is read/written inside the effect (never during render) so
+  // hydration is clean; only the last starting image is remembered.
   useEffect(() => {
     if (shownRef.current) return;
 
@@ -162,22 +159,10 @@ export default function PromoPopup() {
 
     if (onSkipPath(window.location.pathname)) return;
 
-    const inCooldown = () => {
-      try {
-        const shownAt = Number(window.localStorage.getItem(PROMO_SHOWN_KEY) || 0) || 0;
-        return shownAt > 0 && Date.now() - shownAt < PROMO_COOLDOWN_MS;
-      } catch {
-        return false;
-      }
-    };
-
-    if (inCooldown()) return;
-
     const reveal = () => {
       if (shownRef.current) return;
       // Re-check at reveal time: the visitor can navigate onto checkout/demo during the delay.
       if (onSkipPath(window.location.pathname)) return;
-      if (inCooldown()) return;
 
       // The <head> script picked (and preloaded) the first slide, so start on exactly that file.
       // If the script was blocked or did not run, fall back to a random pick.
@@ -190,7 +175,6 @@ export default function PromoPopup() {
           : Math.floor(Math.random() * slideCount);
 
       try {
-        window.localStorage.setItem(PROMO_SHOWN_KEY, String(Date.now()));
         window.localStorage.setItem(PROMO_LAST_KEY, PROMO_IMAGES[start]?.src ?? '');
       } catch {
         // Ignore: the popup still works this load.
