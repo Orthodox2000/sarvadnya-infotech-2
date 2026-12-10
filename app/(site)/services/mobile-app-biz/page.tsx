@@ -6,9 +6,10 @@ import Link from 'next/link';
 import Footer from '../../../components/Footer';
 import UnifiedContactModal, { FormType } from '../../../components/UnifiedContactModal';
 
-// CHANGE: 2026-09-11 — Hero is a single compact full-width background image (/biz bg.png).
+// CHANGE: 2026-09-11 — Hero artwork sits in the right column of a two-column hero.
 // Earlier design used both a 16:9 full-bleed hero and then a rotating slider — both made the
-// section too tall / changed backgrounds. Reverted to ONE static image at a fixed short height.
+// section too tall / changed backgrounds. Reverted to ONE static image.
+// CHANGE: 2026-12-10 — artwork replaced with the owner's "tallyonmobile bg" (see below).
 
 export default function MobileAppBizPage() {
   const [modalConfig, setModalConfig] = useState<{isOpen: boolean; type: FormType; service: string}>({
@@ -164,16 +165,20 @@ export default function MobileAppBizPage() {
             </p>
           </div>
 
-          {/* Artwork column — desktop only, natural 2077:1536 ratio. */}
+          {/* Artwork column — desktop only. CHANGE: 2026-12-10 — owner supplied the new hero
+              artwork ("tallyonmobile bg.png", 942x1093, transparent corners). Pre-encoded to
+              WebP so the hero is ~92 KB instead of 1.17 MB, and the box now matches the real
+              ratio with object-contain, so nothing is cropped or stretched. No card frame: the
+              artwork's transparent corners should sit directly on the hero background. */}
           <div className="hidden lg:block">
-            <div className="relative w-full aspect-[2077/1536] overflow-hidden rounded-2xl shadow-xl ring-1 ring-[#006569]/10">
+            <div className="relative mx-auto w-full max-w-md aspect-[942/1093]">
               <Image
-                src="/biz bg.png"
+                src="/tally-on-mobile-hero.webp"
                 alt="Live Tally business dashboards on your mobile phone"
                 fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 28rem, 100vw"
                 priority
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </div>

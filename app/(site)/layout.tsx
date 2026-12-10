@@ -15,9 +15,9 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { VisitorProvider } from "../components/VisitorProvider";
 import ConsentBanner from "../components/ConsentBanner";
-// CHANGE: 2026-11-16 — greeting popup (first visit at once, returning visitors after 20 s).
-// REMOVAL: delete this import + the <GreetingPopup /> mount below, then the component file.
-import GreetingPopup from "../components/GreetingPopup";
+// CHANGE: 2026-12-10 — the single greeting card is now a rotating image carousel.
+// REMOVAL: delete this import + the <PromoPopup /> mount below, then the component + config files.
+import PromoPopup from "../components/PromoPopup";
 import { CartProvider } from "@/lib/cart/store";
 import CartAddedPopover from "../components/cart/CartAddedPopover";
 // CHANGE: 2026-10-02 — ONE drawer mount for both navbar variants. Mounting it inside the
@@ -89,12 +89,11 @@ export default function SiteLayout({
           <NotificationToast />
           {/* CHANGE: 2026-09-30 — informational data-collection notice */}
           <ConsentBanner />
-          {/* CHANGE: 2026-11-17 — greeting popup, mounted ONCE for the whole (site) group.
-              New visitor session -> opens immediately; repeat session (admin visitor cookie
-              already present) -> opens 20 s after landing. The sessionStorage flag is raised at
-              show time and reset to false on each repeat visit, so later visits still get the
-              20 s timer. Skips the checkout and demo-cart routes. */}
-          <GreetingPopup />
+          {/* CHANGE: 2026-12-10 — promotional image carousel, mounted ONCE for the whole (site)
+              group. Opens 15 s after landing on a rotated image, advances every 5 s, and closes
+              itself after 10 s. One show per browser session; the starting image advances each
+              session via a localStorage cursor. Skips /checkout and /demo. */}
+          <PromoPopup />
           {/* CHANGE: 2026-10-02 — cart "added" popover renders site-wide from the store event. */}
           <CartAddedPopover />
           {/* CHANGE: 2026-10-02 — the cart drawer, mounted ONCE site-wide (see import note). */}

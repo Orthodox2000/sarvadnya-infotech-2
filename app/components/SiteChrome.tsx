@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useLinkStatus } from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 // CHANGE: 2026-11-26 — production port of the owner-approved /demo two-bar chrome. It replaces
 // NewsFeed + Navbar + Productbar in app/(site)/layout.tsx. The hover panels replace the old
 // teal product bar; every destination from that bar is still reachable here. The demo-only
@@ -242,6 +242,18 @@ export default function SiteChrome() {
   const [menuQuery, setMenuQuery] = useState('');
 
   const [navPending, setNavPending] = useState(false);
+  // CHANGE: 2026-12-10 — the pending veil used to be cleared ONLY by a pathname/search change.
+  // That is not every navigation: a hash-only menu link (/shop#shop-filters), a link to the page
+  // the visitor is already on, or a Cmd/middle-click never change either value, so `navPending`
+  // stayed true for the life of the layout. Symptom on /shop: a "Loading..." pill spun forever in
+  // the header and every reopened mega-panel kept `pointer-events-none`, i.e. clicking a menu item
+  // did nothing until a full reload. The timer is the safety net; clearNavPending() runs on a real
+  // route change and on unmount.
+  const navPendingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearNavPending = useCallback(() => {
+    if (navPendingTimer.current) { clearTimeout(navPendingTimer.current); navPendingTimer.current = null; }
+    setNavPending(false);
+  }, []);
 
   // CHANGE: 2026-12-08 — close hover/mobile nav on route changes (including same-path query changes).
   useEffect(() => {
@@ -249,8 +261,8 @@ export default function SiteChrome() {
     setActiveSection(null);
     setMenuQuery('');
     setMobileOpen(false);
-    setNavPending(false);
-  }, [pathname, searchKey]);
+    clearNavPending();
+  }, [pathname, searchKey, clearNavPending]);
   // CHANGE: 2026-11-30 — the mega panel opens UNDER the hovered nav option, not in the
   // middle of the header. Measure the trigger against the header and clamp the left edge
   // so right-hand items (About Us) never push the panel past the viewport (no h-overflow).
@@ -289,7 +301,10 @@ export default function SiteChrome() {
       : triggerBox.left - headerBox.left;
     setPanelLeft(Math.min(Math.max(aligned, 0), maxLeft));
   };
-  useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
+  useEffect(() => () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (navPendingTimer.current) clearTimeout(navPendingTimer.current);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -469,15 +484,39 @@ export default function SiteChrome() {
           onClickCapture={(e) => {
             // CHANGE: 2026-12-08 — close visually on nav link click, but keep mounted until route change
             // so Next/Link navigation is not cancelled by unmounting the link mid-click.
+            // CHANGE: 2026-12-10 — only arm the veil for a click that will really swap
+            // pathname/search in THIS tab. Hash-only links, links to the exact URL already open and
+            // modified / middle clicks never fire the route-change reset, so they left the chrome
+            // stuck on "Loading..." with a dead menu (reproduced on /shop). A 6 s safety timer also
+            // clears the veil if a navigation is cancelled or fails.
             const target = e.target as HTMLElement | null;
             const link = target?.closest('a[href]') as HTMLAnchorElement | null;
-            if (link) {
-              if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
-              setNavPending(true);
+            if (!link) return;
+            if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
+
+            const opensElsewhere = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
+            const next = new URL(link.href, window.location.href);
+            const sameRoute =
+              next.pathname === window.location.pathname && next.search === window.location.search;
+            if (opensElsewhere || sameRoute) {
+              // Let Next/Link (or the browser, for the hash) handle it; onNavigate closes the panel.
+              clearNavPending();
+              return;
             }
+
+            setNavPending(true);
+            if (navPendingTimer.current) clearTimeout(navPendingTimer.current);
+            navPendingTimer.current = setTimeout(() => {
+              navPendingTimer.current = null;
+              setNavPending(false);
+            }, 6000);
           }}
           style={{ left: panelLeft }}
-          className={`dropdown-enter absolute top-full z-40 max-w-[1400px] ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl ${navPending ? 'pointer-events-none opacity-0' : ''}`}
+          // CHANGE: 2026-12-10 — `invisible`, not `opacity-0`: `.dropdown-enter` ends on
+          // `opacity: 1` with `animation-fill-mode: forwards`, and an animation's final value
+          // overrides a normal declaration, so the old class left the pending panel fully visible
+          // while `pointer-events-none` made every link inside dead.
+          className={`dropdown-enter absolute top-full z-40 max-w-[1400px] ${activeSection.label === 'Services' || activeSection.label === 'About Us' ? 'w-[50%]' : 'w-[60%]'} overflow-hidden rounded-b-2xl border border-[#E9F1FA] bg-white/95 shadow-2xl backdrop-blur-xl ${navPending ? 'invisible pointer-events-none' : ''}`}
         >
           <div className="mx-auto max-w-[1400px] px-4 py-3 sm:px-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-2.5">

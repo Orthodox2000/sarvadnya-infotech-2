@@ -60,8 +60,8 @@ for (const slug of dmsSlugs) {
 
 // 3. Navigation, popup and the module template must not carry DMS price copy.
 for (const file of [
-  'lib/greeting-popup.ts',
-  'app/components/GreetingPopup.tsx',
+  'lib/promo-popup.ts',
+  'app/components/PromoPopup.tsx',
   'lib/product-nav.ts',
   'app/components/Productbar.tsx',
   'app/sitemap.ts',

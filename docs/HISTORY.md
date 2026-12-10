@@ -19,6 +19,11 @@
 
 ### 2026-12
 
+- [2026-12-10 — Mega-menu "Loading..." pill stuck forever on `/shop` and every reopened nav panel dead to clicks: the pending veil is now armed only for a real pathname/search change, gets a 6 s safety clear, and uses `invisible` (the `dropdown-enter` opacity keyframe was overriding `opacity-0`)](history/2026-12-10-shop-nav-pending-stuck.md)
+
+- [2026-12-10 — Single-image greeting popup replaced by an image carousel (`public/promo-popup/` 5.webp, cfa.webp, 7.webp, 8.webp plus the previous DMS card `/greeting-popup.webp`), every slide linked (container handling, CFA, Tally on WhatsApp, Tally on Mobile, DMS brochure PDF): opens 7 s after landing on a randomly shuffled first slide (never the previous visit's), arrows + dots, auto-advance 5 s with the hover pause limited to mouse/pen, auto-close 10 s; after a manual arrow/dot click it stays 30 s and advances every 10 s; 10-minute repeat-visit cooldown](history/2026-12-10-promo-popup-carousel.md)
+- [2026-12-10 — Tally on Mobile hero artwork replaced with the owner's "tallyonmobile bg" (942×1093, pre-encoded to the 92 KB `public/tally-on-mobile-hero.webp`), box matched to the real portrait ratio with the transparent-corner artwork sitting on the hero background](history/2026-12-10-tally-on-mobile-hero-artwork.md)
+
 - [2026-12-07 — Productbar mega-menu closes on route change (no lingering hover/open state after SPA nav) and nav links show a small pending spinner during slow transitions; mobile drawer also closes on route change; Tally on Mobile hero headline refocused on controlling orders and the sales team from mobile](history/2026-12-07-navbar-hover-close-loading-and-mobile-headline.md)
 
 - [2026-12-05 — Email signature re-themed to `#135CAE` (tinted background only on the services band with no top border, logo band stays white), the legal line is removed, social icons moved under the addresses in the brand column, Mobile + WhatsApp rows both show the actual number `9769359060`, and the business-hours line (9:30 AM – 6:30 PM, Mon–Sat) is added](history/2026-12-05-email-signature-blue-services-mobile-whatsapp-hours.md)

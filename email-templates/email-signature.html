@@ -12,9 +12,9 @@
   ============================================================================
   Compact, full-width layout: "Best regards" sign-off (editable placeholders),
   then the brand column + contact column (social icons at the foot of Contact),
-  then the services line, the certified-partner strip (2026-11-25 reorder), and
-  the legal line.
-  The Customized Modules on Tally list was removed on the owner's request.
+  then the services line, and the certified-partner strip (2026-11-25 reorder).
+  The legal line and the Customized Modules on Tally list were removed on the
+  owner's request.
 
   CHANGE: 2026-11-20 — relocated from the repo root into email-templates/.
   All image URLs below are absolute (/email-signature/..., /TallyCertificate.png),
@@ -37,9 +37,19 @@
   Base64 data URIs are deliberately NOT used: Gmail strips them.
 
   TYPE: Calibri first, then Segoe UI / Candara / Trebuchet MS / Arial. The
-  wordmark follows the site navbar - 21px, weight 700, slate-900, "LLP" at 900,
-  with a clamp(12px, 4.7vw, 21px) so it still fits beside the Tally Certificate
-  mark on a 320px screen.
+  wordmark follows the site navbar - 21px, weight 700, theme blue #0D47A1,
+  "LLP" at 900, with a clamp(12px, 4.7vw, 21px) so it still fits beside the
+  Tally Certificate mark on a 320px screen.
+
+  COLOUR (CHANGE: 2026-12-05): the whole signature is themed around #135CAE —
+  #0D47A1 for the darkest text, #516A88 / #2F4A6B for body, #7184A0 for labels,
+  #C2D0E2 separators, #D6E0EE partner-tile borders, #135CAE for the 2px accent bar
+  (same height as the services line) and the partner-strip divider, and #EAF1F9
+  for the services background (the services band has a #135CAE BOTTOM edge only,
+  no top border). The sign-off's bottom padding matches the columns' top padding
+  (18px), so the accent line has equal space above and below.
+  No teal/green remains. The tinted background is used ONLY on the Our Services
+  band; the Certified Industry Partners (logo) band stays white.
 
   SIGN-OFF: the four [bracketed] placeholders at the top of the signature are
   per-sender. Replace [Employee Name], [Designation], [+91 XXXXX XXXXX] and
@@ -71,7 +81,7 @@
      made the received message 100% + 24px wide and produced a horizontal scrollbar at
      the bottom. Real spacer rows and 12px gutter cells give the same visible 24px/12px
      gap with no width arithmetic — the same pattern as the Gmail-safe expiry copy. -->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:Calibri,'Segoe UI',Candara,'Trebuchet MS',Arial,Helvetica,sans-serif;font-size:11.5px;line-height:1.6;color:#3D4A5C;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;border-collapse:collapse;background-color:#FFFFFF;font-family:Calibri,'Segoe UI',Candara,'Trebuchet MS',Arial,Helvetica,sans-serif;font-size:11.5px;line-height:1.6;color:#2F4A6B;">
   <tr>
     <td height="24" style="height:24px;line-height:24px;font-size:0;">&nbsp;</td>
   </tr>
@@ -103,33 +113,37 @@
              client no longer sees a single contiguous address or number.
              Keep the ZWSP when editing: replace only "name" and the X digits —
              retyping the whole address throws the invisible break away.
-             Colour is the brand green handled elsewhere in this file (#033B38,
+             Colour is the theme navy handled elsewhere in this file (#135CAE,
              weight 600) as the owner asked, with no underline.
              NO class="sig-cell" here on purpose: that class carries a media query
              that re-applies padding-left:16px !important below 820px, which would
              re-indent the block. Its padding is inline and flush left (0), so the
              sign-off is strictly aligned to the left edge at every width. -->
+        <!-- CHANGE: 2026-12-05 — owner: equal breathing room above and below the blue
+             accent line under the sign-off. The sign-off's bottom padding is now 18px to
+             match the columns' 18px top padding, so the gap is the same on both sides. -->
         <tr>
-          <td style="padding:18px 16px 14px 0;background-color:#FFFFFF;text-align:left;font-size:11.5px;line-height:1.6;">
-            <div style="font-size:11.5px;line-height:1.6;color:#5A677B;">Best regards,</div>
+          <td style="padding:18px 16px 18px 0;background-color:#FFFFFF;text-align:left;font-size:11.5px;line-height:1.6;">
+            <div style="font-size:11.5px;line-height:1.6;color:#516A88;">Best regards,</div>
 
-            <div style="padding-top:6px;font-size:15px;font-size:clamp(13px,4vw,16px);line-height:1.25;font-weight:700;color:#0F172A;">
+            <div style="padding-top:6px;font-size:15px;font-size:clamp(13px,4vw,16px);line-height:1.25;font-weight:700;color:#0D47A1;">
               [Employee Name]
             </div>
 
-            <div style="padding-top:1px;font-size:11.5px;line-height:1.5;font-weight:600;color:#006569;">
+            <div style="padding-top:1px;font-size:11.5px;line-height:1.5;font-weight:600;color:#135CAE;">
               [Designation]
             </div>
 
-            <div style="padding-top:5px;font-size:11.5px;line-height:1.7;color:#033B38;font-weight:600;text-decoration:none;word-break:break-word;overflow-wrap:break-word;">
-              [+91&#8203; XXXXX XXXXX]<span style="padding:0 5px;color:#C7D0DD;font-weight:400;">&middot;</span>[name@sarvadnya&#8203;infotech.com]
+            <div style="padding-top:5px;font-size:11.5px;line-height:1.7;color:#135CAE;font-weight:600;text-decoration:none;word-break:break-word;overflow-wrap:break-word;">
+              [+91&#8203; XXXXX XXXXX]<span style="padding:0 5px;color:#C2D0E2;font-weight:400;">&middot;</span>[name@sarvadnya&#8203;infotech.com]
             </div>
           </td>
         </tr>
 
-        <!-- Brand accent bar -->
+        <!-- Brand accent bar — CHANGE: 2026-12-05 — set to 2px so it matches the
+             services blue line (both "same height"), per owner. -->
         <tr>
-          <td height="3" bgcolor="#006569" style="height:3px;line-height:3px;font-size:0;background-color:#006569;">&nbsp;</td>
+          <td height="2" bgcolor="#135CAE" style="height:2px;line-height:2px;font-size:0;background-color:#135CAE;">&nbsp;</td>
         </tr>
 
         <!-- Two columns - hybrid ("spongy") pattern, no media query.
@@ -172,7 +186,7 @@
               style="display:block;width:100%;max-width:107px;height:auto;border:0;outline:none;text-decoration:none;">
               </a>
               </td>
-              <td valign="middle" style="padding:0;text-align:left;font-size:16px;font-size:clamp(10px,3.9vw,16px);line-height:1.15;font-weight:700;color:#0F172A;white-space:nowrap;">
+              <td valign="middle" style="padding:0;text-align:left;font-size:16px;font-size:clamp(10px,3.9vw,16px);line-height:1.15;font-weight:700;color:#0D47A1;white-space:nowrap;">
               Sarvadnya Infotech <span style="font-weight:900;">LLP</span>
               </td>
               </tr>
@@ -185,56 +199,23 @@
                    "Regd. Address" and add the current office as "Curr. Address" on
                    two address lines, per owner. 10px top padding on the Curr. block
                    keeps the two addresses clearly separated. -->
-              <div style="margin-top:12px;max-width:330px;font-size:11.5px;line-height:1.5;color:#5A677B;word-break:break-word;overflow-wrap:break-word;">
+              <div style="margin-top:12px;max-width:330px;font-size:11.5px;line-height:1.5;color:#516A88;word-break:break-word;overflow-wrap:break-word;">
               <div style="padding:1px 0;">
-              <div style="font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#8A97AA;">Regd. Address</div>
+              <div style="font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#7184A0;">Regd. Address</div>
               <a href="https://maps.google.com/maps?q=73%2C%20Vindhya%20Commercial%20Premises%2C%20Sector%2011%2C%20CBD%20Belapur%2C%20Mumbai%2C%20MH"
               target="_blank" rel="noopener noreferrer"
-              style="color:#5A677B;text-decoration:none;">
+              style="color:#516A88;text-decoration:none;">
               73, Vindhya Commercial Premises, Sector - 11, Plot No - 1, CBD Belapur, Mumbai, Maharashtra
               </a>
               </div>
               <div style="padding:10px 0 1px 0;">
-              <div style="font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#8A97AA;">Curr. Address</div>
+              <div style="font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#7184A0;">Curr. Address</div>
               Shop No. 10 B, Kukreja Center, Plot No. 13, Sector 11,<br>CBD Belapur, Navi Mumbai 400614
               </div>
               </div>
-              </div><div class="sig-col sig-col-contact" style="display:inline-block;width:100%;max-width:244px;vertical-align:top;box-sizing:border-box;padding:18px 0 18px 0;font-size:11.5px;line-height:1.6;">
-              <!-- ===== CONTACT ===== -->
-
-              <div style="padding-bottom:7px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#006569;">
-              Contact
-              </div>
-
-              <div style="font-size:11.5px;line-height:1.75;color:#3D4A5C;">
-              <div style="padding:1px 0;">
-              <span style="display:inline-block;min-width:44px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#8A97AA;">Call</span>
-              <a href="tel:+912249742200" style="color:#033B38;font-weight:600;text-decoration:none;">+022-4974 2200</a>
-              <span style="color:#C7D0DD;"> / </span>
-              <a href="tel:+912249647959" style="color:#033B38;font-weight:600;text-decoration:none;">+022-4964 7959</a>
-              </div>
-
-              <div style="padding:1px 0;">
-              <span style="display:inline-block;min-width:44px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#8A97AA;">Mobile</span>
-              <!-- CHANGE: 2026-11-30 — official WhatsApp number 9321028664, independent of support. -->
-              <a href="tel:+919321028664" style="color:#033B38;font-weight:600;text-decoration:none;">+91 93210 28664</a>
-              <span style="color:#C7D0DD;"> / </span>
-              <a href="tel:+919821309060" style="color:#033B38;font-weight:600;text-decoration:none;">+91 98213 09060</a>
-              </div>
-
-              <div style="padding:1px 0;">
-              <span style="display:inline-block;min-width:44px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#8A97AA;">Email</span>
-              <a href="mailto:info@sarvadnyainfotech.com" style="color:#033B38;font-weight:600;text-decoration:none;word-break:break-word;overflow-wrap:break-word;">info@sarvadnyainfotech.com</a>
-              </div>
-
-              <div style="padding:1px 0;">
-              <span style="display:inline-block;min-width:44px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#8A97AA;">Web</span>
-              <a href="https://sarvadnyainfotech.com/?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#033B38;font-weight:600;text-decoration:none;">sarvadnyainfotech.com</a>
-              </div>
-              </div>
-
-              <!-- Social icons: below the contact rows so they read as the tail of
-              the Contact column. 20px PNGs, 10px apart. -->
+              <!-- CHANGE: 2026-12-05 — owner: the social icons moved here, under the
+                   address in the brand column (Email and Web went back to Contact).
+                   20px PNGs, 10px apart, same data-social resolver. -->
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:10px;">
               <tr>
               <td style="padding:0 10px 0 0;font-size:0;line-height:0;">
@@ -266,6 +247,53 @@
               </td>
               </tr>
               </table>
+              </div><div class="sig-col sig-col-contact" style="display:inline-block;width:100%;max-width:244px;vertical-align:top;box-sizing:border-box;padding:18px 0 18px 0;font-size:11.5px;line-height:1.6;">
+              <!-- ===== CONTACT ===== -->
+
+              <div style="padding-bottom:7px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#135CAE;">
+              Contact
+              </div>
+
+              <div style="font-size:11.5px;line-height:1.75;color:#2F4A6B;">
+              <div style="padding:1px 0;">
+              <span style="display:inline-block;min-width:52px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#7184A0;">Call</span>
+              <a href="tel:+912249742200" style="color:#135CAE;font-weight:600;text-decoration:none;">+022 4974 2200</a>
+              <span style="color:#C2D0E2;"> / </span>
+              <a href="tel:+912249647959" style="color:#135CAE;font-weight:600;text-decoration:none;">4964 7959</a>
+              </div>
+
+              <div style="padding:1px 0;">
+              <span style="display:inline-block;min-width:52px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#7184A0;">Mobile</span>
+              <!-- CHANGE: 2026-12-05 — owner: the clickable text must BE the number, never
+                   the word "WhatsApp", so readers see the actual digits. The same number
+                   serves both actions: tel: dials, wa.me opens WhatsApp. -->
+              <a href="tel:+919769359060" style="color:#135CAE;font-weight:600;text-decoration:none;">+91 97693 59060</a>
+              </div>
+
+              <div style="padding:1px 0;">
+              <span style="display:inline-block;min-width:52px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#7184A0;">WhatsApp</span>
+              <a href="https://wa.me/919769359060" target="_blank" rel="noopener noreferrer" style="color:#135CAE;font-weight:600;text-decoration:none;">+91 97693 59060</a>
+              </div>
+
+              <!-- CHANGE: 2026-12-05 — owner: state the support window next to the mobile. -->
+              <div style="padding:2px 0 1px 0;font-size:9.5px;line-height:1.5;color:#7184A0;">
+              Available during business hours: 9:30 AM &ndash; 6:30 PM (Mon&ndash;Sat)
+              </div>
+
+              <!-- CHANGE: 2026-12-05 — owner: Email and Web back in their original
+                   place in the Contact column (the social icons moved to the brand
+                   column under the address). -->
+              <div style="padding:1px 0;">
+              <span style="display:inline-block;min-width:52px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#7184A0;">Email</span>
+              <a href="mailto:info@sarvadnyainfotech.com" style="color:#135CAE;font-weight:600;text-decoration:none;word-break:break-word;overflow-wrap:break-word;">info@sarvadnyainfotech.com</a>
+              </div>
+
+              <div style="padding:1px 0;">
+              <span style="display:inline-block;min-width:52px;font-size:9px;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:#7184A0;">Web</span>
+              <a href="https://sarvadnyainfotech.com/?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#135CAE;font-weight:600;text-decoration:none;">sarvadnyainfotech.com</a>
+              </div>
+              </div>
+
               </div>
             </div>
           </td>
@@ -281,19 +309,33 @@
         <!-- Services strip — same label scale as Contact / Certified Industry Partners
              and the same 11.5px body text as the contact values, so the strip no longer
              reads as a different font. -->
+        <!-- CHANGE: 2026-12-05 — owner: the services band is a tinted block with a thin
+             2px blue bottom edge only; its TOP border is deliberately removed. The
+             remaining dividers (accent bar, partner-strip top) stay `#135CAE`. No side
+             borders, so the strip still measures 100% wide and cannot reintroduce the
+             horizontal scrollbar fixed on 2026-11-20. -->
         <tr>
-          <td class="sig-cell" style="padding:9px 16px 10px 0;border-top:1px solid #E6EDF5;background-color:#F7FBFB;">
-            <div style="padding-bottom:4px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#006569;">Our Services</div>
-            <div style="font-size:11.5px;line-height:1.7;color:#5A677B;">
-              <a href="https://sarvadnyainfotech.com/products?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#045A57;font-weight:600;text-decoration:none;">TallyPrime Licences</a><span style="padding:0 5px;color:#C7D0DD;">&middot;</span><a href="https://sarvadnyainfotech.com/services/tss?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#045A57;font-weight:600;text-decoration:none;">TSS Renewal</a><span style="padding:0 5px;color:#C7D0DD;">&middot;</span><a href="https://sarvadnyainfotech.com/services/amc?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#045A57;font-weight:600;text-decoration:none;">AMC &amp; Support</a><span style="padding:0 5px;color:#C7D0DD;">&middot;</span><a href="https://sarvadnyainfotech.com/services/tdl?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#045A57;font-weight:600;text-decoration:none;">TDL Customisation</a><span style="padding:0 5px;color:#C7D0DD;">&middot;</span><a href="https://sarvadnyainfotech.com/cloud/tallycloudaccess?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#045A57;font-weight:600;text-decoration:none;">Tally on Cloud</a><span style="padding:0 5px;color:#C7D0DD;">&middot;</span><a href="https://sarvadnyainfotech.com/hrms?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#045A57;font-weight:600;text-decoration:none;">HRMS &amp; Payroll</a>
+          <td class="sig-cell" style="padding:9px 16px 10px 0;border-bottom:2px solid #135CAE;background-color:#EAF1F9;">
+            <div style="padding-bottom:4px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#135CAE;">Our Services</div>
+            <div style="font-size:11.5px;line-height:1.7;color:#516A88;">
+              <!-- CHANGE: 2026-12-05 — owner: the strip may wrap between services, but a
+                   single service name must never split. Each link is a nowrap inline-block
+                   with its trailing dot, so lines break only between items and
+                   "TDL Customisation" always stays whole. -->
+              <span style="display:inline-block;white-space:nowrap;"><a href="https://sarvadnyainfotech.com/products?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#135CAE;font-weight:600;text-decoration:none;">TallyPrime Licences</a><span style="padding:0 5px;color:#C2D0E2;">&middot;</span></span>
+              <span style="display:inline-block;white-space:nowrap;"><a href="https://sarvadnyainfotech.com/services/tss?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#135CAE;font-weight:600;text-decoration:none;">TSS Renewal</a><span style="padding:0 5px;color:#C2D0E2;">&middot;</span></span>
+              <span style="display:inline-block;white-space:nowrap;"><a href="https://sarvadnyainfotech.com/services/amc?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#135CAE;font-weight:600;text-decoration:none;">AMC &amp; Support</a><span style="padding:0 5px;color:#C2D0E2;">&middot;</span></span>
+              <span style="display:inline-block;white-space:nowrap;"><a href="https://sarvadnyainfotech.com/services/tdl?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#135CAE;font-weight:600;text-decoration:none;">TDL Customisation</a><span style="padding:0 5px;color:#C2D0E2;">&middot;</span></span>
+              <span style="display:inline-block;white-space:nowrap;"><a href="https://sarvadnyainfotech.com/cloud/tallycloudaccess?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#135CAE;font-weight:600;text-decoration:none;">Tally on Cloud</a><span style="padding:0 5px;color:#C2D0E2;">&middot;</span></span>
+              <span style="display:inline-block;white-space:nowrap;"><a href="https://sarvadnyainfotech.com/hrms?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#135CAE;font-weight:600;text-decoration:none;">HRMS &amp; Payroll</a></span>
             </div>
           </td>
         </tr>
 
         <!-- Certified Industry Partners -->
         <tr>
-          <td class="sig-cell" style="padding:9px 16px 10px 0;border-top:1px solid #E6EDF5;background-color:#F7FBFB;">
-            <div style="padding-bottom:7px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#006569;text-align:left;">
+          <td class="sig-cell" style="padding:9px 16px 10px 0;border-top:1px solid #135CAE;background-color:#FFFFFF;">
+            <div style="padding-bottom:7px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#135CAE;text-align:left;">
               Certified Industry Partners
             </div>
 
@@ -305,37 +347,37 @@
                  partner name twice. -->
             <table role="presentation" align="left" width="300" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:300px;border-collapse:collapse;table-layout:fixed;">
               <tr>
-                <td width="23.5%" height="44" align="center" valign="middle" style="width:23.5%;height:44px;padding:0;background-color:#FFFFFF;border:1px solid #D9E8E8;border-radius:8px;">
+                <td width="23.5%" height="44" align="center" valign="middle" style="width:23.5%;height:44px;padding:0;background-color:#FFFFFF;border:1px solid #D6E0EE;border-radius:8px;">
                   <a href="https://sarvadnyainfotech.com/products?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;border:0;">
                     <img src="https://sarvadnyainfotech.com/email-signature/tally-software.png" height="14" alt="" style="display:block;height:14px;width:auto;max-width:30px;margin:0 auto;border:0;outline:none;text-decoration:none;">
-                    <div style="padding-top:4px;font-size:7px;line-height:1.2;font-weight:700;color:#033B38;text-align:center;">TallyPrime</div>
+                    <div style="padding-top:4px;font-size:7px;line-height:1.2;font-weight:700;color:#135CAE;text-align:center;">TallyPrime</div>
                   </a>
                 </td>
 
                 <td width="2%" style="width:2%;font-size:0;line-height:0;">&nbsp;</td>
 
-                <td width="23.5%" height="44" align="center" valign="middle" style="width:23.5%;height:44px;padding:0;background-color:#FFFFFF;border:1px solid #D9E8E8;border-radius:8px;">
+                <td width="23.5%" height="44" align="center" valign="middle" style="width:23.5%;height:44px;padding:0;background-color:#FFFFFF;border:1px solid #D6E0EE;border-radius:8px;">
                   <a href="https://sarvadnyainfotech.com/products?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;border:0;">
                     <img src="https://sarvadnyainfotech.com/email-signature/bizanalyst.png" height="14" alt="" style="display:block;height:14px;width:auto;max-width:30px;margin:0 auto;border:0;outline:none;text-decoration:none;">
-                    <div style="padding-top:4px;font-size:7px;line-height:1.2;font-weight:700;color:#033B38;text-align:center;">Tally on Mobile</div>
+                    <div style="padding-top:4px;font-size:7px;line-height:1.2;font-weight:700;color:#135CAE;text-align:center;">Tally on Mobile</div>
                   </a>
                 </td>
 
                 <td width="2%" style="width:2%;font-size:0;line-height:0;">&nbsp;</td>
 
-                <td width="23.5%" height="44" align="center" valign="middle" style="width:23.5%;height:44px;padding:0;background-color:#FFFFFF;border:1px solid #D9E8E8;border-radius:8px;">
+                <td width="23.5%" height="44" align="center" valign="middle" style="width:23.5%;height:44px;padding:0;background-color:#FFFFFF;border:1px solid #D6E0EE;border-radius:8px;">
                   <a href="https://sarvadnyainfotech.com/services?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;border:0;">
                     <img src="https://sarvadnyainfotech.com/email-signature/otu.png" height="14" alt="" style="display:block;height:14px;width:auto;max-width:30px;margin:0 auto;border:0;outline:none;text-decoration:none;">
-                    <div style="padding-top:4px;font-size:7px;line-height:1.2;font-weight:700;color:#033B38;text-align:center;">HRMS Solution</div>
+                    <div style="padding-top:4px;font-size:7px;line-height:1.2;font-weight:700;color:#135CAE;text-align:center;">HRMS Solution</div>
                   </a>
                 </td>
 
                 <td width="2%" style="width:2%;font-size:0;line-height:0;">&nbsp;</td>
 
-                <td width="23.5%" height="44" align="center" valign="middle" style="width:23.5%;height:44px;padding:0;background-color:#FFFFFF;border:1px solid #D9E8E8;border-radius:8px;">
+                <td width="23.5%" height="44" align="center" valign="middle" style="width:23.5%;height:44px;padding:0;background-color:#FFFFFF;border:1px solid #D6E0EE;border-radius:8px;">
                   <a href="https://sarvadnyainfotech.com/cloud/tallycloudaccess?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;border:0;">
                     <img src="https://sarvadnyainfotech.com/email-signature/nosky.png" height="14" alt="" style="display:block;height:14px;width:auto;max-width:30px;margin:0 auto;border:0;outline:none;text-decoration:none;">
-                    <div style="padding-top:4px;font-size:7px;line-height:1.2;font-weight:700;color:#033B38;text-align:center;">Cloud Backup Solution</div>
+                    <div style="padding-top:4px;font-size:7px;line-height:1.2;font-weight:700;color:#135CAE;text-align:center;">Cloud Backup Solution</div>
                   </a>
                 </td>
               </tr>
@@ -343,24 +385,9 @@
           </td>
         </tr>
 
-        <!-- Legal / footer -->
-        <tr>
-          <td class="sig-cell" style="padding:7px 16px 8px 0;border-top:1px solid #E6EDF5;background-color:#FFFFFF;">
-            <div style="font-size:10px;line-height:1.8;color:#8A97AA;">
-              &copy; 2026 Sarvadnya Infotech LLP. All rights reserved.
-              <span style="color:#C7D0DD;padding:0 3px;">&middot;</span>
-              <a href="https://sarvadnyainfotech.com/privacy?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#5A677B;text-decoration:none;">Privacy Policy</a>
-              <span style="color:#C7D0DD;padding:0 3px;">&middot;</span>
-              <a href="https://sarvadnyainfotech.com/terms?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#5A677B;text-decoration:none;">Terms &amp; Conditions</a>
-              <span style="color:#C7D0DD;padding:0 3px;">&middot;</span>
-              <a href="https://sarvadnyainfotech.com/eula?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#5A677B;text-decoration:none;">EULA</a>
-              <span style="color:#C7D0DD;padding:0 3px;">&middot;</span>
-              <a href="https://sarvadnyainfotech.com/careers?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#5A677B;text-decoration:none;">Careers</a>
-              <span style="color:#C7D0DD;padding:0 3px;">&middot;</span>
-              <a href="https://sarvadnyainfotech.com/contact?utm_source=email_footer" target="_blank" rel="noopener noreferrer" style="color:#5A677B;text-decoration:none;">Contact</a>
-            </div>
-          </td>
-        </tr>
+        <!-- Legal / footer — CHANGE: 2026-12-05 — owner: the whole legal line
+             (copyright + Privacy Policy / Terms &amp; Conditions / EULA / Careers /
+             Contact links) is removed. Keep this comment so it is not re-added. -->
 
       </table>
       <!-- ================= SIGNATURE END ================= -->

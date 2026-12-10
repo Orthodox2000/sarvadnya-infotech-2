@@ -14,8 +14,8 @@ import localFont from "next/font/local";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { cn } from "@/lib/utils";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, orgJsonLd, webSiteJsonLd } from "@/lib/seo";
-// CHANGE: 2026-11-16 — greeting popup: the first-visit preload lives in lib/greeting-popup.ts.
-import { buildGreetingPreloadScript } from "@/lib/greeting-popup";
+// CHANGE: 2026-12-10 — promo carousel: the single-image preload is now rotation-aware.
+import { buildPromoPreloadScript } from "@/lib/promo-popup";
 import "./globals.css";
 
 // CHANGE: 2026-11-19 — self-hosted variable fonts. `fallback` deliberately keeps the
@@ -126,12 +126,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Playfair+Display:wght@400..900&display=swap" />
-        {/* CHANGE: 2026-11-27 — greeting popup preload. Runs during HTML parse, i.e. BEFORE the
-            app bundle hydrates. ONE global rule for every visitor: skip /checkout and /demo, and
-            preload the artwork only when the 6-hour cooldown (recorded in localStorage at show
-            time) has expired. The card itself waits 15 s after hydration to appear. See
-            lib/greeting-popup.ts + GreetingPopup.tsx. */}
-        <script id="greeting-preload" dangerouslySetInnerHTML={{ __html: buildGreetingPreloadScript() }} />
+        {/* CHANGE: 2026-12-10 — promo carousel preload. Runs during HTML parse, BEFORE the app
+            bundle hydrates: skips /checkout and /demo, skips a session that already saw the card,
+            and preloads ONLY the image this visit's rotation will start on. The card itself waits
+            15 s after hydration. See lib/promo-popup.ts + PromoPopup.tsx. */}
+        <script id="promo-preload" dangerouslySetInnerHTML={{ __html: buildPromoPreloadScript() }} />
       </head>
       {/* CHANGE: 2026-11-23 — production only. Ad blockers / the GA opt-out add-on fire
           ERR_BLOCKED_BY_CLIENT on googletagmanager.com in local dev, which looks like a
