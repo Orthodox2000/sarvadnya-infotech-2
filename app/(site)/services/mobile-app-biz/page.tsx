@@ -169,14 +169,15 @@ export default function MobileAppBizPage() {
               artwork ("tallyonmobile bg.png", 942x1093, transparent corners). Pre-encoded to
               WebP so the hero is ~92 KB instead of 1.17 MB, and the box now matches the real
               ratio with object-contain, so nothing is cropped or stretched. No card frame: the
-              artwork's transparent corners should sit directly on the hero background. */}
+              artwork's transparent corners should sit directly on the hero background.
+              CHANGE: 2026-12-10 — owner: "image is too large, reduce size by 20%" (max-w-md 28rem -> 22.4rem). */}
           <div className="hidden lg:block">
-            <div className="relative mx-auto w-full max-w-md aspect-[942/1093]">
+            <div className="relative mx-auto w-full max-w-[22.4rem] aspect-[942/1093]">
               <Image
                 src="/tally-on-mobile-hero.webp"
                 alt="Live Tally business dashboards on your mobile phone"
                 fill
-                sizes="(min-width: 1024px) 28rem, 100vw"
+                sizes="(min-width: 1024px) 22.4rem, 100vw"
                 priority
                 className="object-contain"
               />

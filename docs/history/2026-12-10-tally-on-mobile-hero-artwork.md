@@ -25,6 +25,14 @@ Owner: "also in public, i have tallyonmobile bg, use that as tally on mobile her
 - `public/biz bg.png` is left in place (unreferenced by this page now) in case another surface or
   an owner drop needs it.
 
+## Follow-up — 20% smaller (same day)
+
+Owner: "image is too large, reduce size by 20%". The `lg` hero slot was shrunk from `max-w-md`
+(28 rem) to `max-w-[22.4rem]` (28 × 0.8) in `app/(site)/services/mobile-app-biz/page.tsx`, and the
+matching `sizes` hint changed to `(min-width: 1024px) 22.4rem, 100vw`. The intrinsic ratio
+(`aspect-[942/1093]`), `object-contain`, transparency and `priority` are unchanged. Mobile layout is
+still untouched (`hidden lg:block`).
+
 ## Verification
 
 Not run — owner working mode (single pass, no lint/build loop). On request run `typecheck`, then a
