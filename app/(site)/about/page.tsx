@@ -3,16 +3,17 @@
 import { useState, useEffect } from "react";
 import Footer from "../../components/Footer";
 
+// CHANGE: 2026-12-16 — owner request: both leaders titled Co-Founder (not Partner) and named Mrs. Suman Sawant / Mr. Madhukar Sawant.
 const DEFAULTS = {
   hero_title: 'SARVADNYA INFOTECH LLP',
   hero_subtitle: 'Your Solution Partner',
   hero_description: 'Tally Certified Partner since 2008, serving 1,500+ clients with transparent consultancy and expert solutions. We specialize in understanding business pain areas quickly to deliver maximum saturation and satisfaction through system automation and right technology adoption.',
   hero_image: '',
-  partner1_name: 'Suman Sawant',
+  partner1_name: 'Mrs. Suman Sawant',
   partner1_quote: 'Suman is the Co-founder of Sarvadnya Infotech LLP. An MBA in HR and Finance, she has rich experience in diversified industries. With a zeal for excellence, she helps businesses bridge the knowledge gap in technology adoption for proper finance management. She specializes in replacing manual workflows with system automation and shares her expertise as an occasional lecturer at ICAI on Tally technology for Audit.',
   partner1_image: '',
-  partner2_name: 'Mr. Pranit Sawant',
-  partner2_quote: 'Pranit brings a fresh perspective to Sarvadnya Infotech LLP, focusing on modernizing business infrastructures and driving digital transformation. With a deep understanding of evolving technology landscapes, he ensures that our clients stay ahead of the curve through strategic technology adoption and robust networking solutions.',
+  partner2_name: 'Mr. Madhukar Sawant',
+  partner2_quote: 'Madhukar brings a fresh perspective to Sarvadnya Infotech LLP, focusing on modernizing business infrastructures and driving digital transformation. With a deep understanding of evolving technology landscapes, he ensures that our clients stay ahead of the curve through strategic technology adoption and robust networking solutions.',
   partner2_image: '',
   gallery_badge: 'Inside Sarvadnya',
   gallery_title: 'Our Workspace & Culture',
@@ -96,7 +97,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Segment 2: Partner Statement 1 - Suman Sawant */}
+      {/* Segment 2: Co-Founder Statement 1 - Mrs. Suman Sawant */}
       <section className="py-20 bg-white animate-rise-up" style={{ animationDelay: '200ms' }}>
         <div className="px-6 sm:px-10 lg:px-20 max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row-reverse items-center gap-12">
@@ -105,7 +106,8 @@ export default function AboutPage() {
                 Leadership
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 leading-tight">
-                {content.partner1_name}, <span className="text-[#006569]">Partner</span>
+                {/* CHANGE: 2026-12-16 — owner-specified name/title; normalize legacy "Suman Sawant" / Partner values. */}
+                {(/suman\s+sawant/i.test(String(content.partner1_name || '')) ? 'Mrs. Suman Sawant' : (content.partner1_name || 'Mrs. Suman Sawant'))}, <span className="text-[#006569]">Co-Founder</span>
               </h2>
               <blockquote className="text-base text-slate-600 border-l-4 border-[#006569] pl-6 py-2 leading-relaxed italic font-medium">
                 "{content.partner1_quote}"
@@ -129,7 +131,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Segment 3: Partner Statement 2 - Pranit Sawant */}
+      {/* Segment 3: Co-Founder Statement 2 - Mr. Madhukar Sawant */}
       <section className="py-20 bg-slate-50/50 animate-rise-up" style={{ animationDelay: '400ms' }}>
         <div className="px-6 sm:px-10 lg:px-20 max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row items-center gap-12">
@@ -138,7 +140,8 @@ export default function AboutPage() {
                 Strategic Vision
               </div>
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 leading-tight">
-                {content.partner2_name}
+                {/* CHANGE: 2026-12-16 — owner-specified name/title; normalize legacy Pranit/Partner values. */}
+                {(/madhukar\s+sawant/i.test(String(content.partner2_name || '')) || /pranit\s+sawant/i.test(String(content.partner2_name || '')) ? 'Mr. Madhukar Sawant' : (content.partner2_name || 'Mr. Madhukar Sawant'))}, <span className="text-[#006569]">Co-Founder</span>
               </h2>
               <blockquote className="text-base text-slate-600 border-l-4 border-[#006569] pl-6 py-2 leading-relaxed italic font-medium">
                 "{content.partner2_quote}"

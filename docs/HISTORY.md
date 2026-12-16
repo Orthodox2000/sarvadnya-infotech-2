@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-16 — About leadership names/titles updated to Mrs. Suman Sawant and Mr. Madhukar Sawant (Co-Founder), Contact labels/landline country code fixed, and site-wide UI+image baseline audit documented](history/2026-12-16-about-contact-copy-and-ui-image-audit.md)
+
 - [2026-12-10 — Mega-menu "Loading..." pill stuck forever on `/shop` and every reopened nav panel dead to clicks: the pending veil is now armed only for a real pathname/search change, gets a 6 s safety clear, and uses `invisible` (the `dropdown-enter` opacity keyframe was overriding `opacity-0`)](history/2026-12-10-shop-nav-pending-stuck.md)
 
 - [2026-12-10 — Single-image greeting popup replaced by an image carousel (`public/promo-popup/` 5.webp, cfa.webp, 7.webp, 8.webp plus the previous DMS card `/greeting-popup.webp`), every slide linked (container handling, CFA, Tally on WhatsApp, Tally on Mobile, DMS brochure PDF): opens 7 s after every page load on a randomly shuffled first slide (never the previous visit's), arrows + dots, auto-advance 5 s with the hover pause limited to mouse/pen, auto-close 10 s; after a manual arrow/dot click it stays 30 s and advances every 10 s; no cooldown — each visit triggers it](history/2026-12-10-promo-popup-carousel.md)

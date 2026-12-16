@@ -162,6 +162,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-6 py-8 md:py-10 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
           {/* CHANGE: 2026-08-26 — Call Us now shows the office landline (022-49742200 / 49647959) plus the 9821309060
               support mobile below it. WhatsApp number (whatsappPhone) left unchanged. */}
+          {/* CHANGE: 2026-12-16 — display landline with India country code (+91) per contact-page copy update. */}
           <a
             href="tel:+912249742200"
             className="flex items-center gap-4 group"
@@ -171,7 +172,11 @@ export default function ContactPage() {
             </span>
             <span>
               <span className="block text-[10px] uppercase tracking-[0.2em] text-white/50 font-bold">Call Us</span>
-              <span className="block text-base md:text-lg font-bold mt-0.5">022-49742200 / 49647959</span>
+              <span className="block text-base md:text-lg font-bold mt-0.5 leading-snug">
+                <span className="whitespace-nowrap">+91 22-49742200</span>
+                <span className="text-white/50"> / </span>
+                <span className="whitespace-nowrap">+91 22-49647959</span>
+              </span>
               <span className="block text-sm font-semibold mt-0.5 text-white/80">{formatPhoneDisplay(supportPhone.split(',')[0].trim())}</span>
             </span>
           </a>
@@ -184,7 +189,8 @@ export default function ContactPage() {
               <Mail className="w-5 h-5" />
             </span>
             <span>
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-white/50 font-bold">Email Support</span>
+              {/* CHANGE: 2026-12-16 — label copy update (Email Support -> Email). */}
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-white/50 font-bold">Email</span>
               <span className="block text-base md:text-lg font-bold mt-0.5">{supportEmail}</span>
             </span>
           </a>
@@ -194,7 +200,8 @@ export default function ContactPage() {
               <Clock className="w-5 h-5" />
             </span>
             <span>
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-white/50 font-bold">Support Hours</span>
+              {/* CHANGE: 2026-12-16 — label copy update (Support Hours -> Working Hours). */}
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-white/50 font-bold">Working Hours</span>
               <span className="block text-sm font-bold mt-0.5">Mon–Sat: 10AM – 7PM</span>
             </span>
           </div>
