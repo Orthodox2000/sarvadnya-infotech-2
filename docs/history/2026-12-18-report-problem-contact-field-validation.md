@@ -1,19 +1,50 @@
-# 2026-12-18 — /report-problem form rejected valid submissions (API required email field the form never sent)
+# 2026-12-18 — /report-problem submissions failed because API required an email field the form never sent
 
-**Date:** 2026-12-18
+**Date:** 2026-12-18  
+**Area:** Public site — Report a Problem form (`/report-problem`)  
+**Status:** Fixed in code; live site needs deploy of commit `7216ca0` (or later)
 
-## What broke
+## Symptom
 
-`/report-problem` asked for an optional "Contact (email or phone)" and only required "What happened?" (`app/(site)/report-problem/page.tsx`). The API (`app/api/problem-reports/route.ts`) still required `name` + `email` + `description` and validated `email` format, but the form never submits an `email` field — so every submission failed with "Name, email, and issue details are required" even when details were filled in.
+On the deployed site, submitting `/report-problem` showed:
+
+> "Name, email, and issue details are required"
+
+even when the user filled in the issue details.
+
+## Root cause
+
+The form and API were out of sync:
+
+- `app/(site)/report-problem/page.tsx` posts `{ name, contact, pageUrl, issueType, description, companyWebsite }`.
+  - `contact` is optional and labeled "Email or phone".
+  - only `description` is required by the UI.
+  - it does **not** send an `email` field.
+- `app/api/problem-reports/route.ts` validated:
+  - `if (!data.name || !data.email || !data.description) return 400 "Name, email, and issue details are required"`
+  - then required `isValidEmail(data.email)`.
+
+Because `email` was never submitted, the API rejected every real submission.
 
 ## Fix
 
-- `app/api/problem-reports/route.ts`: accept contact from `contact` (or legacy `email`/`phone`) and derive `email` when the contact value is a valid email. Require only `description`; validate email format only when an email was actually provided. Error messages clarified.
+Updated `app/api/problem-reports/route.ts` (CHANGE 2026-12-18):
+
+- Read contact from `contact` (or legacy `phone`); read email from `email`, or derive it from `contact` when the contact value is a valid email.
+- Require only `description` (matches the form).
+- Validate email format only when an email value is actually provided.
+- Kept backward compatibility for older payloads that send `email`/`phone`.
+- Clarified error messages ("Please describe the issue." / "Please provide a valid email address.").
+
+The form UI was not changed.
 
 ## Verification
 
-- Code-only fix (no build/tests run per session working mode). Deploy required for the live site to pick it up.
+- Code inspection only (no build/tests run per session working mode instruction).
+- Confirmed the deployed symptom matches the old API validation path.
 
 ## Files
 
-- `app/api/problem-reports/route.ts`
+- `app/api/problem-reports/route.ts` — validation/parsing fix
+- `docs/history/2026-12-18-report-problem-contact-field-validation.md`
+- `docs/HISTORY.md`
