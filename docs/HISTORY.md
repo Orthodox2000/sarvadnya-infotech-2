@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-18 — Promo popup rotation expanded with GSTR-3B banner (links to GST in Tally guide) and TallyPrime update banner (links to TSS)](history/2026-12-18-promo-popup-gstr3b-tally-update.md)
+
 - [2026-12-18 — /report-problem submissions always failed ("Name, email, and issue details are required") because the API required an `email` field the form never sends; API now accepts the form's optional contact field and requires only the issue description](history/2026-12-18-report-problem-contact-field-validation.md)
 
 - [2026-12-16 — About leadership names/titles updated to Mrs. Suman Sawant and Mr. Madhukar Sawant (Co-Founder), Contact labels/landline country code fixed, and site-wide UI+image baseline audit documented](history/2026-12-16-about-contact-copy-and-ui-image-audit.md)

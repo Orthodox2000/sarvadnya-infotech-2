@@ -68,6 +68,20 @@ export const PROMO_IMAGES: readonly PromoImage[] = [
     linkLabel: 'Tally on Mobile',
   },
   {
+    // CHANGE: 2026-12-18 — GSTR-3B promo banner added to the rotation (owner request).
+    src: '/promo-popup/gstr3b.png',
+    alt: 'Sarvadnya Infotech GSTR-3B promotional banner',
+    href: '/tally-insights/gst-compliance/tally-gst',
+    linkLabel: 'GST in TallyPrime guide',
+  },
+  {
+    // CHANGE: 2026-12-18 — TallyPrime update promo banner added to the rotation (owner request).
+    src: '/promo-popup/721%20upate.png',
+    alt: 'Sarvadnya Infotech TallyPrime update promotional banner',
+    href: '/services/tss',
+    linkLabel: 'Tally Software Services (TSS)',
+  },
+  {
     // Kept from the previous greeting card (owner: "keep previous dms one as well"); clicking it
     // opens the DMS brochure (owner: "add dms brocher to this as well").
     src: '/greeting-popup.webp',
