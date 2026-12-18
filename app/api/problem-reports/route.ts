@@ -56,22 +56,28 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: 'Problem report submitted successfully', saved: false, sent: false, honeypot: true });
     }
 
+    // CHANGE: 2026-12-18 — form sends a single optional "contact" field (email or phone)
+    // and only requires description. Accept email/contact in either field for backward compat,
+    // and only validate email when one is actually provided.
+    const contactRaw = sanitize(rawData.contact || rawData.phone, 160);
+    const emailRaw = sanitize(rawData.email, 160) || (isValidEmail(contactRaw) ? contactRaw : '');
+
     const data = {
       name: sanitize(rawData.name, 120),
-      email: sanitize(rawData.email, 160),
-      contact: sanitize(rawData.contact, 40),
+      email: emailRaw,
+      contact: contactRaw,
       pageUrl: sanitize(rawData.pageUrl, 500),
       issueType: normalizeIssueType(rawData.issueType),
       description: sanitize(rawData.description, 4000),
       status: 'open'
     };
 
-    if (!data.name || !data.email || !data.description) {
-      return NextResponse.json({ error: 'Name, email, and issue details are required' }, { status: 400 });
+    if (!data.description) {
+      return NextResponse.json({ error: 'Please describe the issue.' }, { status: 400 });
     }
 
-    if (!isValidEmail(data.email)) {
-      return NextResponse.json({ error: 'Please provide a valid email address' }, { status: 400 });
+    if (data.email && !isValidEmail(data.email)) {
+      return NextResponse.json({ error: 'Please provide a valid email address.' }, { status: 400 });
     }
 
     // Passive enrichment: IP, UA, geo (cache-first) + browsing session id.

@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-18 — /report-problem submissions always failed ("Name, email, and issue details are required") because the API required an `email` field the form never sends; API now accepts the form's optional contact field and requires only the issue description](history/2026-12-18-report-problem-contact-field-validation.md)
+
 - [2026-12-16 — About leadership names/titles updated to Mrs. Suman Sawant and Mr. Madhukar Sawant (Co-Founder), Contact labels/landline country code fixed, and site-wide UI+image baseline audit documented](history/2026-12-16-about-contact-copy-and-ui-image-audit.md)
 
 - [2026-12-10 — Mega-menu "Loading..." pill stuck forever on `/shop` and every reopened nav panel dead to clicks: the pending veil is now armed only for a real pathname/search change, gets a 6 s safety clear, and uses `invisible` (the `dropdown-enter` opacity keyframe was overriding `opacity-0`)](history/2026-12-10-shop-nav-pending-stuck.md)
