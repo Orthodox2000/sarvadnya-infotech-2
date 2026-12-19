@@ -869,33 +869,37 @@ For small and mid-size businesses, the decision is practical: if your team waits
         a: 'No. Tally discontinued TSS renewal on Tally.ERP 9 for all customers from 16 August 2026, so there is no new renewal period to buy. The path forward is an upgrade to TallyPrime: the upgrade is free if your TSS was active on or after 9 November 2020, and paid otherwise. Your existing data file is converted, not re-entered.',
       },
     ],
-    content: `TSS expiry meaning in Tally, in plain terms: TSS (Tally Software Services) is the annual subscription that keeps a TallyPrime licence current - new releases, statutory compliance updates, the connected services and technical support. When the licence screen shows "TSS has expired", it means that coverage has lapsed.
+    content: `**TSS expired in Tally means your Tally Software Services subscription has lapsed.** Your TallyPrime data stays safe and a perpetual licence still opens, but new releases, statutory/compliance updates, connected services and Tally support stop until you renew.
 
-First, separate the two things that both have an "expiry date":
+## Quick answer
+- **TSS full form:** Tally Software Services.
+- **TSS expired meaning:** subscription lapsed; software/data are not deleted.
+- **Perpetual licence:** still works, but updates/connected services/support stop.
+- **Rental licence:** can stop working when its own rental period ends.
 
-- The licence. A perpetual TallyPrime licence never expires - you bought it, you own it, and it keeps running. A TallyPrime rental (monthly subscription) is different: it has its own end date, and when it lapses the software stops working.
-- TSS. Always annual, always dated. Its expiry does not switch the software off on a perpetual licence - it switches off the updates, the connected services and the support.
+## What stops when TSS expires
+- New releases and statutory updates (GST, e-invoice, e-way bill, TDS changes)
+- Connected services: e-invoicing, e-way bill, banking sync/auto reconciliation, remote/report access features as applicable
+- Technical support on the serial number
+- Cloud backup eligibility may stop (already stored backups may be retained for a limited period as per Tally terms)
 
-So "TSS expired" does not mean Tally stops. It means your licence is no longer current, and the sooner you renew, the sooner updates and support resume. Most of the risk is quiet: it does not stop you today, it surprises you at a compliance deadline.
+## What does not stop
+- Your company data remains on your system.
+- On a **perpetual TallyPrime licence**, Tally still opens and you can record/view entries.
 
-What actually stops when TSS lapses:
+## How to check TSS expiry
+1. Open TallyPrime.
+2. Go to **F1 (Help) > Settings > License > Manage License**.
+3. Check the TSS expiry/validity date and serial number.
+4. If renewal is due, Tally may show renewal options (Alt+R on Gateway in relevant cases).
 
-- New releases and statutory updates, so a GST, e-invoice or e-way bill rule change is not applied
-- Connected services: e-invoicing, e-way bill generation, GST return filing and GSTR-2A/2B downloads, bank payments and auto bank reconciliation, and mobile or WhatsApp access to reports
-- Technical support against the serial number
-- Cloud backup eligibility - access stops, though backups already in the cloud are retained for 90 days
+## ERP 9 important note
+TSS renewal for Tally.ERP 9 was discontinued for all customers from 16 August 2026. ERP 9 users should plan an upgrade to TallyPrime instead of waiting for ERP 9 TSS renewal.
 
-What does not stop: your data. Vouchers, masters and reports stay readable on a perpetual licence, and nothing is deleted.
+## Renew TSS (fast path)
+Share your serial number with Sarvadnya Infotech. We confirm status, quote the right renewal, activate it remotely, then help you update and verify GST/e-invoice/TDS workflows.
 
-How to check your status:
-
-- In TallyPrime, open F1 (Help) > Settings > License > Manage License - the expiry date and the renewal option sit on that screen
-- An Alt+R (Manage TSS Renewal) shortcut appears on the Gateway of Tally once your renewal is due
-- If you run several machines or companies, list every serial number first so you renew exactly what you use and nothing you have retired
-
-One important change in 2026: TSS renewal on Tally.ERP 9 was discontinued for all customers from 16 August 2026. If you are still on ERP 9, there is no renewal left to buy - the decision in front of you is an upgrade to TallyPrime, not another year of ERP 9. The upgrade is free if your TSS was active on or after 9 November 2020, and paid otherwise, and your data file is converted rather than re-entered.
-
-Renewal itself is quick with a verified partner. Sarvadnya Infotech handles Tally TSS renewal for businesses anywhere in India - we check your serial number, confirm the right plan and complete the renewal in one short conversation, fully remotely. If TSS has expired on your setup, get in touch before a busy closing week rather than after it.`,
+**[Renew TSS](/services/tss)** | **[Contact for TSS renewal](/contact?service=TSS%20Renewal)**`,
   },
   {
     // CHANGE: 2026-10-07 — P1 companion post (plan §2B action 2). Exact-match target for
