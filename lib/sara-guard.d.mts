@@ -22,6 +22,10 @@ export function sanitizeShortcutButtons(text?: string): {
   text: string;
   changed: boolean;
 };
+export function sanitizeButtonUrls(text?: string): {
+  text: string;
+  changed: boolean;
+};
 
 export function buildNoCodeReply(
   userQuery?: string,
@@ -37,6 +41,7 @@ export function isOffTopicQuery(query?: string): boolean;
 export function stripCtaButtons(text?: string): string;
 export function isDiscountQuery(query?: string): boolean;
 export function buildDiscountReply(query?: string, options?: { language?: string }): string;
+export function hasQuotedPrice(reply?: string, query?: string): boolean;
 
 export type ConsultantGuardAction =
   | 'none'
@@ -46,7 +51,8 @@ export type ConsultantGuardAction =
   | 'soft-length-nudge'
   | 'pricing-redirect'
   | 'stripped-offtopic-cta'
-  | 'fixed-shortcut-markup';
+  | 'fixed-shortcut-markup'
+  | 'fixed-button-markup';
 
 export function applyConsultantGuard(
   reply: string,

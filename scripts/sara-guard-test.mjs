@@ -31,8 +31,12 @@ import {
   formatShortcut,
   SALES_LONG_REPLY_CHARS,
   sanitizeShortcutButtons,
+  sanitizeButtonUrls,
   stripCtaButtons,
+  hasQuotedPrice,
 } from '../lib/sara-guard.mjs';
+// CHANGE: 2026-12-19 — language detection regression for explicit language requests.
+import { detectLanguage } from '../lib/sara-language.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -577,6 +581,97 @@ test('a genuine TSS question keeps its TSS answer', () => {
   );
   assertEqual(out.action, 'none', 'genuine TSS answer was replaced');
   assert(out.reply.includes('/services/tss'), 'TSS button lost');
+});
+
+// ---------------------------------------------------------------------------
+// 12. 2026-12-19 — sales focus, full-site knowledge, price safety, language requests
+// ---------------------------------------------------------------------------
+console.log('🛒 Sales focus, site knowledge & price safety');
+
+test('sales prompt names every major site offering', () => {
+  for (const name of [
+    'CRM Solution', 'Expert Advice', 'Document Management', 'Smart Suggest',
+    'Tutorials', 'TSS Expiry Checker', 'Tally Insights', 'Shop', 'HRMS',
+  ]) {
+    assert(routeSrc.includes(name), `sales prompt is missing site offering: ${name}`);
+  }
+});
+test('sales prompt says it is a sales consultant and pushes a next step', () => {
+  assert(/You are a SALES consultant/i.test(routeSrc), 'sales-consultant role missing');
+  assert(/clear next step/i.test(routeSrc), 'next-step sales rule missing');
+});
+test('site map includes the new/curated pages', () => {
+  for (const path of ['/products/crm', '/modules/document-management', '/tools/tss-expiry-checker', '/find-solution', '/tutorials', '/tally-insights']) {
+    assert(routeSrc.includes(path), `site map is missing: ${path}`);
+  }
+});
+
+test('a quoted product price is replaced with the pricing redirect', () => {
+  const out = applyConsultantGuard(
+    'TallyPrime Gold costs ₹18,000 plus GST.',
+    'what is the price of tallyprime gold'
+  );
+  assertEqual(out.action, 'pricing-redirect', 'action');
+  assert(!/₹\s?18,000/.test(out.reply), 'quoted price survived');
+  assert(out.reply.includes('/products'), 'pricing link missing');
+});
+test('a statutory threshold is NOT mistaken for a product price', () => {
+  const reply = 'E-way bill is required for goods above ₹50,000.';
+  assert(!hasQuotedPrice(reply, 'what is the e-way bill limit'), 'statutory threshold flagged as price');
+  const out = applyConsultantGuard(reply, 'what is the e-way bill limit');
+  assertEqual(out.action, 'none', 'statutory answer was replaced');
+});
+test('a loan amount is NOT mistaken for a product price', () => {
+  const reply = 'TallyCapital can offer unsecured business loans up to ₹75 lakh.';
+  assert(!hasQuotedPrice(reply, 'tell me about tallycapital'), 'loan amount flagged as price');
+});
+
+test('explicit language requests are detected even in Latin script', () => {
+  assertEqual(detectLanguage('please answer in Hindi'), 'hi', 'hindi request');
+  assertEqual(detectLanguage('marathi madhe bolo'), 'mr', 'marathi request');
+  assertEqual(detectLanguage('can you reply in Gujarati?'), 'gu', 'gujarati request');
+  assertEqual(detectLanguage('how do i file gstr1 in tally'), 'en', 'english stays english');
+});
+
+test('a real Tally question asking to keep it interesting keeps its CTA', () => {
+  const original = 'File GSTR-1 from Reports > GST. [[Open GST Guide|/tally-insights/gst-compliance/tally-gst]]';
+  const out = applyConsultantGuard(original, 'how to file gstr1 in tally, keep it interesting');
+  assertEqual(out.action, 'none', 'real business CTA was stripped');
+  assert(out.reply.includes('/tally-insights/gst-compliance/tally-gst'), 'CTA lost');
+});
+
+test('bare error report with a long guessed checklist is replaced', () => {
+  const guess = 'MAV error usually means your file is corrupt.\n\n1. Restart Tally\n2. Open backup\n3. Rebuild data\n4. Recreate company\n5. Contact support for repair and restore steps in detail.';
+  const out = applyConsultantGuard(guess, 'mav error how to fix');
+  assertEqual(out.action, 'factual-safety', 'action');
+});
+test('error report with exact context may keep a safe check answer', () => {
+  const reply = 'Thanks for the exact message. Worth checking: take a backup first, then try opening the company again.\n\n[[Expert Support|/services/expert-advice]]';
+  const out = applyConsultantGuard(reply, 'while opening the company the screen shows "mav error"');
+  assertEqual(out.action, 'none', 'contextual safe answer was replaced');
+});
+
+test('an invented page URL is removed, keeping the label', () => {
+  const out = applyConsultantGuard('Try our CRM: [[Explore CRM|/services/crm]]', 'tell me about crm');
+  assertEqual(out.action, 'fixed-button-markup', 'action');
+  assert(!out.reply.includes('/services/crm'), 'invented URL survived');
+  assert(out.reply.includes('Explore CRM'), 'label was lost');
+});
+test('real static, anchor and dynamic site URLs survive', () => {
+  for (const url of [
+    '/products/crm',
+    '/products/silver#pricing',
+    '/services/expert-advice',
+    '/shop#batch-expiry',
+    '/addons#skip-rate-field-users',
+    '/learn-sara/gst-and-tax-filing',
+    '/tally-insights/gst-compliance/tally-gst',
+    '/news/some-article',
+    '/tools/tss-expiry-checker',
+  ]) {
+    const out = sanitizeButtonUrls(`[[Open|${url}]]`);
+    assert(!out.changed, `real URL was stripped: ${url}`);
+  }
 });
 
 // ---------------------------------------------------------------------------

@@ -1098,9 +1098,12 @@ We install and validate the update, keep your data on a verified backup, and che
     // the shortcut lesson, so the two pages cannot disagree.
     // CHANGE: 2026-11-24 — GSC 28d: 7,714 impressions but only 21 clicks (0.27%). No count is
     // claimed: Tally's published voucher families are the verified structure on this page.
-    seoTitle: 'Tally Voucher Types & Uses',
+    // CHANGE: 2026-12-19 — GSC 3-month report: broad "types of voucher in tally" queries
+    // land here (22k impressions, 0.25% CTR). Lead the SERP title with the exact query
+    // shape instead of "Tally Voucher Types & Uses".
+    seoTitle: 'Types of Vouchers in TallyPrime',
     seoDescription:
-      'TallyPrime voucher types grouped as accounting, inventory and order vouchers, with the shortcut key and the transaction each one records.',
+      'All TallyPrime voucher types grouped as accounting, inventory and order vouchers, with the shortcut key and the transaction each one records.',
     quickAnswer:
       'TallyPrime groups vouchers into accounting (Contra F4, Payment F5, Receipt F6, Journal F7, Sales F8, Purchase F9, Debit Note Alt+F5, Credit Note Alt+F6), inventory (Physical Stock Ctrl+F7, Stock Journal Alt+F7, Delivery Note Alt+F8, Receipt Note Alt+F9) and order vouchers (Sales Order Ctrl+F8, Purchase Order Ctrl+F9).',
     relatedLinks: [

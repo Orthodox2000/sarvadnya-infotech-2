@@ -32,6 +32,8 @@ import CartDrawer from "../components/cart/CartDrawer";
 // for five seconds per browser session.
 import PreferredSource from "../components/PreferredSource";
 import PreferredSourceGate from "../components/PreferredSourceGate";
+// CHANGE: 2026-12-19 — GA4/GTM micro-conversion events (phone / WhatsApp / PDF clicks).
+import ConversionTracker from "../components/ConversionTracker";
 
 const SupportButton = dynamic(() => import("../components/SupportButton"));
 
@@ -84,6 +86,7 @@ export default function SiteLayout({
         </div>
 
         <VisitorProvider>
+          <ConversionTracker />
           {children}
           <SupportButton initialSettings={siteSettings} />
           <NotificationToast />

@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-19 — Ask Sara sales-focused/full-site catalogue + concise default + explicit language requests + price/URL/error guards; site SEO pass added LocalBusiness + HowTo schema, context-matched CTAs on insights/news, GTM phone/WhatsApp/PDF conversion events, image CLS fix and metadata trims; nested admin repo hardened (env credentials, HMAC token, page redirects, env CORS) + professional login/shell/sidebar UI + new guard/UI/SEO-CTA tests; checks + suites green](history/2026-12-19-sara-sales-seo-optimization.md)
+
 - [2026-12-19 — TallyPrime 7.2.1 release notes added (UAE e-Invoicing + India RCM/IMPS) and new Tally Insights Releases hub for future updates; 7.2 moved under it, redirects/SEO/Sara links updated, image optimized](history/2026-12-19-tallyprime-7-2-1-release-hub-seo.md)
 
 - [2026-12-18 — Promo popup rotation expanded with GSTR-3B banner (links to GST in Tally guide) and TallyPrime update banner (links to TSS)](history/2026-12-18-promo-popup-gstr3b-tally-update.md)

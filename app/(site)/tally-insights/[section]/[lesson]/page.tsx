@@ -11,7 +11,8 @@ import {
   getLessonsBySection,
   getSectionById,
 } from "@/lib/learn-tally-curriculum";
-import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd, seoMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd, howToJsonLd, seoMetadata } from "@/lib/seo";
+import { getInsightsCta } from "@/lib/insights-cta";
 import MarkdownBody from "@/app/components/TallyInsights/MarkdownBody";
 import InsightsSearch from "@/app/components/TallyInsights/InsightsSearch";
 
@@ -109,9 +110,22 @@ export default async function LessonPage({
   if (lesson.faqs && lesson.faqs.length > 0) {
     jsonLd.push(faqPageJsonLd(lesson.faqs));
   }
+  // CHANGE: 2026-12-19 — HowTo markup from the visible worked-example steps (no invented steps).
+  const howToExample = lesson.examples?.find((ex) => ex.steps && ex.steps.length >= 2);
+  if (howToExample) {
+    jsonLd.push(
+      howToJsonLd({
+        name: `${howToExample.title} - ${lesson.title}`,
+        description: lesson.seoDescription || lesson.intro,
+        steps: howToExample.steps,
+        path: `/tally-insights/${lesson.sectionId}/${lesson.slug}`,
+      }),
+    );
+  }
 
   const quickAnswer =
     lesson.quickAnswer || lesson.seoDescription || lesson.intro;
+  const nextStep = getInsightsCta(lesson.sectionId);
 
   return (
     <>
@@ -265,6 +279,27 @@ export default async function LessonPage({
           )}
         </aside>
       )}
+
+      {/* CHANGE: 2026-12-19 — context-matched commercial next step (section-specific)
+          above the generic CTA, so a reader on a GST/TSS/inventory guide gets the
+          relevant product or service link instead of a generic contact banner. */}
+      <aside className="docs-promo" aria-label={nextStep.title}>
+        <div className="docs-promo-head">
+          <span className="docs-promo-badge">Next step</span>
+          <h2 className="docs-promo-title">{nextStep.title}</h2>
+        </div>
+        <p className="docs-promo-body">{nextStep.body}</p>
+        <div className="docs-cta-actions">
+          <Link href={nextStep.primary.href} className="docs-cta-link">
+            {nextStep.primary.label}
+          </Link>
+          {nextStep.secondary && (
+            <Link href={nextStep.secondary.href} className="docs-cta-link docs-cta-link-secondary">
+              {nextStep.secondary.label}
+            </Link>
+          )}
+        </div>
+      </aside>
 
       <aside className="docs-cta" aria-label="Talk to a Tally specialist">
         <p className="docs-cta-title">Why not just search this on Google?</p>

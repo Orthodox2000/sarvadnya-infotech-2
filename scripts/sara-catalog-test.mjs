@@ -92,6 +92,30 @@ test('the six industry modules are present', () => {
   const need = ['module-cfa', 'module-housing-society', 'module-salesman', 'module-transport', 'module-container', 'module-garment'];
   for (const id of need) assert(PRODUCTS.some(p => p.id === id), `missing module: ${id}`);
 });
+// CHANGE: 2026-12-19 — full-site catalogue additions: CRM, Expert Advice, DMS and
+// the site's discovery/learning/tool resources.
+test('CRM, Expert Advice, Document Management and site resources are in the catalogue', () => {
+  const need = [
+    'crm', 'expert-advice', 'module-document-management',
+    'smart-suggest', 'tutorials', 'tss-expiry-checker', 'capabilities', 'do-more', 'news', 'report-problem',
+  ];
+  for (const id of need) assert(PRODUCTS.some(p => p.id === id), `missing catalogue entry: ${id}`);
+});
+test('the new catalogue entries carry accurate site URLs', () => {
+  const expected = {
+    crm: '/products/crm',
+    'expert-advice': '/services/expert-advice',
+    'module-document-management': '/modules/document-management',
+    'smart-suggest': '/find-solution',
+    tutorials: '/tutorials',
+    'tss-expiry-checker': '/tools/tss-expiry-checker',
+    news: '/news',
+  };
+  for (const [id, url] of Object.entries(expected)) {
+    const item = PRODUCTS.find(p => p.id === id);
+    assert(item && item.url === url, `${id} url should be ${url}, got ${item && item.url}`);
+  }
+});
 test('TSS is in the catalogue and names both renewal paths', () => {
   const tss = PRODUCTS.find(p => p.id === 'tss-renewal');
   assert(tss, 'TSS missing from the catalogue');
@@ -228,6 +252,30 @@ test('"gst setup and invoicing" -> the GST guide', () => {
   const { guides } = suggestCatalog('gst setup and invoicing');
   assert(guides.length > 0, 'no guide suggested');
   assert(guides[0].id === 'tally-gst', `got ${guides[0].id}`);
+});
+// CHANGE: 2026-12-19 — sales-focused suggestions for the new/curated pages.
+test('"crm for leads and follow ups" -> the CRM Solution', () => {
+  const { products } = suggestCatalog('crm for leads and follow ups');
+  assert(products.length > 0, 'no product suggested');
+  assert(products[0].id === 'crm', `got ${products[0].id}`);
+});
+test('"expert advice on tally usage" -> Expert Advice service', () => {
+  const { products } = suggestCatalog('expert advice on tally usage');
+  assert(products.length > 0, 'no product suggested');
+  assert(products[0].id === 'expert-advice', `got ${products[0].id}`);
+});
+test('"attach documents to tally voucher" -> Document Management module', () => {
+  const { modules } = suggestCatalog('attach documents to tally voucher');
+  assert(modules.length > 0, 'no module suggested');
+  assert(modules[0].id === 'module-document-management', `got ${modules[0].id}`);
+});
+test('site resources are suggested from the catalogue', () => {
+  const tutorials = suggestCatalog('tally video tutorials');
+  assert(tutorials.learning.length > 0 && tutorials.learning[0].id === 'tutorials', 'tutorials not suggested');
+  const smart = suggestCatalog('smart suggest which product should i buy');
+  assert(smart.learning.length > 0 && smart.learning[0].id === 'smart-suggest', 'smart suggest not suggested');
+  const checker = suggestCatalog('tss expiry checker tool');
+  assert(checker.learning.length > 0 && checker.learning[0].id === 'tss-expiry-checker', 'tss expiry checker not suggested');
 });
 test('gibberish suggests nothing', () => {
   const r = suggestCatalog('zzzz qqqq wwwww');

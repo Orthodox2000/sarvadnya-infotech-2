@@ -6,7 +6,7 @@ import { seoMetadata } from "@/lib/seo";
 export const metadata = seoMetadata({
   title: "Download Tally on Mobile",
   description:
-    "Start the 7-day free trial: install the Tally on Mobile app and connector, then view live Tally data and send payment reminders from your mobile phone.",
+    "7-day free trial: install Tally on Mobile and view live Tally data plus send payment reminders from your phone.",
   path: "/services/mobile-app-biz/download",
   keywords: [
     "tally mobile app free trial",

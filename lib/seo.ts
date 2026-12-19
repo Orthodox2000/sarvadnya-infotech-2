@@ -413,6 +413,38 @@ export function faqPageJsonLd(faqs: { q: string; a: string }[]): JsonLd {
   };
 }
 
+// CHANGE: 2026-12-19 — HowTo structured data for step-by-step Tally guides.
+// Built ONLY from steps that are already visible on the page (lesson.examples[].steps), so the
+// markup can never claim a step the reader cannot see. One HowTo per page; callers skip it when
+// there are fewer than two steps.
+export function howToJsonLd({
+  name,
+  description,
+  steps,
+  path,
+  totalTime,
+}: {
+  name: string;
+  description?: string;
+  steps: string[];
+  path: string;
+  totalTime?: string;
+}): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    ...(description ? { description } : {}),
+    ...(totalTime ? { totalTime } : {}),
+    url: parallelPath(path),
+    step: steps.map((text, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      text,
+    })),
+  };
+}
+
 // CHANGE: 2026-10-07 — LocalBusiness variant carrying the aggregate rating displayed on
 // /contact (4.9★ / 34 reviews). Review items are deliberately NOT emitted — the page shows
 // only the aggregate, so individual Review nodes would be fabricated.

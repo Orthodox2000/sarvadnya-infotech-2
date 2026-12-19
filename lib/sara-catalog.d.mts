@@ -3,7 +3,7 @@
 // lib/prices-catalog.d.mts, email-templates/email-autoreply.d.mts, lib/careers-referral.d.mts) types the
 // pure-ESM catalogue for Next.js while the Node test suites import the .mjs directly.
 
-export type CatalogCategory = 'product' | 'cloud' | 'service' | 'module' | 'learning';
+export type CatalogCategory = 'product' | 'cloud' | 'service' | 'module' | 'resource' | 'learning';
 
 export interface CatalogItem {
   id: string;

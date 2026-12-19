@@ -13,7 +13,7 @@ import localFont from "next/font/local";
 // prop at all, so Tag Assistant / verbose console output cannot be switched on here.
 import { GoogleTagManager } from "@next/third-parties/google";
 import { cn } from "@/lib/utils";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, orgJsonLd, webSiteJsonLd } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, localBusinessJsonLd, orgJsonLd, webSiteJsonLd } from "@/lib/seo";
 // CHANGE: 2026-12-10 — promo carousel: the single-image preload is now rotation-aware.
 import { buildPromoPreloadScript } from "@/lib/promo-popup";
 import "./globals.css";
@@ -139,8 +139,11 @@ export default function RootLayout({
           placement, not inside <head> and not nested in a <div>. */}
       {process.env.NODE_ENV === "production" && <GoogleTagManager gtmId={GTM_ID} />}
       <body className="relative min-h-full w-full bg-background text-foreground" suppressHydrationWarning>
-        {/* CHANGE: 2026-08-27 — Organization + WebSite JSON-LD for search/AI indexing. */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd(), webSiteJsonLd()]) }} />
+        {/* CHANGE: 2026-08-27 — Organization + WebSite JSON-LD for search/AI indexing.
+            CHANGE: 2026-12-19 — LocalBusiness node added (builder existed since 2026-10-29
+            but was never mounted). It carries the verified address/phone/areaServed/sameAs
+            for local SEO; no rating or unverified fields. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd(), localBusinessJsonLd(), webSiteJsonLd()]) }} />
         {children}
         {/* CHANGE: 2026-10-12 — <Analytics/> + <SpeedInsights/> live ONLY in app/(site)/layout.tsx.
             Every route directory sits under (site)/, so the pair added here on 73cb6c7 was a SECOND

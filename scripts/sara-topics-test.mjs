@@ -144,6 +144,26 @@ test('teaching fallback points at the exact free guide', () => {
   const r = getTeachingFallbackResponse('cost centre department wise accounting');
   if (!r.includes('/tally-insights/cost-centres/cost-centre-in-tally')) throw new Error(`got: ${r.slice(0, 160)}`);
 });
+// CHANGE: 2026-12-19 — offline fallback must know the whole site and sell the right page.
+console.log('🌐 Full-site sales suggestions (offline)');
+test('offline fallback answers CRM with the CRM Solution page, not generic integration', () => {
+  const r = getFallbackResponse('we need a crm for leads and follow ups');
+  if (!r.includes('/products/crm')) throw new Error(`got: ${r.slice(0, 160)}`);
+  if (r.includes('Data Integration')) throw new Error('CRM hijacked by generic integration answer');
+});
+test('offline fallback answers expert advice with the Expert Advice page', () => {
+  const r = getFallbackResponse('tell me about expert advice for tally usage');
+  if (!r.includes('/services/expert-advice')) throw new Error(`got: ${r.slice(0, 160)}`);
+});
+test('offline fallback answers document management with the DMS module page', () => {
+  const r = getFallbackResponse('attach documents to tally voucher for audit');
+  if (!r.includes('/modules/document-management')) throw new Error(`got: ${r.slice(0, 160)}`);
+});
+test('offline fallback surfaces tutorials, smart suggest and tss expiry checker', () => {
+  if (!getFallbackResponse('show me tally video tutorials').includes('/tutorials')) throw new Error('tutorials missing');
+  if (!getFallbackResponse('smart suggest which product should i buy').includes('/find-solution')) throw new Error('smart suggest missing');
+  if (!getFallbackResponse('check tss expiry with tool').includes('/tools/tss-expiry-checker')) throw new Error('tss expiry checker missing');
+});
 
 // ─── Verified-fact regressions ─────────────────────────────────────────────
 // CHANGE: 2026-10-26 — WHY: an audit against TallyHelp found four TSS claims that Tally

@@ -6,7 +6,7 @@ import { seoMetadata } from "@/lib/seo";
 // CHANGE: 2026-10-29 — action-first title + tightened description for CTR (impressions without clicks).
 export const metadata = seoMetadata({
   title: "Back Up Tally With TallyDrive",
-  description: "TallyDrive backs up your TallyPrime data and local files to an AES-256 encrypted cloud vault, with instant 1-click restore.",
+  description: "TallyDrive backs up your TallyPrime data and local files to an AES-256 encrypted cloud vault, with 1-click restore.",
   path: "/products/tallydrive",
   keywords: ["tallydrive", "tally backup", "tally cloud backup", "tally data recovery", "encrypted backup"],
 });

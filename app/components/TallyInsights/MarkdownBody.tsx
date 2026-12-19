@@ -61,6 +61,8 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
           key={key}
           src={src}
           alt={img[1]}
+          width={1122}
+          height={1402}
           loading="lazy"
           decoding="async"
           className="my-4 w-full max-w-3xl rounded-xl border border-slate-200 shadow-sm h-auto"

@@ -5,7 +5,7 @@ import { cache } from 'react';
 import { getNews, getNewsBySlug, getRelatedNews } from '@/lib/mongodb-utils';
 import { SITE_NAME, SITE_URL, articleJsonLd, breadcrumbJsonLd, faqPageJsonLd, seoMetadata } from '@/lib/seo';
 import { NewsItem } from '@/lib/news';
-import { excerptFrom } from '@/lib/news-utils';
+import { excerptFrom, getNewsCta } from '@/lib/news-utils';
 
 // CHANGE: 2026-11-20 — ISR, not force-dynamic. Under force-dynamic every bot/visitor hit
 // cold-booted the Node function, reconnected to MongoDB and re-rendered the article (~575 ms
@@ -119,6 +119,8 @@ export default async function NewsArticlePage({ params }: { params: Promise<{ sl
   // CHANGE: 2026-10-07 — optional FAQPage JSON-LD (P1 §2B/§2E). Built from the SAME array
   // rendered as the visible FAQ section below (headline == displayed q/a).
   const faqLd = item.faqs?.length ? faqPageJsonLd(item.faqs) : null;
+  // CHANGE: 2026-12-19 — context-matched commercial next step for this article.
+  const newsCta = getNewsCta({ slug: item.slug, title: item.title, tags: item.tags, category: item.category });
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -183,6 +185,11 @@ export default async function NewsArticlePage({ params }: { params: Promise<{ sl
             <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-[#006569] font-bold text-xs uppercase tracking-wide hover:bg-teal-50 transition-all">
               Enquire Now
             </Link>
+            {newsCta && (
+              <Link href={newsCta.href} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/30 text-white font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-all">
+                {newsCta.label}
+              </Link>
+            )}
             {item.link && (
               <Link href={item.link} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/30 text-white font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-all">
                 Explore {item.category}

@@ -5,7 +5,7 @@
 // admin writes (title/date/category/description/content/link) gets a stable slug + SEO fields
 // automatically, so it becomes an indexable article at /news/[slug] with zero admin changes.
 
-import { NewsItem } from './news';
+import type { NewsItem } from './news';
 
 export const DEFAULT_AUTHOR = 'Sarvadnya Infotech LLP';
 
@@ -124,4 +124,58 @@ export function enrichNews(doc: any): NewsItem {
     // Keep the raw date, but expose an ISO variant for SEO/sitemap when it parses.
     ...(dateIso && !base.dateIso ? { dateIso } : {}),
   };
+}
+
+/**
+ * CHANGE: 2026-12-19 — context-matched commercial link for a news article.
+ * Uses only the article's own slug/title/tags/category and maps to a real site page.
+ * This turns high-impression informational posts into a path to the relevant product or
+ * service (TSS renewal, cloud access, modules, backup, etc.) without editing DB content.
+ */
+export function getNewsCta(item: { slug?: string; title?: string; tags?: string[]; category?: string }): {
+  label: string;
+  href: string;
+} | null {
+  const hay = `${item.slug || ''} ${item.title || ''} ${(item.tags || []).join(' ')} ${item.category || ''}`.toLowerCase();
+  if (!hay.trim()) return null;
+  if (/\btss\b|renewal|expiry|subscription|manage\s+licen[cs]e/.test(hay)) {
+    return { label: 'Renew or check TSS', href: '/services/tss' };
+  }
+  if (/tally[-\s]*cloud|tallycloud|cloud\s*access|remote\s*access|hosted\s*tally/.test(hay)) {
+    return { label: 'Explore Tally Cloud Access', href: '/cloud/tallycloudaccess' };
+  }
+  if (/backup|restore|data\s*loss|ransom|encrypt/.test(hay)) {
+    return { label: 'Explore Cloud Backup', href: '/cloud/backup-for-tally' };
+  }
+  if (/whatsapp/.test(hay)) {
+    return { label: 'Tally on WhatsApp', href: '/services/tally-on-whatsapp' };
+  }
+  if (/mobile|android|phone/.test(hay)) {
+    return { label: 'Tally on Mobile', href: '/services/mobile-app-biz' };
+  }
+  if (/hrms|payroll|attendance|salary/.test(hay)) {
+    return { label: 'Explore HRMS', href: '/hrms' };
+  }
+  if (/transport|lorry|logistics/.test(hay)) {
+    return { label: 'Transport Module', href: '/modules/logistics-transport' };
+  }
+  if (/container/.test(hay)) {
+    return { label: 'Container Handling Module', href: '/modules/container-handling' };
+  }
+  if (/garment|footwear/.test(hay)) {
+    return { label: 'Garment / Footwear Module', href: '/modules/garment-retail' };
+  }
+  if (/housing\s*society|society/.test(hay)) {
+    return { label: 'Housing Society Module', href: '/modules/housing-societies' };
+  }
+  if (/document\s*management|\bdms\b|attach\s+document/.test(hay)) {
+    return { label: 'Document Management Module', href: '/modules/document-management' };
+  }
+  if (/\bgst\b|gstr|e-?way|e-?invoic|tallyprime\s*7\.2/.test(hay)) {
+    return { label: 'Explore TallyPrime', href: '/products' };
+  }
+  if (/shortcut|voucher|ledger|company\s+(?:creation|setup)|masters|bank\s*reconcil/.test(hay)) {
+    return { label: 'Browse Tally Insights', href: '/tally-insights/tallyprime-releases' };
+  }
+  return null;
 }
