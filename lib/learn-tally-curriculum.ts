@@ -119,9 +119,28 @@ export type Section = {
 
 export const SECTIONS: Section[] = [
   {
+    id: 'tallyprime-releases',
+    title: 'TallyPrime Releases & Updates',
+    order: 1,
+    description:
+      'TallyPrime release notes, version updates and safe upgrade guides. Check what is new before you update your business data.',
+    seoTitle: 'TallyPrime Release Notes & Updates',
+    seoDescription:
+      'TallyPrime release notes and version updates in one place. See what changed in TallyPrime 7.2.1 and 7.2, then upgrade safely with a backup-first checklist.',
+    keywords: [
+      'tallyprime release notes',
+      'tally prime latest release',
+      'tallyprime update',
+      'tallyprime 7.2.1',
+      'tally prime 7.2.1',
+      'tallyprime 7.2 release notes',
+      'tally prime version update'
+    ]
+  },
+  {
     id: 'fundamentals-version-transitions',
     title: 'Tally Fundamentals & Version Transitions',
-    order: 1,
+    order: 2,
     description:
       'Understand Tally ERP 9 vs Tally Prime, latest version, and key considerations before upgrading.',
     seoTitle: 'Tally ERP 9 vs Tally Prime',
@@ -233,7 +252,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'cost-centres',
     title: 'Cost Centres, Projects & Departmental Accounting',
-    order: 7,
+    order: 8,
     description:
       'Track expenses by department/project for better control and profitability analysis.',
     seoTitle: 'Cost Centres in Tally Prime',
@@ -249,7 +268,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'inventory',
     title: 'Inventory, BOM & Godowns',
-    order: 8,
+    order: 9,
     description:
       'Manage stock items, units, godowns, batches and Bill of Materials in Tally Prime.',
     seoTitle: 'Tally Inventory & Godowns',
@@ -265,7 +284,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'payroll-hrms',
     title: 'Payroll, HR & Attendance',
-    order: 9,
+    order: 10,
     description:
       'Configure payroll, pay structures, attendance, payslips and compliance requirements.',
     seoTitle: 'Tally Prime Payroll & HRMS',
@@ -281,7 +300,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'reports-analysis',
     title: 'Reports, Analysis & Audit Readiness',
-    order: 10,
+    order: 11,
     description:
       'Use Tally Prime reports for financial analysis, control and year-end audit readiness.',
     seoTitle: 'Tally Prime Reports & Audit',
@@ -297,7 +316,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'integration',
     title: 'Integration (Excel Power Query, XML API, ODBC)',
-    order: 11,
+    order: 12,
     description:
       'Connect Tally Prime with Excel, Power Query, XML API and ODBC for automated data exchange.',
     seoTitle: 'Tally Integration: Excel & API',
@@ -313,7 +332,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'career-prep',
     title: 'Career Preparation (Interview, MCQ & Advanced)',
-    order: 12,
+    order: 13,
     description:
       'Prepare for Tally interviews with structured Q&A, MCQs and practical scenarios.',
     seoTitle: 'Tally Interview Questions & MCQ',
@@ -329,7 +348,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'tss-licensing-cloud',
     title: 'TSS, Licensing, Upgrades & Tally Cloud Access',
-    order: 13,
+    order: 14,
     description:
       'Understand TSS, licensing, ERP 9 to Prime upgrades, Tally Cloud Access and support.',
     seoTitle: 'TSS, Licensing & Tally Cloud',
@@ -352,7 +371,7 @@ export const SECTIONS: Section[] = [
 // CHANGE: 2026-11-24 — /tally-insights is a redirect, not a rendered page. Every breadcrumb,
 // sidebar "top" link and revalidation default uses this one entry section so the retired hub
 // cannot be linked again by accident.
-export const INSIGHTS_ENTRY_SECTION_ID = 'fundamentals-version-transitions';
+export const INSIGHTS_ENTRY_SECTION_ID = 'tallyprime-releases';
 export const INSIGHTS_ENTRY_PATH = `/tally-insights/${INSIGHTS_ENTRY_SECTION_ID}`;
 
 // CHANGE: 2026-10-29 - 13 lesson seoTitles shortened to <=35 characters of body copy.
@@ -365,6 +384,79 @@ export const INSIGHTS_ENTRY_PATH = `/tally-insights/${INSIGHTS_ENTRY_SECTION_ID}
 // Unchanged because they already fit: shortcut-keys (29+25=54), latest-version (32+25=57),
 // interview-questions (34+25=59).
 export const LESSONS: Lesson[] = [
+  {
+    id: 'tallyprime-7-2-1-release-notes',
+    slug: 'tallyprime-7-2-1-release-notes',
+    sectionId: 'tallyprime-releases',
+    sectionTitle: 'TallyPrime Releases & Updates',
+    order: 1,
+    title: 'TallyPrime 7.2.1 Release Notes: What to Check Before You Update',
+    intro:
+      'TallyPrime 7.2.1 is the latest TallyPrime release update. Use this page to understand what to verify before updating, how to install it safely, and where to confirm the exact release details for your setup.',
+    bodyMd:
+      "TallyPrime 7.2.1 is a release update in the TallyPrime 7.2 line. The notes below cover the UAE e-Invoicing updates published by Tally (last updated December 18, 2026) and the India e-Invoicing update for RCM purchases and service imports. Before updating a live business, confirm the exact build and release notes for your edition, then apply the update on a backup-first plan.\n\n![TallyPrime 7.2.1 release update](/images/insights/tallyprime-7-2-1.webp)\n\n## UAE: Release 7.2.1 (Last updated December 18, 2026)\n\nTo use e-Invoicing services, you will need a TallyPrime license valid for the UAE region.\n\nTallyPrime 7.2.1 simplifies e-Invoicing setup, makes it easier to download purchase e-Invoices, and gives convenient access to registration details in TallyPrime.\n\n### Seamlessly download Purchase e-Invoices\n\n- Download Purchase e-Invoices and view them along with Purchase Return e-Invoices in an exclusive **Purchase e-Invoices** report.\n- The earlier e-Invoice report has been renamed to **Sales e-Invoices** to view them separately from Purchase e-Invoices.\n\n### Enhanced e-Invoicing setup experience\n\n- The **Enable Value Added Tax (VAT)** option under **F11 (Features)** has been renamed to **Enable Value Added Tax (VAT) and e-Invoicing**, making it easier to configure VAT and e-Invoicing requirements from a single location.\n- Specify if e-Invoicing applies to **Corporate Tax-Registered Companies**, **e-Invoice and VAT**, or **VAT only**.\n- If your company’s base currency is different from AED, specify the **Conversion rate to AED** and override it in transactions, if needed.\n- Update masters with the required **HSN Code, Description and Category of Supplies under Reverse Charge** and conveniently override them in transactions, if needed.\n\n### View e-Invoicing registration details\n\n- The earlier **Reset e-Invoicing Registration Details** option under **Alt+Z (Exchange) > All VAT Options** has been renamed to **View e-Invoicing Registration Details**.\n- You can now view and manage the e-Invoicing registration details, if required.\n\n## India: e-Invoicing for RCM Purchases & Service Imports\n\nTallyPrime now supports e-Invoice generation for purchases for unregistered dealers under RCM and IMPS.\n\nThis helps in:\n\n- Direct exchange of e-Invoices with IRP.\n- Automatic update of IRN details in vouchers, including Acknowledgement Number & Date and QR Code.\n\n| Milestone | Date |\n| :-- | :-- |\n| Voluntary e-Invoice generation available for RCM and IMPS transactions | 15-Dec-2026 |\n| e-Invoice generation mandatory for eligible purchase transactions | 1-Jan-2027 |\n\n## Safe upgrade checklist (before you update)\n\n| Check | Why it matters |\n| :-- | :-- |\n| **Exact release/build** | Confirm 7.2.1 in **F1 (Help) > About** after install so the machine is actually updated. |\n| **TSS status** | A valid TSS is required for eligible product updates and statutory releases. |\n| **TDL/add-ons** | Custom TDLs and add-ons should be tested on a copy of data before the team moves. |\n| **UAE e-Invoicing setup** | Verify VAT/e-Invoicing settings, AED conversion rate, HSN/Reverse Charge masters and registration details. |\n| **India RCM/IMPS flow** | Test RCM/IMPS purchase e-Invoice generation, IRN, acknowledgement and QR code update in vouchers. |\n| **Backup** | A readable backup is the rollback plan if a local customisation fails. |\n\n1. Take a readable backup of every company and store it outside the data folder.\n2. Note the current release from **F1 (Help) > About**.\n3. Update one computer first, not the whole network.\n4. Open TallyPrime, confirm the release shows 7.2.1, and load your company data.\n5. Validate the workflows you use: UAE VAT/e-Invoicing, Purchase/Sales e-Invoices, RCM/IMPS e-Invoices (India), GST/TDS reports and key voucher prints.\n6. Test every custom TDL/add-on on the updated machine.\n7. Roll out to other users only after the first machine matches.\n\n## Need help validating the update?\n\nAs a Tally Certified Partner, Sarvadnya Infotech can check your TSS, back up data, install the update, test TDLs and confirm UAE e-Invoicing or India RCM/IMPS outputs before your full team moves.\n\n**[Contact us for a TallyPrime update check](/contact?service=Tally%20Upgradation)**",
+    seoTitle: 'TallyPrime 7.2.1 Release Notes & Update',
+    seoDescription:
+      'TallyPrime 7.2.1 release notes: UAE e-Invoicing updates (Purchase e-Invoices, VAT/e-Invoicing setup, registration details) and India RCM/IMPS e-Invoice support, plus a safe upgrade checklist.',
+    quickAnswer:
+      'TallyPrime 7.2.1 (UAE notes updated Dec 18, 2026) adds UAE e-Invoicing setup/download improvements and supports India e-Invoice generation for RCM/IMPS purchases (voluntary 15-Dec-2026, mandatory 1-Jan-2027 for eligible transactions). Update after backup, TSS/TDL checks, and workflow validation.',
+    relatedLinks: [
+      { title: 'TallyPrime 7.2 features and upgrade steps', href: '/tally-insights/tallyprime-releases/latest-version-of-tally-prime' },
+      { title: 'Tally ERP 9 vs Tally Prime', href: '/tally-insights/fundamentals-version-transitions/tally-erp9-vs-tally-prime' },
+      { title: 'TSS, licensing and upgrades', href: '/tally-insights/tss-licensing-cloud/tss-licensing-upgrades-cloud' },
+    ],
+    keywords: [
+      'tallyprime 7.2.1',
+      'tally prime 7.2.1',
+      'tallyprime 7.2.1 release notes',
+      'tally prime 7.2.1 update',
+      'tallyprime 7.2.1 uae',
+      'uae e-invoicing tallyprime',
+      'tallyprime purchase e-invoice uae',
+      'tallyprime rcm imps e-invoice',
+      'rcm e-invoice tallyprime',
+      'latest tallyprime release',
+      'tallyprime update'
+    ],
+    versionNotes: [
+      {
+        from: 'TallyPrime 7.2',
+        to: 'TallyPrime 7.2.1',
+        what: 'Latest release update',
+        impact:
+          'Review the official release notes for your edition, then validate GST, e-invoice/e-way bill, TDS/TCS, printing and TDLs before rolling out company-wide.',
+        warnings: [
+          'Take a readable backup before updating.',
+          'Test custom TDL modules and add-ons on a copy of data.',
+          'Confirm the installed build in F1 (Help) > About after update.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: 'What is new in TallyPrime 7.2.1 for UAE?',
+        a: 'For UAE (release notes last updated Dec 18, 2026), TallyPrime 7.2.1 simplifies e-Invoicing setup, adds a dedicated Purchase e-Invoices report (and renames the earlier e-Invoice report to Sales e-Invoices), renames F11 VAT to Enable Value Added Tax (VAT) and e-Invoicing, and renames Reset e-Invoicing Registration Details to View e-Invoicing Registration Details under Alt+Z (Exchange) > All VAT Options.'
+      },
+      {
+        q: 'Does TallyPrime 7.2.1 support RCM/IMPS purchase e-Invoices in India?',
+        a: 'Yes. TallyPrime supports e-Invoice generation for purchases for unregistered dealers under RCM and IMPS, with direct IRP exchange and automatic IRN/Acknowledgement/QR details in vouchers. Tally notes voluntary availability from 15-Dec-2026 and mandatory e-Invoice generation for eligible purchase transactions from 1-Jan-2027.'
+      },
+      {
+        q: 'How do I check if TallyPrime 7.2.1 is installed?',
+        a: 'Open TallyPrime, press F1 (Help), and open About. The product information screen shows the release/build installed on that computer.'
+      },
+      {
+        q: 'What should I do before updating to TallyPrime 7.2.1?',
+        a: 'Take a readable backup, check TSS validity, test custom TDLs/add-ons, update one machine first, and verify your UAE e-Invoicing or India RCM/IMPS e-Invoice workflow, GST/TDS reports and printing before rolling out to all users.'
+      }
+    ],
+    modulePromo: {
+      title: 'Need a Safe TallyPrime Update?',
+      body: 'We handle backup, update, TDL validation and post-update GST/TDS checks so your team can continue billing without surprises.',
+      productUrl: '/contact?service=Tally%20Upgradation',
+      badge: 'Upgrade Support'
+    }
+  },
   {
     id: 'tally-erp9-vs-tally-prime',
     slug: 'tally-erp9-vs-tally-prime',
@@ -422,12 +514,12 @@ export const LESSONS: Lesson[] = [
   {
     id: 'latest-version-of-tally-prime',
     slug: 'latest-version-of-tally-prime',
-    sectionId: 'fundamentals-version-transitions',
-    sectionTitle: 'Tally Fundamentals & Version Transitions',
+    sectionId: 'tallyprime-releases',
+    sectionTitle: 'TallyPrime Releases & Updates',
     order: 2,
-    title: 'Latest Version of Tally Prime: TallyPrime 7.2',
+    title: 'TallyPrime 7.2 Release Notes: Features & Safe Upgrade',
     intro:
-      'As of now, TallyPrime 7.2 (also written Tally Prime 7.2) is the latest version of Tally Prime. Here is what changed in 7.2, what each update does for your team, and how to move your business onto it without disturbing your books.',
+      'TallyPrime 7.2 is a major TallyPrime release with GST, e-invoice, TDS/TCS and printing improvements. Here is what changed in 7.2, what each update does for your team, and how to move your business onto it safely.',
     // CHANGE: 2026-10-27 — the page was two lines of text ("no data in it" per the owner) and the
     // only content was a raw-markdown CTA. The body is now the complete 7.2 page and every release
     // fact comes from the owner's own TallyPrime 7.2 artwork that ships with this site
@@ -439,9 +531,9 @@ export const LESSONS: Lesson[] = [
     // NOTE: written as a template literal, not a quoted string — the body is long enough that
     // quoting it would mean one unreadable line, and a stray apostrophe inside a single-quoted
     // literal silently breaks the file (the failure mode that corrupted a seed script before).
-    bodyMd: `As of now, **TallyPrime 7.2** is the latest version of Tally Prime. Tally writes the product name as one word, **TallyPrime 7.2**; the two-word spelling **Tally Prime 7.2** refers to exactly the same release, so either way of searching leads to the same version.
+    bodyMd: `**TallyPrime 7.2** (also written Tally Prime 7.2) is a major TallyPrime release focused on compliance and day-to-day speed. If you are checking the newest update in this line, see [TallyPrime 7.2.1 release notes](/tally-insights/tallyprime-releases/tallyprime-7-2-1-release-notes).
 
-TallyPrime 7.2 is a compliance and productivity release. It adds five features that take manual work out of GST returns, purchase order printing, e-way bill and e-invoice generation, tobacco cess calculations and TDS filing, without changing the way you record day-to-day vouchers.
+TallyPrime 7.2 adds features that reduce manual work in GST returns, purchase order printing, e-way bill/e-invoice sessions, tobacco cess calculations and TDS filing, without changing the way you record day-to-day vouchers.
 
 ## New features in TallyPrime 7.2
 
@@ -496,13 +588,13 @@ We install and validate the update, keep your data on a verified backup, and che
     // CHANGE: 2026-11-03 — GSC 28d: 333 impressions, 2 clicks, position 9.7. The query is
     // literally "tally prime 7.2" (169 impressions, 0 clicks), so the release number now
     // leads the title instead of sitting after "Latest Version of".
-    // CHANGE: 2026-11-24 — GSC 28d: 530 impressions, 3 clicks, position 9.49. Month labels in
-    // a title go stale; the version and the two search intents (features + upgrade) do not.
-    seoTitle: 'TallyPrime 7.2: Features & Upgrade',
+    // CHANGE: 2026-12-19 — moved into the new TallyPrime Releases section and reframed as a
+    // release-notes page so future versions can sit beside it without rewriting the whole hub.
+    seoTitle: 'TallyPrime 7.2 Release Notes & Features',
     seoDescription:
-      'TallyPrime 7.2 is the latest version of Tally Prime. See its five new features, check your release in F1 (Help) > About, and upgrade safely.',
+      'TallyPrime 7.2 release notes: GSTR-9 export, 30-day e-invoice/e-way bill sessions, TDS/TCS FVU support, purchase order print templates and a safe upgrade checklist.',
     quickAnswer:
-      'TallyPrime 7.2 — also written Tally Prime 7.2 — is the latest release. It adds personalized purchase-order printing, GSTR-9 export to Excel, an extended e-invoice/e-way bill login session of up to 30 days, deemed taxable value for tobacco products and the latest TDS FVU format.',
+      'TallyPrime 7.2 (also written Tally Prime 7.2) adds purchase-order print templates, GSTR-9 data export from Annual Computation, e-invoice/e-way bill login sessions up to 30 days, TDS/TCS support for the latest FVU, and GST/tobacco deemed-taxable-value updates. For the latest 7.2.1 update notes (UAE e-Invoicing and India RCM/IMPS), see the 7.2.1 release page.',
     relatedLinks: [
       { title: 'Tally ERP 9 vs Tally Prime', href: '/tally-insights/fundamentals-version-transitions/tally-erp9-vs-tally-prime' },
       { title: 'Tally Prime shortcut keys', href: '/tally-insights/shortcuts-cheat-sheet/tally-prime-shortcuts-complete-list' },
@@ -601,7 +693,7 @@ We install and validate the update, keep your data on a verified backup, and che
     relatedLinks: [
       { title: 'Voucher types and their shortcut keys', href: '/tally-insights/vouchers-contra/vouchers-types-contra' },
       { title: 'Create a company in Tally Prime', href: '/tally-insights/company-masters/how-to-create-company-in-tally' },
-      { title: 'TallyPrime 7.2 features and upgrade steps', href: '/tally-insights/fundamentals-version-transitions/latest-version-of-tally-prime' },
+      { title: 'TallyPrime 7.2 features and upgrade steps', href: '/tally-insights/tallyprime-releases/latest-version-of-tally-prime' },
     ],
     keywords: [
       'tally prime shortcut keys pdf',

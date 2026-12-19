@@ -169,14 +169,17 @@ const nextConfig = {
       // The generator bug is fixed (articleJsonLd now takes `path`), and this keeps any
       // already-crawled variant collapsing onto the real page instead of 404ing.
       { source: '/news/tally-insights/:path*', destination: '/tally-insights/:path*', permanent: true },
-      // CHANGE: 2026-11-24 — /tally-insights is a docs redirect, not a rendered page. The
-      // former hub duplicated every section card and competed with the section indexes; all
-      // nav/breadcrumb links now point at this entry section instead of the retired hub.
+      // CHANGE: 2026-12-19 — releases hub is the entry so new version notes are discoverable.
       {
         source: '/tally-insights',
-        destination: '/tally-insights/fundamentals-version-transitions',
-        // CHANGE: 2026-11-24 — explicit 301 (not `permanent: true`, which Next emits as 308).
+        destination: '/tally-insights/tallyprime-releases',
         statusCode: 301,
+      },
+      // CHANGE: 2026-12-19 — moved 7.2 lesson under releases section.
+      {
+        source: '/tally-insights/fundamentals-version-transitions/latest-version-of-tally-prime',
+        destination: '/tally-insights/tallyprime-releases/latest-version-of-tally-prime',
+        permanent: true,
       },
       // CHANGE: 2026-11-30 — SEO redirect audit for the Server/HRMS push: no new redirect was
       // needed. The known legacy Server URL is already covered above (/tally-server-9-2 ->

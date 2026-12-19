@@ -88,9 +88,8 @@ export default async function LessonPage({
       // URLs that Search Console reported as failed indexing.
       path: `/tally-insights/${lesson.sectionId}/${lesson.slug}`,
       datePublished: "2026-10-19",
-      // CHANGE: 2026-11-24 — the copy and layout changed today; keep the structured-data
-      // modification date in step with the page actually served.
-      dateModified: "2026-11-24",
+      // CHANGE: 2026-12-19 — release-note pages updated (7.2.1 page added).
+      dateModified: "2026-12-19",
       author: "Sarvadnya Infotech LLP",
     }),
   );

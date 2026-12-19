@@ -13,7 +13,7 @@ import type { ReactNode } from "react";
 import { parseMarkdownBlocks, type MdBlock } from "@/lib/markdown-blocks";
 
 const INLINE_TOKEN =
-  /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\)|\*[^*\n]+\*)/g;
+  /(\*\*[^*]+\*\*|`[^`]+`|!\[[^\]]*\]\([^)\s]+\)|\[[^\]]+\]\([^)\s]+\)|\*[^*\n]+\*)/g;
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -47,6 +47,24 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
         >
           {part.slice(1, -1)}
         </code>
+      );
+      return;
+    }
+
+    // CHANGE: 2026-12-19 — render markdown images for release/update pages (e.g. TallyPrime release notes).
+    const img = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(part);
+    if (img) {
+      const src = img[2];
+      nodes.push(
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={key}
+          src={src}
+          alt={img[1]}
+          loading="lazy"
+          decoding="async"
+          className="my-4 w-full max-w-3xl rounded-xl border border-slate-200 shadow-sm h-auto"
+        />
       );
       return;
     }

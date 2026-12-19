@@ -39,6 +39,8 @@ export const SITE_KEYWORDS = [
   // strings rank as different queries, so both are carried on every seoMetadata() page.
   'TallyPrime 7.2',
   'Tally Prime 7.2',
+  'TallyPrime 7.2.1',
+  'Tally Prime 7.2.1',
   // CHANGE: 2026-11-30 — owner sales priority. These are the exact forms seen in Search
   // Console and in customer enquiries, so every metadata page carries them alongside the
   // site-wide brand/location terms. Page-level keywords still come first for relevance.
