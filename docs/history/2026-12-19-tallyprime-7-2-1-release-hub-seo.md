@@ -26,3 +26,8 @@
 - Domain canonicalization (http->https, www->non-www), HSTS, GSC duplicate-URL cleanup/resubmission are Vercel/domain/GSC actions.
 - Top GSC CTR-leak news pages are DB content; update live `news` records/admin content for title/meta/first-50-words/FAQ. Seed changes only affect reseed.
 - Consider GA4/Clarity micro-conversion events and WhatsApp intent CTAs as follow-up product changes.
+
+## Follow-up (same day)
+- User confirmed: deployment/domain/GSC updated, clicks verified, shortcut-key PDF ignored.
+- Improved `scripts/seed_news.mjs` TSS-expiry article body for CTR (direct answer first, what stops/doesn't stop, renewal steps/CTA). No DB seed executed by agent (live `MONGODB_URI`); run `node scripts/seed_news.mjs` intentionally to upsert live news content.
+- No further code changes; insight content verified in code (7.2.1 UAE Dec 18 2026 notes + India RCM/IMPS dates as provided, plus 7.2 release page under releases hub).
