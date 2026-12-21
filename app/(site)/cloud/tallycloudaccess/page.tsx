@@ -227,6 +227,8 @@ export default function TallyCloudAccessPage() {
             <div className="flex-1 min-w-0">
               <div className="flex items-center flex-wrap gap-x-3 gap-y-1">
                 <h1 className="text-xl md:text-2xl font-bold text-slate-900">TallyPrime Cloud Access</h1>
+                {/* CHANGE: 2026-12-21 — both spellings people search for ("TallyCloudAccess" and
+                    "Tally Cloud Access") now appear in the visible product intro. */}
                 <span
                   className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider border"
                   style={{
@@ -240,7 +242,7 @@ export default function TallyCloudAccessPage() {
                 </span>
               </div>
               <p className="text-[13px] text-slate-500 mt-1.5 leading-relaxed max-w-3xl">
-                Access TallyPrime from anywhere, on any device — powered by AWS, Oracle Cloud, and Windows Server infrastructure.
+                Tally Cloud Access (TallyCloudAccess) lets you run TallyPrime from anywhere, on any device — powered by AWS, Oracle Cloud, and Windows Server infrastructure.
               </p>
             </div>
 

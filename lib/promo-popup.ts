@@ -67,13 +67,9 @@ export const PROMO_IMAGES: readonly PromoImage[] = [
     href: '/services/mobile-app-biz',
     linkLabel: 'Tally on Mobile',
   },
-  {
-    // CHANGE: 2026-12-18 — GSTR-3B promo banner added to the rotation (owner request).
-    src: '/promo-popup/gstr3b.png',
-    alt: 'Sarvadnya Infotech GSTR-3B promotional banner',
-    href: '/tally-insights/gst-compliance/tally-gst',
-    linkLabel: 'GST in TallyPrime guide',
-  },
+  // CHANGE: 2026-12-21 — GSTR-3B promo banner removed from the popup rotation (owner request:
+  // "remove GSTR 3B creative from popup only"). The artwork `public/promo-popup/gstr3b.png` stays
+  // in public/ for other use; only the popup slide entry is gone.
   {
     // CHANGE: 2026-12-18 — TallyPrime update promo banner added to the rotation (owner request).
     src: '/promo-popup/721%20upate.png',

@@ -120,7 +120,8 @@ try {
   // --- pre-existing assertions (unchanged) ---
   check('news collection has >= 19 documents', total >= 19, `total ${total}`);
   check('tallyprime-international-licenses exists', !!exists, exists ? exists.title : 'missing');
-  check('tally-tss-expiry-meaning carries the question-form title', !!tss && tss.title === 'What Does TSS Expiry Mean in Tally, and How to Renew?', tss ? tss.title : 'missing');
+  // CHANGE: 2026-12-21 — title updated in the GSC pass to match the "tss expired in tally means" query.
+  check('tally-tss-expiry-meaning carries the question-form title', !!tss && tss.title === 'TSS Expired in Tally: What It Means and How to Renew', tss ? tss.title : 'missing');
   check('tally-tss-expiry-meaning has faqs (>= 4)', !!tss && Array.isArray(tss.faqs) && tss.faqs.length >= 4, tss && tss.faqs ? `${tss.faqs.length} faqs` : 'missing');
   check('how-to-check-tss-expiry-date-tallyprime companion post exists', !!howTo, howTo ? howTo.title : 'missing');
 

@@ -92,6 +92,16 @@ export function CareersClient() {
           setIsModalOpen(true);
         };
 
+        // CHANGE: 2026-12-21 — find the signed-in candidate's existing submission for the
+        // selected opening so the modal opens in edit mode with the saved values pre-filled.
+        const selectedApplication = selectedJob
+          ? applications.find(
+              (a) =>
+                a.jobId === selectedJob.id ||
+                (!!a.jobTitle && a.jobTitle.trim().toLowerCase() === selectedJob.title.trim().toLowerCase())
+            ) ?? null
+          : null;
+
         return (
         <section className="bg-white px-4 py-10 sm:px-6 md:py-14">
           <div className="mx-auto max-w-6xl">
@@ -178,11 +188,13 @@ export function CareersClient() {
                 className="sm:col-start-1 sm:row-start-1"
               >
                 <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-                  Current openings &amp; candidate sign-in
+                  Open roles &amp; candidate sign-in
                 </h1>
+                {/* CHANGE: 2026-12-21 — clearer copy that explains sign-in, saved resume and
+                    editing an already-submitted application. */}
                 <p className="mt-2 max-w-2xl text-xs font-semibold leading-relaxed text-slate-500 sm:text-sm">
-                  Browse our open roles and apply in a couple of clicks. Create a free candidate account to
-                  save your resume for every application.
+                  Explore open Tally, cloud, support and marketing roles at our CBD Belapur office. Sign in
+                  to apply in a couple of clicks, save your resume once, and edit your submission anytime.
                 </p>
               </div>
               {/* AREA 2 — sign-in / profile. Desktop: col 2, rows 1-2, so its top edge IS the h1's top edge.
@@ -216,6 +228,12 @@ export function CareersClient() {
                       className="rounded-2xl border border-[#E5F4F4] bg-white p-5 shadow-sm"
                       aria-busy="true"
                     >
+                      {/* CHANGE: 2026-12-21 — mirror the new Sign in / Create account switch
+                          above the title so the skeleton stays height-matched to AuthForms. */}
+                      <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-[#F5F4ED] p-1">
+                        <div className="h-9 rounded-lg bg-white" />
+                        <div className="h-9 rounded-lg bg-[#F0EDE3]" />
+                      </div>
                       <div className="mb-5">
                         <div className="h-6 w-28 animate-pulse rounded bg-[#DDE9E9]" />
                         <div className="mt-2 flex flex-col gap-1.5">
@@ -325,23 +343,34 @@ export function CareersClient() {
                       No active openings at the moment.
                     </p>
                     <p className="mt-2 text-xs font-semibold text-slate-500">
-                      Create a candidate account on the right and we&apos;ll reach out when the next role opens.
+                      Create a candidate account and we&apos;ll reach out when the next role opens.
                     </p>
                   </div>
                 )}
 
                 {!loading && !loadError && jobs.length > 0 && (
                   <div className="space-y-2.5">
-                    {jobs.map((job, index) => (
-                      <OpeningRow
-                        key={(job as any)._id || job.id}
-                        job={job}
-                        onApply={handleApply}
-                        index={index}
-                        canHover={canHover}
-                        isAuthenticated={isAuthenticated}
-                      />
-                    ))}
+                    {jobs.map((job, index) => {
+                      // CHANGE: 2026-12-21 — a candidate who already applied to this opening
+                      // sees "Already applied" and an "Edit submission" action instead of a
+                      // second blank application form. Match on jobId first, then title.
+                      const applied = isAuthenticated && applications.some(
+                        (a) =>
+                          a.jobId === job.id ||
+                          (!!a.jobTitle && a.jobTitle.trim().toLowerCase() === job.title.trim().toLowerCase())
+                      );
+                      return (
+                        <OpeningRow
+                          key={(job as any)._id || job.id}
+                          job={job}
+                          onApply={handleApply}
+                          index={index}
+                          canHover={canHover}
+                          isAuthenticated={isAuthenticated}
+                          hasApplied={applied}
+                        />
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -357,6 +386,7 @@ export function CareersClient() {
               }}
               job={selectedJob}
               user={user}
+              existingApplication={selectedApplication}
             />
           ) : (
             <JobApplicationModal

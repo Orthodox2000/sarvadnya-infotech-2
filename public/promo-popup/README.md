@@ -37,8 +37,11 @@ Drop the popup artwork in this folder, then register each file in `lib/promo-pop
 | `cfa.webp` (1920×960) | `/modules/cf-agencies` |
 | `7.webp` (1920×960) | `/services/tally-on-whatsapp` |
 | `8.webp` (1920×960) | `/services/mobile-app-biz` |
-| `gstr3b.png` (2560×1280) | `/tally-insights/gst-compliance/tally-gst` |
 | `721 upate.png` (2560×1280) | `/services/tss` |
+
+> **Not in the popup rotation (since 2026-12-21):** `gstr3b.png` (2560×1280) was removed from
+> `PROMO_IMAGES` on the owner's request. The file is kept here for other use; add it back to
+> `PROMO_IMAGES` if it should rotate again.
 | `public/greeting-popup.webp` (1280×640, previous DMS card) | `/brochures/dms-module-brochure.pdf` |
 
 Replace a file in place (same name) to update the artwork without touching code, or add a new file

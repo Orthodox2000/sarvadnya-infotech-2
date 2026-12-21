@@ -15,6 +15,10 @@ interface OpeningRowProps {
   // the only callback; the PARENT decides whether that means "open the modal" or "focus login",
   // so the row never needs to know how sign-in works.
   isAuthenticated?: boolean;
+  // CHANGE: 2026-12-21 — true when the signed-in candidate already submitted this opening:
+  // the row says "Already applied" and the CTA becomes "Edit submission" instead of letting
+  // them fill the same blank form again.
+  hasApplied?: boolean;
 }
 
 /** Jobs posted within the last 7 days get the "New" flag. */
@@ -40,7 +44,14 @@ function formatPostedAt(postedAt: string) {
  * devices never get sticky-hover state, and the global `prefers-reduced-motion` block in
  * app/globals.css neutralises everything for motion-sensitive visitors.
  */
-export function OpeningRow({ job, onApply, index = 0, canHover = false, isAuthenticated = false }: OpeningRowProps) {
+export function OpeningRow({
+  job,
+  onApply,
+  index = 0,
+  canHover = false,
+  isAuthenticated = false,
+  hasApplied = false,
+}: OpeningRowProps) {
   const [mounted, setMounted] = useState(false);
   const [expanded, setExpanded] = useState(false);
   // CHANGE: 2026-10-05 — the expander animates with the `grid-template-rows: 0fr -> 1fr` trick,
@@ -53,7 +64,8 @@ export function OpeningRow({ job, onApply, index = 0, canHover = false, isAuthen
 
   const showNew = isNewPosting(job.postedAt);
   const detailsId = `job-details-${(job as any)._id || job.id}`;
-  const ctaLabel = isAuthenticated ? 'Apply Now' : 'Login to apply';
+  const showApplied = isAuthenticated && hasApplied;
+  const ctaLabel = !isAuthenticated ? 'Login to apply' : showApplied ? 'Edit submission' : 'Apply Now';
 
   // Hover affordances only exist on devices that actually hover.
   const hoverRow = canHover
@@ -90,6 +102,11 @@ export function OpeningRow({ job, onApply, index = 0, canHover = false, isAuthen
             >
               {job.department}
             </span>
+            {showApplied && (
+              <span className="rounded-full border border-[#B8DEDE] bg-[#E5F4F4] px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-[#006569]">
+                Already applied
+              </span>
+            )}
           </div>
 
           <h3
@@ -146,7 +163,13 @@ export function OpeningRow({ job, onApply, index = 0, canHover = false, isAuthen
             onClick={() => onApply(job)}
             // CHANGE: 2026-10-05 — `min-h-10` (40px). The row's own CTAs measured ~30px tall, under a
             // comfortable tap target at 360px. Held the row at 112px on desktop after the change.
-            className="flex min-h-10 items-center rounded-full bg-[#006569] px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white shadow-lg shadow-[#006569]/15 transition-all duration-300 hover:bg-[#005559] hover:shadow-xl hover:shadow-[#006569]/25 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/40 focus-visible:ring-offset-2 sm:text-[11px]"
+            // CHANGE: 2026-12-21 — "Edit submission" uses the outlined style so an already
+            // applied role does not look like a fresh primary CTA.
+            className={`flex min-h-10 items-center rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all duration-300 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/40 focus-visible:ring-offset-2 sm:text-[11px] ${
+              showApplied
+                ? 'border border-[#006569]/25 bg-white text-[#006569] hover:border-[#006569]/50 hover:bg-[#E5F4F4]'
+                : 'bg-[#006569] text-white shadow-lg shadow-[#006569]/15 hover:bg-[#005559] hover:shadow-xl hover:shadow-[#006569]/25'
+            }`}
           >
             {ctaLabel}
           </button>
@@ -261,7 +284,11 @@ export function OpeningRow({ job, onApply, index = 0, canHover = false, isAuthen
               onClick={() => onApply(job)}
               className="mt-4 w-full rounded-full bg-[#006569] px-4 py-2.5 text-[10px] font-black uppercase tracking-widest text-white shadow-md shadow-[#006569]/15 transition-all duration-300 hover:bg-[#005559] hover:shadow-lg active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/40 focus-visible:ring-offset-2 sm:w-auto sm:text-[11px]"
             >
-              {isAuthenticated ? 'Apply for this role' : 'Login to apply for this role'}
+              {!isAuthenticated
+                ? 'Login to apply for this role'
+                : showApplied
+                  ? 'Edit your submission'
+                  : 'Apply for this role'}
             </button>
           </div>
         </div>

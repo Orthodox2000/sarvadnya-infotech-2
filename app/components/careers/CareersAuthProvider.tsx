@@ -7,17 +7,18 @@ import { useCallback, useEffect, useState } from 'react';
 // and NO job openings at all. It is no longer a gate. The contract is now a plain provider that
 // always renders `children` and merely SUPPLIES auth state, so the /careers two-column layout can
 // render openings on the left and the login/profile card on the right at the same time.
-export interface CareersApplicationSummary {
-  jobId: string;
-  jobTitle: string;
-  appliedAt: string | null;
-}
+// CHANGE: 2026-12-21 — applications now carry the editable submission fields (id, phone,
+// resume, profile answers) so /careers can open an existing application in edit mode.
+// Imported as a type only from lib/jobs so this client file ships no server code.
+import type { CareersApplication } from '@/lib/jobs';
+
+export type CareersApplicationSummary = CareersApplication;
 
 export interface CareersAuthState {
   /** The signed-in candidate, or null while signed out / before the check resolves. */
   user: any;
   /** Job applications linked to the signed-in account email. */
-  applications: CareersApplicationSummary[];
+  applications: CareersApplication[];
   /** False until the `/api/auth/careers/me` round-trip settles. The auth COLUMN waits on this;
    *  the openings list never does. */
   isAuthReady: boolean;
@@ -35,7 +36,7 @@ interface CareersAuthProviderProps {
 
 export function CareersAuthProvider({ children }: CareersAuthProviderProps) {
   const [user, setUser] = useState<any>(null);
-  const [applications, setApplications] = useState<CareersApplicationSummary[]>([]);
+  const [applications, setApplications] = useState<CareersApplication[]>([]);
   const [isAuthReady, setIsAuthReady] = useState(false);
 
   const refreshAuth = useCallback(async () => {

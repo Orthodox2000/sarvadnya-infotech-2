@@ -12,12 +12,19 @@ import { breadcrumbJsonLd, faqPageJsonLd, seoMetadata } from "@/lib/seo";
 // CHANGE: 2026-11-03 — GSC 28d: 33 impressions, 0 clicks, position 6.7; the demand is "tss
 // verify" (57 impressions, 0 clicks) and "verify tss" (10, 0). The tool's title now leads with
 // the verb those queries start with. contactSuffix stays off, so the full 160 chars are free.
+// CHANGE: 2026-12-21 — GSC 16-month report: "tss verify" carried 438 impressions and 0 clicks
+// at position 6.8, and "verify tss" another 87. The title and description now lead with that
+// exact verb and keep the tool's free/no-signup promise.
 export const metadata: Metadata = seoMetadata({
-  title: "Verify TSS Expiry in TallyPrime",
+  title: "TSS Verify: Check TSS Expiry Date",
   description:
-    "Check how many days are left on your TSS: enter the coverage end date to see what keeps working and what stops when TSS expires. Free, no signup.",
+    "TSS verify tool: enter your TSS coverage end date to see how many days are left, what keeps working and what stops. Free TSS expiry checker, no signup.",
   path: "/tools/tss-expiry-checker",
   keywords: [
+    "tss verify",
+    "verify tss",
+    "tss verification",
+    "tally tss status",
     "tss expiry checker",
     "tally tss expiry date",
     "how many days left tss",
@@ -90,11 +97,12 @@ export default function TssExpiryCheckerPage() {
           <span className="text-[#006569]">TSS Expiry Checker</span>
         </nav>
 
-        <h1 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">TSS expiry checker</h1>
+        {/* CHANGE: 2026-12-21 — H1/intro now carry the "TSS verify" wording the GSC query uses. */}
+        <h1 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">TSS verify and expiry checker</h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-          Type the coverage end date that TallyPrime shows and this page tells you how many days of TSS you have
-          left — or how long ago it lapsed — plus exactly what keeps working and what stops. Free, no sign-up,
-          and your date never leaves the browser.
+          Verify TSS status in seconds: type the coverage end date that TallyPrime shows and this page tells you
+          how many days of TSS you have left — or how long ago it lapsed — plus exactly what keeps working and
+          what stops. Free, no sign-up, and your date never leaves the browser.
         </p>
 
         <div className="mt-7">

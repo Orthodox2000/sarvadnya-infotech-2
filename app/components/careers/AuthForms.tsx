@@ -20,6 +20,13 @@ type Mode = 'login' | 'signup';
 // well-formed; the server still verifies that it belongs to a real account.
 const REFERRAL_INPUT_FILTER = new RegExp(`[^${REFERRAL_ALPHABET}]`, 'g');
 
+// CHANGE: 2026-12-21 — shared field styling so every control has the same 44px touch height,
+// visible focus ring and contrast on the /careers sign-in card at all widths.
+const FIELD_CLASS =
+  'w-full min-h-11 rounded-xl border border-[#D9E8E8] bg-[#F7F8F5] px-3.5 py-2.5 text-sm text-slate-900 transition-colors duration-200 placeholder:text-slate-400 hover:border-[#006569]/40 focus:border-[#006569] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006569]/20';
+const LABEL_CLASS =
+  'mb-1.5 block text-[10px] font-black uppercase tracking-widest text-slate-500';
+
 /**
  * CHANGE: 2026-10-05 — redesigned for the new /careers right-hand column.
  * WHY: the Login/Sign Up tab pair above the form competed with the page for attention; login is
@@ -27,6 +34,9 @@ const REFERRAL_INPUT_FILTER = new RegExp(`[^${REFERRAL_ALPHABET}]`, 'g');
  * also renders INLINE (no separate page) because login now lives beside the openings.
  * CHANGE: 2026-10-05 — the success banner was `emerald-*`, a colour family retired from the brand
  * (AGENTS.md §7). Switched to teal so no green survives on the page.
+ * CHANGE: 2026-12-21 — sign-in polish: a clear Sign in / Create account segmented switch at the
+ * top, required markers, 44px touch targets, consistent inputs and a compact layout that holds
+ * from 360px to desktop. All auth/referral behaviour is unchanged.
  */
 export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
   const [mode, setMode] = useState<Mode>('login');
@@ -177,38 +187,65 @@ export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
         transition: 'opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1)',
         transitionDelay: '120ms',
       }}
-      className="rounded-2xl border border-[#E5F4F4] bg-white p-5 shadow-sm"
+      className="rounded-2xl border border-[#E5F4F4] bg-white p-4 shadow-sm sm:p-5"
     >
-      <div className="mb-5">
-        <h2 className="text-lg font-black tracking-tight text-slate-900">{isSignup ? 'Create account' : 'Sign in'}</h2>
+      {/* Clear mode switch at the top so a visitor always knows which form they are in. */}
+      <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-[#F5F4ED] p-1" role="group" aria-label="Candidate account">
+        <button
+          type="button"
+          onClick={() => switchMode('login')}
+          aria-pressed={!isSignup}
+          className={`min-h-9 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/30 ${
+            !isSignup ? 'bg-white text-[#006569] shadow-sm' : 'text-slate-500 hover:text-[#006569]'
+          }`}
+        >
+          Sign in
+        </button>
+        <button
+          type="button"
+          onClick={() => switchMode('signup')}
+          aria-pressed={isSignup}
+          className={`min-h-9 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/30 ${
+            isSignup ? 'bg-white text-[#006569] shadow-sm' : 'text-slate-500 hover:text-[#006569]'
+          }`}
+        >
+          Create account
+        </button>
+      </div>
+
+      <div className="mb-4">
+        <h2 className="text-lg font-black tracking-tight text-slate-900">
+          {isSignup ? 'Create your candidate account' : 'Candidate sign in'}
+        </h2>
         <p className="mt-1 text-[11px] font-semibold leading-relaxed text-slate-500">
           {isSignup
-            ? 'Save your resume once and apply to every role in a couple of clicks.'
-            : 'Access your candidate profile and saved resume.'}
+            ? 'Save your resume once, apply faster and edit your submissions anytime.'
+            : 'Sign in to apply for open roles and manage your applications.'}
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3">
         {isSignup && (
-          <div className="space-y-1.5">
-            <label htmlFor="careers-fullname" className="block text-[10px] font-black uppercase tracking-widest text-slate-400">
-              Full Name
+          <div>
+            <label htmlFor="careers-fullname" className={LABEL_CLASS}>
+              Full Name *
             </label>
             <input
               id="careers-fullname"
               name="name"
               type="text"
               autoComplete="name"
+              required
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-              className="w-full rounded-xl border border-[#E5F4F4] bg-[#F5F4ED]/50 px-4 py-2.5 text-sm text-slate-900 transition-colors duration-300 placeholder:text-slate-400 hover:border-[#006569]/40 hover:bg-[#F5F4ED]/70 focus:border-[#006569] focus:outline-none focus:ring-2 focus:ring-[#006569]/20"
+              className={FIELD_CLASS}
               placeholder="Your name"
             />
           </div>
         )}
 
-        <div className="space-y-1.5">
-          <label htmlFor="careers-email" className="block text-[10px] font-black uppercase tracking-widest text-slate-400">
+        <div>
+          <label htmlFor="careers-email" className={LABEL_CLASS}>
             Email *
           </label>
           <input
@@ -218,15 +255,16 @@ export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
             required
             type="email"
             autoComplete="email"
+            inputMode="email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="w-full rounded-xl border border-[#E5F4F4] bg-[#F5F4ED]/50 px-4 py-2.5 text-sm text-slate-900 transition-colors duration-300 placeholder:text-slate-400 hover:border-[#006569]/40 hover:bg-[#F5F4ED]/70 focus:border-[#006569] focus:outline-none focus:ring-2 focus:ring-[#006569]/20"
+            className={FIELD_CLASS}
             placeholder="you@example.com"
           />
         </div>
 
-        <div className="space-y-1.5">
-          <label htmlFor="careers-password" className="block text-[10px] font-black uppercase tracking-widest text-slate-400">
+        <div>
+          <label htmlFor="careers-password" className={LABEL_CLASS}>
             Password *
           </label>
           <div className="relative">
@@ -236,10 +274,11 @@ export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
               required
               type={showPassword ? 'text' : 'password'}
               autoComplete={isSignup ? 'new-password' : 'current-password'}
+              aria-describedby={isSignup ? 'careers-password-hint' : undefined}
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              className="w-full rounded-xl border border-[#E5F4F4] bg-[#F5F4ED]/50 px-4 py-2.5 pr-11 text-sm text-slate-900 transition-colors duration-300 placeholder:text-slate-400 hover:border-[#006569]/40 hover:bg-[#F5F4ED]/70 focus:border-[#006569] focus:outline-none focus:ring-2 focus:ring-[#006569]/20"
-              placeholder={isSignup ? 'Min 6 characters' : '••••••••'}
+              className={`${FIELD_CLASS} pr-12`}
+              placeholder={isSignup ? 'At least 6 characters' : 'Enter your password'}
             />
             <button
               type="button"
@@ -285,12 +324,17 @@ export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
               )}
             </button>
           </div>
+          {isSignup && (
+            <p id="careers-password-hint" className="mt-1 text-[10px] font-semibold text-slate-400">
+              Minimum 6 characters.
+            </p>
+          )}
         </div>
 
         {isSignup && (
-          <div className="space-y-1.5">
-            <label htmlFor="careers-phone" className="block text-[10px] font-black uppercase tracking-widest text-slate-400">
-              Phone <span className="normal-case tracking-normal text-slate-300">(optional)</span>
+          <div>
+            <label htmlFor="careers-phone" className={LABEL_CLASS}>
+              Phone <span className="normal-case tracking-normal text-slate-400">(optional)</span>
             </label>
             <input
               id="careers-phone"
@@ -300,7 +344,7 @@ export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
               inputMode="tel"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/[^0-9+]/g, '') })}
-              className="w-full rounded-xl border border-[#E5F4F4] bg-[#F5F4ED]/50 px-4 py-2.5 text-sm text-slate-900 transition-colors duration-300 placeholder:text-slate-400 hover:border-[#006569]/40 hover:bg-[#F5F4ED]/70 focus:border-[#006569] focus:outline-none focus:ring-2 focus:ring-[#006569]/20"
+              className={FIELD_CLASS}
               placeholder="+91 XXXXX XXXXX"
             />
           </div>
@@ -336,8 +380,8 @@ export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
             </button>
 
             {showReferral && (
-              <div id="careers-referral-field" className="space-y-1.5">
-                <label htmlFor="careers-referral" className="block text-[10px] font-black uppercase tracking-widest text-slate-400">
+              <div id="careers-referral-field">
+                <label htmlFor="careers-referral" className={LABEL_CLASS}>
                   Referral Code
                 </label>
                 <input
@@ -356,15 +400,15 @@ export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
                     setReferralRejected(false);
                   }}
                   aria-describedby="careers-referral-hint"
-                  className="w-full rounded-xl border border-[#E5F4F4] bg-[#F5F4ED]/50 px-4 py-2.5 font-mono text-sm uppercase tracking-[0.2em] text-slate-900 transition-colors duration-300 placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 hover:border-[#006569]/40 hover:bg-[#F5F4ED]/70 focus:border-[#006569] focus:outline-none focus:ring-2 focus:ring-[#006569]/20"
+                  className={`${FIELD_CLASS} font-mono uppercase tracking-[0.2em] placeholder:font-sans placeholder:tracking-normal`}
                   placeholder="e.g. XK7M2Q9B"
                 />
-                <p id="careers-referral-hint" className="text-[10px] font-semibold text-slate-400">
+                <p id="careers-referral-hint" className="mt-1 text-[10px] font-semibold text-slate-400">
                   {REFERRAL_CODE_LENGTH} characters, letters &amp; numbers only.
                 </p>
 
                 {referralRejected && (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2">
+                  <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2">
                     <p className="text-[11px] font-semibold text-amber-700">
                       That referral code doesn&apos;t seem to work. You can still create your account without it.
                     </p>
@@ -423,32 +467,27 @@ export function AuthForms({ onSuccess, focusSignal = 0 }: AuthFormsProps) {
         </button>
       </form>
 
-      <div className="mt-4 border-t border-[#E5F4F4] pt-4 text-center">
-        <p className="text-[11px] font-semibold text-slate-500">
-          {isSignup ? 'Already have an account?' : "Don't have an account?"}{' '}
-          <button
-            type="button"
-            onClick={() => switchMode(isSignup ? 'login' : 'signup')}
-            // CHANGE: 2026-10-05 (round 4) — this mode toggle measured a 17px-tall hit area, below the
-            // 24x24 CSS px floor of WCAG 2.2 SC 2.5.8 (Target Size, Minimum). It is a real control
-            // (it swaps the whole form), not decorative text, so it gets a real target: `inline-flex`
-            // + `min-h-9` makes the BOX 36px tall while the label still renders as an inline text link.
-            // The negative margin keeps the visual alignment with the sentence beside it, so the padding
-            // does not shove the paragraph around.
-            className="-mx-2 inline-flex min-h-9 items-center justify-center rounded px-2 font-black text-[#006569] underline-offset-4 transition-colors hover:text-[#005559] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/30 focus-visible:ring-offset-2"
-          >
-            {isSignup ? 'Sign in' : 'Create account'}
-          </button>
-          {!isSignup && (
+      <div className="mt-4 border-t border-[#E5F4F4] pt-3 text-center">
+        {isSignup ? (
+          <p className="text-[11px] font-semibold leading-relaxed text-slate-500">
+            Already have an account?{' '}
             <button
               type="button"
-              onClick={() => (window.location.href = '/careers/forgot-password')}
-              className="ml-2 inline-flex min-h-9 items-center justify-center rounded px-2 font-bold text-[#006569] underline-offset-4 transition-colors hover:text-[#005559] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/30 focus-visible:ring-offset-2"
+              onClick={() => switchMode('login')}
+              className="-mx-2 inline-flex min-h-9 items-center justify-center rounded px-2 font-black text-[#006569] underline-offset-4 transition-colors hover:text-[#005559] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/30 focus-visible:ring-offset-2"
             >
-              Forgot password?
+              Sign in
             </button>
-          )}
-        </p>
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => (window.location.href = '/careers/forgot-password')}
+            className="inline-flex min-h-9 items-center justify-center rounded px-2 text-[11px] font-bold text-[#006569] underline-offset-4 transition-colors hover:text-[#005559] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006569]/30 focus-visible:ring-offset-2"
+          >
+            Forgot password?
+          </button>
+        )}
       </div>
     </div>
   );

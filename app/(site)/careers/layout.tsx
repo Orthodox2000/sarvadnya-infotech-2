@@ -7,11 +7,26 @@ import { seoMetadata } from "@/lib/seo";
 // CHANGE: 2026-08-27 — SEO metadata for AI/search indexing.
 // CHANGE: 2026-09-17 — keywords refreshed for the new Sales/Marketing/CRE openings.
 // CHANGE: 2026-10-29 — action-first title + tightened description for CTR (impressions without clicks).
+// CHANGE: 2026-12-21 — SEO + content pass: title now names the location and the exact job
+// families, the description covers sign-in/apply/edit, and the keywords include the role and
+// city searches people use for Tally/cloud jobs in Navi Mumbai.
 export const metadata = seoMetadata({
-  title: "Apply for Tally & Cloud Jobs",
-  description: "Join our Tally and cloud team in CBD Belapur. Open roles in sales, support and marketing — apply online today.",
+  title: "Tally & Cloud Jobs in Navi Mumbai",
+  description: "Explore Tally, cloud, support and marketing jobs in CBD Belapur, Navi Mumbai. Sign in to apply and save your resume.",
   path: "/careers",
-  keywords: ["sarvadnya careers", "business development jobs mumbai", "marketing jobs navi mumbai", "customer relations jobs", "join sarvadnya", "candidate login", "careers portal"],
+  keywords: [
+    "sarvadnya careers",
+    "tally jobs navi mumbai",
+    "tally jobs belapur",
+    "cloud jobs navi mumbai",
+    "business development jobs mumbai",
+    "marketing jobs navi mumbai",
+    "customer relations jobs",
+    "application support jobs navi mumbai",
+    "join sarvadnya",
+    "candidate login",
+    "careers portal",
+  ],
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {

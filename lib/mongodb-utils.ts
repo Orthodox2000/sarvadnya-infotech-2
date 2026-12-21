@@ -93,6 +93,31 @@ export async function saveApplication(data: any) {
   });
 }
 
+// CHANGE: 2026-12-21 — edit-submission + duplicate-guard helpers for /careers.
+// A candidate may have one application per job (matched by account email + job id) and can
+// edit that submission from the job listing instead of filling a second blank form.
+export async function findApplicationForUserJob(email: string, jobId: string) {
+  if (!email || !jobId) return null;
+  const escaped = email.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const col = await getCollection('job_applications');
+  return await col.findOne({
+    job_id: jobId,
+    email: { $regex: `^${escaped}$`, $options: 'i' },
+  });
+}
+
+export async function getApplicationById(id: string) {
+  if (!id || !ObjectId.isValid(id)) return null;
+  const col = await getCollection('job_applications');
+  return await col.findOne({ _id: new ObjectId(id) });
+}
+
+export async function updateApplicationById(id: string, updates: any) {
+  if (!id || !ObjectId.isValid(id)) return null;
+  const col = await getCollection('job_applications');
+  return await col.updateOne({ _id: new ObjectId(id) }, { $set: updates });
+}
+
 export async function getApplications() {
   const col = await getCollection('job_applications');
   const data = await col.find({}).sort({ createdAt: -1 }).toArray();

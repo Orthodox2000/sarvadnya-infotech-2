@@ -9,9 +9,13 @@ import { seoMetadata } from "@/lib/seo";
 // From Anywhere") contained neither, so a searcher who typed the product name never saw it in
 // the snippet. Query first, action second.
 // CHANGE: 2026-12-01 — owner: SEO title pass. Verb now leads; also under the 60-char SERP cap.
+// CHANGE: 2026-12-21 — GSC 16-month report: /cloud/tallycloudaccess 1,123 impressions,
+// 2 clicks (0.18%), position 6.5; "tallycloudaccess" (1,092 impressions, 0.37% CTR) and
+// "tally cloud access" (771 impressions, 0 clicks). The title now carries the product name
+// and cloud providers, and the description opens with both spellings.
 export const metadata = seoMetadata({
-  title: "Run TallyPrime From Anywhere",
-  description: "Tally Cloud Access on AWS, Oracle or Windows Server: same TallyPrime screens from any device, daily backups.",
+  title: "Tally Cloud Access on AWS & Oracle",
+  description: "TallyCloudAccess: run TallyPrime on AWS, Oracle or Windows Server from any laptop or tablet, with daily backups.",
   path: "/cloud/tallycloudaccess",
   keywords: ["tally cloud access", "tallycloudaccess", "tallyprime cloud", "tally on cloud", "tally cloud", "tally cloud server", "tally aws oracle cloud"],
 });

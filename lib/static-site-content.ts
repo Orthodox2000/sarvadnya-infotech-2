@@ -97,22 +97,23 @@ export const STATIC_NEWS: TickerNews[] = [
         description: 'Renew TSS offline when online renewal is not possible: the process, the serial number you need, and how a Tally partner can help.',
     },
     {
+        // CHANGE: 2026-12-21 — titles/descriptions synced with scripts/seed_news.mjs (GSC pass).
         slug: 'what-is-tally-capital',
-        title: 'What Is TallyCapital and How Does It Work for TallyPrime Users?',
+        title: 'What Is TallyCapital and How Does the Business Loan Work?',
         date: 'October 13, 2026',
-        description: "Tally Capital, or TallyCapital, is the Tally group's business-loan service for existing Tally customers, applied for in TallyPrime. What approval depends on.",
+        description: "Tally Capital (TallyCapital) is the Tally group's business-loan service for existing Tally customers, applied for in TallyPrime. Who can apply and what approval depends on.",
     },
     {
         slug: 'how-to-add-gst-number-in-tally-erp-9',
-        title: 'How to Add a GST Number in Tally ERP 9 (and Change It Later)',
+        title: 'How to Add a GST Number in Tally ERP 9 (Step by Step)',
         date: 'October 13, 2026',
-        description: 'How to add a GST number (GSTIN) in Tally ERP 9: enable GST, open GST Details, set party GSTIN - and how to change it later. Why TSS status matters.',
+        description: 'How to add a GST number (GSTIN) in Tally ERP 9 step by step: enable GST, open GST Details, set state and party GSTIN, and change the number later.',
     },
     {
         slug: 'how-to-check-tss-expiry-date-tallyprime',
         title: 'How to Check the TSS Expiry Date in TallyPrime',
         date: 'October 7, 2026',
-        description: 'How to check the TSS expiry date in TallyPrime: F1 (Help) > Settings > License > Manage License, what the coverage end date means, and when to renew.',
+        description: 'How to check and verify the TSS expiry date in TallyPrime: F1 (Help) > Settings > License > Manage License, what the coverage end date means, and when to renew.',
     },
     {
         slug: 'tallyprime-international-licenses',
@@ -134,9 +135,9 @@ export const STATIC_NEWS: TickerNews[] = [
     },
     {
         slug: 'tally-tss-expiry-meaning',
-        title: 'What Does TSS Expiry Mean in Tally, and How to Renew?',
+        title: 'TSS Expired in Tally: What It Means and How to Renew',
         date: 'September 5, 2026',
-        description: "TSS means Tally Software Services, the yearly subscription that keeps TallyPrime current. What 'TSS has expired' means, and what a renewal restores.",
+        description: "TSS expired in Tally means your Tally Software Services subscription has lapsed. TSS full form is Tally Software Services. What stops, what still works and how to renew.",
     },
 ];
 

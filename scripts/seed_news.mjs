@@ -821,16 +821,15 @@ For small and mid-size businesses, the decision is practical: if your team waits
     // software stops working, which is the exact opposite of what the post promised. Both are
     // now split out explicitly, and the vague "no support for non-urgent issues" and the
     // speculative "before a price change" line are gone.
-    title: 'What Does TSS Expiry Mean in Tally, and How to Renew?',
-    // CHANGE: 2026-11-03 — GSC 28d: 741 impressions, 1 click (0.13%), position 5.77. The cluster
-    // is "tss expired in tally means" (53), "tss expired in tally" (25), "tss has expired in
-    // tally" (13), "tss meaning in tally" (9), plus 53 impressions on "tss full form" variants -
-    // and "TSS in Tally: Meaning & Renewal" matched almost none of it. The question people
-    // actually type now leads the title; the description answers it in the first line.
-    seoTitle: 'What Does TSS Expiry Mean?',
+    // CHANGE: 2026-12-21 — GSC 16-month report: 2,951 impressions, 9 clicks (0.30%), position
+    // 5.8; "tss expired in tally means" (159 impressions, 0 clicks), "tss full form" (162) and
+    // "tss verify" (438) are the demand. Headline/seoTitle now match the exact query wording,
+    // the description answers in the first line, and the body links the free TSS checker.
+    title: 'TSS Expired in Tally: What It Means and How to Renew',
+    seoTitle: 'TSS Expired in Tally: What It Means',
     date: 'September 5, 2026',
     category: 'TSS & Renewals',
-    description: "TSS means Tally Software Services, the yearly subscription that keeps TallyPrime current. What 'TSS has expired' means, and what a renewal restores.",
+    description: "TSS expired in Tally means your Tally Software Services subscription has lapsed. TSS full form is Tally Software Services. What stops, what still works and how to renew.",
     // CHANGE: 2026-10-13 — tags extended with the Search Console question variants
     // ("what is tally tss", "what is tss in tally", "what does tss mean") that were
     // already being served by this post but not declared.
@@ -873,13 +872,14 @@ For small and mid-size businesses, the decision is practical: if your team waits
 
 ## Quick answer
 - **TSS full form:** Tally Software Services.
-- **TSS expired meaning:** subscription lapsed; software/data are not deleted.
-- **Perpetual licence:** still works, but updates/connected services/support stop.
+- **TSS expired meaning:** the TSS subscription has lapsed; software and data are not deleted.
+- **Perpetual licence:** still works, but updates, connected services and support stop.
 - **Rental licence:** can stop working when its own rental period ends.
+- **Verify TSS status:** open F1 (Help) > Settings > License > Manage License, or use our [free TSS expiry checker](/tools/tss-expiry-checker).
 
 ## What stops when TSS expires
 - New releases and statutory updates (GST, e-invoice, e-way bill, TDS changes)
-- Connected services: e-invoicing, e-way bill, banking sync/auto reconciliation, remote/report access features as applicable
+- Connected services: e-invoicing, e-way bill, GST return filing and GSTR-2A/2B downloads, banking sync/auto reconciliation, remote/report access features as applicable
 - Technical support on the serial number
 - Cloud backup eligibility may stop (already stored backups may be retained for a limited period as per Tally terms)
 
@@ -887,11 +887,12 @@ For small and mid-size businesses, the decision is practical: if your team waits
 - Your company data remains on your system.
 - On a **perpetual TallyPrime licence**, Tally still opens and you can record/view entries.
 
-## How to check TSS expiry
+## How to check and verify TSS expiry
 1. Open TallyPrime.
 2. Go to **F1 (Help) > Settings > License > Manage License**.
 3. Check the TSS expiry/validity date and serial number.
 4. If renewal is due, Tally may show renewal options (Alt+R on Gateway in relevant cases).
+5. To see how many days are left, enter the coverage end date in the [TSS expiry checker](/tools/tss-expiry-checker).
 
 ## ERP 9 important note
 TSS renewal for Tally.ERP 9 was discontinued for all customers from 16 August 2026. ERP 9 users should plan an upgrade to TallyPrime instead of waiting for ERP 9 TSS renewal.
@@ -916,12 +917,14 @@ Share your serial number with Sarvadnya Infotech. We confirm status, quote the r
     // CHANGE: 2026-11-03 — GSC 28d: 122 impressions, 0 clicks, position 5.5. "Check TSS Expiry
     // in TallyPrime" dropped the "how to" that every matching query starts with (the sibling
     // tool page now owns "verify", so this one keeps "check" and stays a distinct title).
+    // CHANGE: 2026-12-21 — GSC 16-month report: 1,137 impressions, 6 clicks (0.53%), position
+    // 5.0. Description now carries the verify intent and the free checker link; body links it too.
     slug: 'how-to-check-tss-expiry-date-tallyprime',
     title: 'How to Check the TSS Expiry Date in TallyPrime',
     seoTitle: 'How to Check TSS Expiry in TallyPrime',
     date: 'October 7, 2026',
     category: 'TSS & Renewals',
-    description: 'How to check the TSS expiry date in TallyPrime: F1 (Help) > Settings > License > Manage License, what the coverage end date means, and when to renew.',
+    description: 'How to check and verify the TSS expiry date in TallyPrime: F1 (Help) > Settings > License > Manage License, what the coverage end date means, and when to renew.',
     // CHANGE: 2026-10-13 — tags extended for the Search Console variants
     // ("how to check tally expiry date", "how to check tally prime license expiry date").
     tags: ['how to check tss expiry date in tally prime', 'tss expiry date', 'tss expired in tally means', 'tally tss renewal', 'how to check tally expiry date', 'how to check tally prime license expiry date', 'tally license expiry date'],
@@ -973,15 +976,21 @@ A quick habit that prevents surprises:
 - Confirm the coverage start and end dates when you renew, rather than assuming the new period begins on a particular date
 - If you are on Tally.ERP 9, note that TSS renewal for it was discontinued for all customers from 16 August 2026, so the path there is an upgrade to TallyPrime rather than a renewal
 
+To see how many days are left, enter the coverage end date in our free [TSS expiry checker](/tools/tss-expiry-checker).
+
 Sarvadnya Infotech renews TSS for businesses anywhere in India. Share your licence details and we check the expiry date, confirm the right plan and complete the renewal remotely in one short conversation.`,
   },
   {
+    // CHANGE: 2026-12-21 — GSC 16-month report: 2,368 impressions, 2 clicks (0.08%), position
+    // 10.1; "tallycloudaccess" (1,092 impressions) and "tally cloud access" (771, 0 clicks).
+    // The headline is now a question with the exact product phrase and the description opens
+    // with both spellings and answers the "how it works" intent.
     slug: 'tally-cloud-access',
-    title: 'How to Access Your Tally from Anywhere with Tally Cloud',
-    seoTitle: 'How to Access Tally in the Cloud',
+    title: 'How Does Tally Cloud Access Work?',
+    seoTitle: 'Tally Cloud Access: How It Works',
     date: 'September 2, 2026',
     category: 'Cloud',
-    description: 'Tally cloud access setup guide: run TallyPrime on a hosted server, log in from office/home/branch, keep one live company file, and protect data with backups and user access control.',
+    description: 'Tally Cloud Access (TallyCloudAccess) runs TallyPrime on a hosted server you log in to from office, home or branch. Setup steps, users, backups and costs explained.',
     tags: ['tally cloud access', 'tallycloudaccess', 'tally on cloud', 'tallyprime cloud login', 'tally remote access', 'cloud tally mumbai'],
     link: '/cloud/tallycloudaccess',
     author: 'Sarvadnya Infotech LLP',
@@ -999,7 +1008,7 @@ Sarvadnya Infotech renews TSS for businesses anywhere in India. Share your licen
         a: 'Yes. A proper cloud setup gives each user controlled access to the same company data, so accounts, owner and CA can work on live numbers instead of separate copies. The exact setup depends on your Tally edition and number of users.',
       }
     ],
-    content: `Tally cloud access lets your team run TallyPrime from office, home, branch or CA location while the company data stays on one secure hosted server. It solves the common problem: "Tally is installed only on one office PC."
+    content: `Tally Cloud Access (also searched as TallyCloudAccess) lets your team run TallyPrime from office, home, branch or a CA's location while the company data stays on one secure hosted server. It solves the common problem: "Tally is installed only on one office PC."
 
 ## Quick setup: how Tally cloud access works
 
@@ -1180,12 +1189,15 @@ Need help with TSS renewal? Contact Sarvadnya Infotech LLP at https://sarvadnyai
     // modules we configure (GST period lock, e-invoice lock), because a company-wide cut-off
     // date stops all accounting work, not just the GST side. Date moved to the update day and
     // two query-shaped FAQ entries added so the new sections are answerable from a snippet.
+    // CHANGE: 2026-12-21 — GSC 16-month report: 7,314 impressions, 127 clicks (1.74%), position
+    // 3.1 — strong ranking, weak click-through. seoTitle trimmed to the head query so the brand
+    // suffix is not truncated, and the description names previous year, monthly and GST locks.
     slug: 'how-to-lock-data-in-tallyprime',
     title: 'How to Lock Data in TallyPrime (Company, Users and Back-Dated Entries)',
-    seoTitle: 'How to Lock Data in TallyPrime (Previous Year)',
+    seoTitle: 'How to Lock Data in TallyPrime',
     date: 'November 3, 2026',
     category: 'Tally Prime',
-    description: 'How to lock Tally data for a previous year or a closed period in TallyPrime: user access control, user roles, a cut-off date that blocks back-dated entries, and targeted GST and e-invoice locks.',
+    description: 'How to lock Tally data for a previous year, financial year or month in TallyPrime: user access control, user roles, cut-off date for back-dated entries, GST and e-invoice locks.',
     tags: ['how to lock data in tally prime', 'how to lock tally prime', 'user access control in tally prime', 'user roles in tally prime', 'lock back dated vouchers tally', 'tallyvault', 'edit log in tally prime', 'lock gst data in tally', 'e invoice lock in tally'],
     link: '/services/amc',
     author: 'Sarvadnya Infotech LLP',
@@ -1197,6 +1209,10 @@ Need help with TSS renewal? Contact Sarvadnya Infotech LLP at https://sarvadnyai
       {
         q: 'How do I stop users from entering or changing old vouchers?',
         a: 'Open Alt+K (Company) > User Roles, select the security level, and set Days Allowed for Back Dated Vouchers and the Cut-off Date for Back Dated Vouchers. Days allowed counts backwards from the date of the last entry; the cut-off date is a fixed date TallyPrime will not go before. If both are set, TallyPrime applies whichever is more restrictive.',
+      },
+      {
+        q: 'How do I lock a month or financial year in TallyPrime?',
+        a: 'For a closed month or financial year, set the Cut-off Date for Back Dated Vouchers on the security level so nothing before that date can be recorded or altered. For a filed GST return period where the rest of the month must stay open, our GST period lock module locks only the GST-impacting vouchers for that period.',
       },
       {
         q: 'I forgot the Security Control administrator password. What now?',
@@ -1281,11 +1297,15 @@ Sarvadnya Infotech is a Tally certified partner based in CBD Belapur, Navi Mumba
     // prime" (12+7), "how to add gst number ..." (8) - all 0 clicks. The title now opens with
     // the "how to" those queries share, and the description covers add *and* change.
     slug: 'how-to-add-gst-number-in-tally-erp-9',
-    title: 'How to Add a GST Number in Tally ERP 9 (and Change It Later)',
-    seoTitle: 'How to Add GST Number in Tally ERP 9',
+    // CHANGE: 2026-12-21 — GSC 16-month report: 3,981 impressions, 11 clicks (0.28%), position
+    // 5.8. The GST number cluster is the largest zero-click informational cluster on the site;
+    // the headline and description now spell out the step-by-step path and the "change it later"
+    // intent, and the body adds a direct link to the TallyPrime GST guide for upgraders.
+    title: 'How to Add a GST Number in Tally ERP 9 (Step by Step)',
+    seoTitle: 'Add GST Number in Tally ERP 9',
     date: 'October 13, 2026',
     category: 'GST & Compliance',
-    description: 'How to add a GST number (GSTIN) in Tally ERP 9: enable GST, open GST Details, set party GSTIN - and how to change it later. Why TSS status matters.',
+    description: 'How to add a GST number (GSTIN) in Tally ERP 9 step by step: enable GST, open GST Details, set state and party GSTIN, and change the number later.',
     tags: ['how to add gst number in tally erp 9', 'how to add gst in tally erp 9', 'gstin in tally erp 9', 'tally erp 9 gst registration', 'change gst number in tally'],
     link: '/services/tss',
     author: 'Sarvadnya Infotech LLP',
@@ -1307,7 +1327,7 @@ Sarvadnya Infotech is a Tally certified partner based in CBD Belapur, Navi Mumba
         a: 'Yes, for correct tax treatment. Open the party ledger and enable GST and other statutory details, then fill in the party GSTIN and registration type (Regular, Composition, Unregistered or Consumer). Inter-state supply, reverse charge and unregistered-dealer purchases all read from those fields, so an empty party ledger silently produces the wrong tax.',
       },
     ],
-    content: `Adding a GST number in Tally ERP 9 is a two part job: the company needs GST enabled and a GSTIN on record, and then every relevant party ledger needs its own GST details. Miss the second part and the tax on your invoices quietly goes wrong.
+    content: `Adding a GST number in Tally ERP 9 is a two-part job: the company needs GST enabled and a GSTIN on record, and then every relevant party ledger needs its own GST details. Miss the second part and the tax on your invoices quietly goes wrong. This guide shows how to enable GST in Tally ERP 9, add or change the GSTIN, and check the state code so the tax split stays right.
 
 Step 1 - enable GST for the company:
 
@@ -1328,9 +1348,13 @@ Step 3 - check the state code. The first two digits of a GSTIN are the state cod
 
 Step 4 - fill in party ledger GST details. Open each party ledger, enable GST and other statutory details, and complete the party GSTIN and registration type. Inter-state supply, reverse charge on unregistered purchases and input credit all read from these fields - this is the step most businesses skip.
 
+## How to change the GST number later
+
 Changing a GST number later follows the same path: F11: Features > F3: Statutory & Taxation > "Set/alter GST details" to Yes, replace the GSTIN, and accept. The alteration also updates the company master, so the new number is used for vouchers and printed on invoices from that point. Reprint or re-check one invoice to confirm the change landed, and if your GSTIN changed because of a restructuring, review the party ledgers and stock items afterwards as well.
 
-One thing to plan for while you are on Tally ERP 9: TSS renewal for Tally ERP 9 was discontinued for all customers from 16 August 2026, so statutory releases and compliance updates for that release have a fixed end point. A GST portal change that needs a Tally-side update will not be delivered to ERP 9 any more. If your filing depends on being current, check your TSS status and confirm your upgrade path to TallyPrime before a filing deadline forces the decision.
+## Planning the move to TallyPrime
+
+One thing to plan for while you are on Tally ERP 9: TSS renewal for Tally ERP 9 was discontinued for all customers from 16 August 2026, so statutory releases and compliance updates for that release have a fixed end point. A GST portal change that needs a Tally-side update will not be delivered to ERP 9 any more. If your filing depends on being current, check your TSS status and confirm your upgrade path to TallyPrime before a filing deadline forces the decision. The [GST in TallyPrime guide](/tally-insights/gst-compliance/tally-gst) covers the same setup on the current release.
 
 Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We set up and correct GST configuration in Tally ERP 9 and TallyPrime, handle TSS renewal and status checks, and support businesses across Mumbai, Navi Mumbai and India remotely.`,
   },
@@ -1338,12 +1362,16 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // CHANGE: 2026-11-03 — GSC 28d: 236 impressions, 1 click (0.42%), position 6.7. Both
     // spellings are searched - "tally capital" (35+19+9) and "tallycapital" (15) - and the old
     // title carried only the one-word form, which reads as a brand name and not as an answer.
+    // CHANGE: 2026-12-21 — GSC 16-month report: 655 impressions, 2 clicks (0.31%), position
+    // 7.5; queries "tally capital" (69 impressions, 0 clicks) and "tally loan" (28, 1 click).
+    // The headline keeps the question shape, the description names both spellings and the
+    // business-loan intent, and the body adds the direct "Tally Capital loan" answer.
     slug: 'what-is-tally-capital',
-    title: 'What Is TallyCapital and How Does It Work for TallyPrime Users?',
+    title: 'What Is TallyCapital and How Does the Business Loan Work?',
     seoTitle: 'What Is TallyCapital?',
     date: 'October 13, 2026',
     category: 'Business Finance',
-    description: "Tally Capital, or TallyCapital, is the Tally group's business-loan service for existing Tally customers, applied for in TallyPrime. What approval depends on.",
+    description: "Tally Capital (TallyCapital) is the Tally group's business-loan service for existing Tally customers, applied for in TallyPrime. Who can apply and what approval depends on.",
     tags: ['what is tally capital', 'tallycapital', 'tally business loan', 'business loan for tally users', 'unsecured business loan msme', 'tally capital financing'],
     link: '/products/tallycapital',
     author: 'Sarvadnya Infotech LLP',
@@ -1365,7 +1393,7 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
         a: 'No. Checking whether you pre-qualify is designed to be a soft check and does not reduce your credit score. A formal application is a separate step that you choose to take.',
       },
     ],
-    content: `TallyCapital is the financing arm of the Tally group, built for one specific audience: businesses that already keep their books on Tally. If you are a TallyPrime user wondering what it is and whether it applies to you, the short answer is that it turns the accounting data you already maintain into the basis of a business loan application.
+    content: `TallyCapital (also written Tally Capital) is the financing arm of the Tally group, built for one specific audience: businesses that already keep their books on Tally. If you are a TallyPrime user wondering what it is and whether it applies to you, the short answer is that it turns the accounting data you already maintain into the basis of a business loan application.
 
 What it actually does:
 

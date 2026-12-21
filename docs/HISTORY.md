@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-21 — GSC 16-month report pass: GSTR-3B slide removed from popup rotation only; SEO titles/descriptions/content updated on Tally Insights shortcut/voucher/GST/ledger/company/TSS pages, cloud + TSS checker; 6 news articles updated in seed + live DB (25 total) with ticker sync; careers SEO/job copy synced to DB (6 roles incl. Application Support Executive, CRE renamed); careers sign-in polished, duplicate-application guard added with "Already applied / Edit submission" flow, forgot/reset password polished; contact page redesigned for all widths; report Excel deleted after use](history/2026-12-21-gsc-seo-careers-contact.md)
+
 - [2026-12-19 — Ask Sara sales-focused/full-site catalogue + concise default + explicit language requests + price/URL/error guards; site SEO pass added LocalBusiness + HowTo schema, context-matched CTAs on insights/news, GTM phone/WhatsApp/PDF conversion events, image CLS fix and metadata trims; nested admin repo hardened (env credentials, HMAC token, page redirects, env CORS) + professional login/shell/sidebar UI + new guard/UI/SEO-CTA tests; checks + suites green](history/2026-12-19-sara-sales-seo-optimization.md)
 
 - [2026-12-19 — TallyPrime 7.2.1 release notes added (UAE e-Invoicing + India RCM/IMPS) and new Tally Insights Releases hub for future updates; 7.2 moved under it, redirects/SEO/Sara links updated, image optimized](history/2026-12-19-tallyprime-7-2-1-release-hub-seo.md)
