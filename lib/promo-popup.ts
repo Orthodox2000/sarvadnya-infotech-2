@@ -5,9 +5,13 @@
 // (app/components/PromoPopup.tsx) and the <head> preload script (app/layout.tsx) import from this
 // file, so the preloaded URL and the rendered slide can never disagree.
 //
-// RANDOMISED ORDER (owner, 2026-12-10 — "it always starts with tally container module, i want
-// randomised lineup"):
-//   - Every visit shuffles the whole list, so the popup no longer always opens on the first entry.
+// ORDERING (owner, 2026-12-10 — "it always starts with tally container module, i want
+// randomised lineup"; updated 2026-12-23 — "added christmas popup image, optimise and add as
+// always first followed by others"):
+//   - Slides marked `alwaysFirst` are pinned to the front on every visit, in source order. The
+//     Christmas banner is currently pinned, so every visit opens on it.
+//   - Every other slide is shuffled behind the pinned ones (Fisher-Yates), so the lineup after
+//     the pinned slide(s) still varies.
 //   - The <head> script has to pick the FIRST slide at parse time (it preloads exactly that one
 //     image), so it hands the index to the component through a window global. The component then
 //     shuffles the remaining slides behind it. Preloaded URL === first visible slide, always.
@@ -22,7 +26,8 @@
 // HOW TO ADD AN IMAGE:
 //   1. drop the file into public/promo-popup/ (jpg, png, webp, avif all work)
 //   2. add one entry to PROMO_IMAGES below: `src`, a real visible-content `alt`, the `href` the
-//      slide should open, and a short `linkLabel` naming that destination
+//      slide should open, and a short `linkLabel` naming that destination. Add `alwaysFirst: true`
+//      to pin a seasonal slide to the front of every visit (it then leads before the shuffled rest).
 //   Nothing else needs editing. Keep the advertised 2:1-ish crop in mind: every image is fitted
 //   whole with object-contain, so a different ratio letterboxes instead of cropping.
 
@@ -34,15 +39,30 @@ export type PromoImage = {
   href: string;
   /** Accessible name of the slide link — name the destination, not the artwork. */
   linkLabel: string;
+  /**
+   * Pin this slide to the front of the carousel on every visit (pinned slides lead in source
+   * order, before the shuffled rest). Used for seasonal banners that must always open first.
+   */
+  alwaysFirst?: boolean;
 };
 
 /**
- * The carousel images. Each visit shuffles this list (see `shufflePromoOrder`), so the source
- * order only decides the preload fallback and the dot order. Add/remove files and keep this list
- * in sync (one entry per file). Files are served unoptimized so the <head> preload URL and the
- * rendered URL match (see PromoPopup.tsx).
+ * The carousel images. Slides marked `alwaysFirst` lead on every visit; the rest are shuffled
+ * behind them (see `shufflePromoOrder`). Add/remove files and keep this list in sync (one entry
+ * per file). Files are served unoptimized so the <head> preload URL and the rendered URL match
+ * (see PromoPopup.tsx).
  */
 export const PROMO_IMAGES: readonly PromoImage[] = [
+  {
+    // CHANGE: 2026-12-23 — Christmas greeting banner added and pinned first in the rotation
+    // (owner: "add as always first followed by others"). Artwork optimised from 2560×1280 /
+    // 2.0 MB to 1920×960 WebP under 250 KB.
+    src: '/promo-popup/christmas.webp',
+    alt: 'Merry Christmas from Sarvadnya Infotech LLP, your Tally Partner, with a decorated Christmas tree and gifts, inviting businesses to update to the latest TallyPrime for GST, e-Invoicing and statutory updates',
+    href: '/services/tss',
+    linkLabel: 'Tally Software Services (TSS)',
+    alwaysFirst: true,
+  },
   {
     src: '/promo-popup/5.webp',
     alt: 'Sarvadnya Infotech promotional highlight',
@@ -107,24 +127,45 @@ export const PROMO_LAST_KEY = 'svd_promo_2026_last';
 /** window field written by the <head> script: this visit's first slide index. */
 export const PROMO_START_GLOBAL = '__svdPromoStart';
 
+/** Indexes of images pinned with `alwaysFirst`, in source order. */
+export function pinnedPromoIndexes(): number[] {
+  const pinned: number[] = [];
+  PROMO_IMAGES.forEach((image, index) => {
+    if (image.alwaysFirst) pinned.push(index);
+  });
+  return pinned;
+}
+
 /**
- * Build this visit's slide order: the preload-chosen `start` first, then every other image in a
+ * Build this visit's slide order: pinned `alwaysFirst` slides first (in source order), then the
+ * preload-chosen `start` (ignored when a pinned slide exists), then every remaining image in a
  * fresh random order (Fisher-Yates). Pure and storage-free, and injectable `random` for tests.
  */
 export function shufflePromoOrder(
   count: number,
   start: number,
   random: () => number = Math.random,
+  pinned: readonly number[] = [],
 ): number[] {
   if (count <= 0) return [];
+  const lead: number[] = [];
+  const leadSet = new Set<number>();
+  for (const index of pinned) {
+    if (Number.isInteger(index) && index >= 0 && index < count && !leadSet.has(index)) {
+      lead.push(index);
+      leadSet.add(index);
+    }
+  }
   const safeStart = Number.isFinite(start) ? ((Math.trunc(start) % count) + count) % count : 0;
+  const first = lead.length > 0 ? lead : [safeStart];
+  const firstSet = lead.length > 0 ? leadSet : new Set<number>([safeStart]);
   const rest: number[] = [];
-  for (let i = 0; i < count; i++) if (i !== safeStart) rest.push(i);
+  for (let i = 0; i < count; i++) if (!firstSet.has(i)) rest.push(i);
   for (let i = rest.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [rest[i], rest[j]] = [rest[j], rest[i]];
   }
-  return [safeStart, ...rest];
+  return [...first, ...rest];
 }
 
 /**
@@ -137,21 +178,27 @@ export function isPromoFileHref(href: string): boolean {
 
 /**
  * Inline <head> script. Runs during HTML parse, before React hydration, and preloads ONLY the
- * image this visit will start on. It repeats the skip-path check, picks the random first slide
- * (skipping the last visit's) and publishes that index on `window` so the component starts on
- * exactly the preloaded file. No cooldown: every page load preloads and may show the card.
+ * image this visit will start on. It repeats the skip-path check, picks the first pinned slide if
+ * any exist (otherwise the random first slide, skipping the last visit's) and publishes that index
+ * on `window` so the component starts on exactly the preloaded file. No cooldown: every page load
+ * preloads and may show the card.
  */
 export function buildPromoPreloadScript(): string {
   const srcs = PROMO_IMAGES.map((image) => image.src);
+  const pinned = pinnedPromoIndexes();
   return (
     '(function(){try{' +
     `var p=location.pathname,s=${JSON.stringify(PROMO_SKIP_PATHS)};` +
     "for(var i=0;i<s.length;i++){if(p===s[i]||p.indexOf(s[i]+'/')===0)return}" +
     `var m=${JSON.stringify(srcs)};` +
     'var n=m.length;if(!n)return;' +
+    `var pin=${JSON.stringify(pinned)};` +
+    'var k=0;' +
+    'if(pin.length){k=pin[0]}else{' +
     `var last=localStorage.getItem(${JSON.stringify(PROMO_LAST_KEY)})||'';` +
-    'var k=Math.floor(Math.random()*n);' +
+    'k=Math.floor(Math.random()*n);' +
     'if(last&&m[k]===last)k=(k+1)%n;' +
+    '}' +
     `window[${JSON.stringify(PROMO_START_GLOBAL)}]=k;` +
     "var l=document.createElement('link');l.rel='preload';l.as='image';" +
     'l.href=m[k];l.setAttribute("fetchpriority","high");document.head.appendChild(l)' +
