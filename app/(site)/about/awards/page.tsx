@@ -51,7 +51,7 @@ export default function AboutAwardsPage() {
         </div>
       </section>
 
-      <CelebrationZone variant="awards" />
+      <CelebrationZone variant="awards" showHeader={false} />
       <Footer />
     </main>
   );

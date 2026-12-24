@@ -51,7 +51,7 @@ export default function LearningSocialPage() {
         </div>
       </section>
 
-      <CelebrationZone variant="social" />
+      <CelebrationZone variant="social" showHeader={false} />
       <Footer />
     </main>
   );

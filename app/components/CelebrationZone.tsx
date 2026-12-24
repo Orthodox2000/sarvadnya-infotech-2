@@ -108,8 +108,11 @@ function SocialMediaPreview({ item }: { item: CelebrationItem }) {
 // /about/awards page), while the Social Zone moves to its own Learning page /learning/social.
 export default async function CelebrationZone({
   variant = 'all',
+  showHeader = true,
 }: {
   variant?: 'all' | 'awards' | 'social';
+  /** Dedicated pages already render their own H1/hero, so they hide this intro block. */
+  showHeader?: boolean;
 }) {
   const items = await getCelebrations();
   if (!items.length) return null;
@@ -159,21 +162,23 @@ export default async function CelebrationZone({
   return (
     <section
       id="celebrations"
-      className="py-20 px-6 sm:px-10 lg:px-20 bg-[#E5F4F4]/40 border-t border-[#006569]/10 scroll-mt-28"
+      className={`${showHeader ? 'py-20' : 'py-12'} px-6 sm:px-10 lg:px-20 bg-[#E5F4F4]/40 border-t border-[#006569]/10 scroll-mt-28`}
       style={{ contentVisibility: 'auto' }}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-3xl mb-12">
-          <div className="inline-block px-3 py-1 rounded-full bg-white text-[#006569] text-[10px] font-black uppercase tracking-widest border border-[#D4EAEA] mb-4">
-            {heading.badge}
+        {showHeader && (
+          <div className="max-w-3xl mb-12">
+            <div className="inline-block px-3 py-1 rounded-full bg-white text-[#006569] text-[10px] font-black uppercase tracking-widest border border-[#D4EAEA] mb-4">
+              {heading.badge}
+            </div>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight">
+              {heading.title}
+            </h2>
+            <p className="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
+              {heading.description}
+            </p>
           </div>
-          <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight">
-            {heading.title}
-          </h2>
-          <p className="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
-            {heading.description}
-          </p>
-        </div>
+        )}
 
         {showAwards && featuredAward && (
           <div id="awards" className="mb-14 scroll-mt-28">
@@ -186,14 +191,16 @@ export default async function CelebrationZone({
               href={`/celebrations/${featuredAward.slug}`}
               className="group grid grid-cols-1 md:grid-cols-2 gap-0 rounded-[2rem] overflow-hidden bg-white border border-[#D4EAEA] shadow-sm hover:shadow-xl transition-all duration-300"
             >
-              <div className="relative bg-[#033B38]/5 min-h-[260px] md:min-h-[420px] overflow-hidden">
+              <div className="relative bg-white min-h-[300px] md:min-h-[420px] overflow-hidden">
+                {/* CHANGE: 2026-12-24 — object-contain keeps the full award certificate visible
+                    (portrait 1023x1280 artwork was being cropped by object-cover in this card). */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={safeMediaSrc(featuredAward.coverImage || featuredAward.mediaUrl)}
                   alt={featuredAward.title}
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-contain p-3 sm:p-4 transition-transform duration-700 group-hover:scale-[1.02]"
                 />
                 <div className="absolute top-4 left-4">
                   <MediaBadge item={featuredAward} />
