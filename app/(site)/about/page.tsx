@@ -10,7 +10,8 @@ export const revalidate = 86400;
 export default function AboutPage() {
   return (
     <AboutClient>
-      <CelebrationZone />
+      {/* CHANGE: 2026-12-24 — About shows Awards only; Social Zone now has its own Learning page. */}
+      <CelebrationZone variant="awards" />
     </AboutClient>
   );
 }

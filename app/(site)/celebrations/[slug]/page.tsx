@@ -208,9 +208,11 @@ export default async function CelebrationDetailPage({ params }: { params: Promis
     image: item.coverImage || (item.mediaType === 'image' ? item.mediaUrl : undefined),
   });
 
+  const sectionHref = item.kind === 'award' ? '/about/awards' : '/learning/social';
+  const sectionLabel = item.kind === 'award' ? 'Awards & Recognition' : 'Social Zone';
   const breadcrumbLd = breadcrumbJsonLd([
-    { name: 'About', path: '/about' },
-    { name: item.kind === 'award' ? 'Awards & Recognition' : 'Celebration Stories', path: '/about#celebrations' },
+    { name: item.kind === 'award' ? 'About' : 'Learning', path: item.kind === 'award' ? '/about' : '/tutorials' },
+    { name: sectionLabel, path: sectionHref },
     { name: item.title, path: `/celebrations/${item.slug}` },
   ]);
 
@@ -223,9 +225,11 @@ export default async function CelebrationDetailPage({ params }: { params: Promis
       <section className="bg-[linear-gradient(90deg,_rgba(254,254,252,1)_0%,_rgba(251,250,246,1)_53%,_rgba(248,247,240,1)_100%)] border-b border-[#006569]/10 pt-10 pb-12 px-6">
         <div className="max-w-3xl mx-auto">
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
-            <Link href="/about" className="hover:text-[#006569] transition-colors">About</Link>
+            <Link href={item.kind === 'award' ? '/about' : '/tutorials'} className="hover:text-[#006569] transition-colors">
+              {item.kind === 'award' ? 'About' : 'Learning'}
+            </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/about#celebrations" className="hover:text-[#006569] transition-colors">Celebrations</Link>
+            <Link href={sectionHref} className="hover:text-[#006569] transition-colors">{sectionLabel}</Link>
           </nav>
           <div className="flex items-center gap-3 mb-4 flex-wrap">
             <span className="px-3 py-1 bg-[#E5F4F4] text-[#006569] text-[10px] font-black uppercase tracking-widest rounded-full">
@@ -276,8 +280,8 @@ export default async function CelebrationDetailPage({ params }: { params: Promis
                 {item.linkLabel || 'Learn more'}
               </Link>
             )}
-            <Link href="/about#celebrations" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/30 text-white font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-all">
-              Back to Celebration Zone
+            <Link href={sectionHref} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/30 text-white font-bold text-xs uppercase tracking-wide hover:bg-white/10 transition-all">
+              {item.kind === 'award' ? 'Back to Awards' : 'Back to Social Zone'}
             </Link>
             {externalHref && (
               <a

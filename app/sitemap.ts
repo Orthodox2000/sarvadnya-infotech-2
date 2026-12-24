@@ -53,6 +53,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     '',
     '/about',
+    // CHANGE: 2026-12-24 — dedicated Awards page under About Us.
+    '/about/awards',
     '/addons',
     // CHANGE: 2026-10-23 — the full solution catalogue is now a real page and must be indexable.
     '/shop',
@@ -97,6 +99,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/team',
     '/terms',
     '/tutorials',
+    // CHANGE: 2026-12-24 — Social Zone page under Learning.
+    '/learning/social',
     // CHANGE: 2026-11-24 — /tally-insights is now a 301 to its first section, not a page.
     // Section and lesson entries below are the canonical indexable URLs.
     // CHANGE: 2026-10-26 — the guide hub and the free tool are real pages now (see guideEntries).

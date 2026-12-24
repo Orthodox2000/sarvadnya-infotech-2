@@ -104,14 +104,57 @@ function SocialMediaPreview({ item }: { item: CelebrationItem }) {
   );
 }
 
-export default async function CelebrationZone() {
+// CHANGE: 2026-12-24 — variant support for separate pages: About keeps Awards (and its own
+// /about/awards page), while the Social Zone moves to its own Learning page /learning/social.
+export default async function CelebrationZone({
+  variant = 'all',
+}: {
+  variant?: 'all' | 'awards' | 'social';
+}) {
   const items = await getCelebrations();
   if (!items.length) return null;
 
-  const awards = items.filter((i) => i.kind === 'award');
+  const showAwards = variant !== 'social';
+  const showSocial = variant !== 'awards';
+  const awards = showAwards ? items.filter((i) => i.kind === 'award') : [];
   const featuredAward = awards.find((a) => a.featured) || awards[0];
   const otherAwards = awards.filter((a) => a.slug !== featuredAward?.slug);
-  const socials = items.filter((i) => i.kind !== 'award');
+  const socials = showSocial ? items.filter((i) => i.kind !== 'award') : [];
+  if (!showAwards && socials.length === 0) return null;
+
+  const heading =
+    variant === 'social'
+      ? {
+          badge: 'Social Zone',
+          title: (
+            <>
+              Social Media <span className="text-[#006569]">Stories &amp; Updates</span>
+            </>
+          ),
+          description:
+            'Videos, reels, audio and posts from our social media activity. Every post has its own page with the full details and the original post link.',
+        }
+      : variant === 'awards'
+        ? {
+            badge: 'Celebration Zone',
+            title: (
+              <>
+                Awards &amp; <span className="text-[#006569]">Recognition</span>
+              </>
+            ),
+            description:
+              'Recognition from Tally and milestones from our team. Every award has its own page to read and share.',
+          }
+        : {
+            badge: 'Celebration Zone',
+            title: (
+              <>
+                Awards, Milestones &amp; <span className="text-[#006569]">Social Stories</span>
+              </>
+            ),
+            description:
+              'Recognition from Tally, moments from our team and updates we share on social media — in photos, videos, audio and stories. Every award and story has its own page to read and share.',
+          };
 
   return (
     <section
@@ -122,18 +165,17 @@ export default async function CelebrationZone() {
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl mb-12">
           <div className="inline-block px-3 py-1 rounded-full bg-white text-[#006569] text-[10px] font-black uppercase tracking-widest border border-[#D4EAEA] mb-4">
-            Celebration Zone
+            {heading.badge}
           </div>
           <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight">
-            Awards, Milestones &amp; <span className="text-[#006569]">Social Stories</span>
+            {heading.title}
           </h2>
           <p className="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
-            Recognition from Tally, moments from our team and updates we share on social media — in
-            photos, videos, audio and stories. Every award and story has its own page to read and share.
+            {heading.description}
           </p>
         </div>
 
-        {featuredAward && (
+        {showAwards && featuredAward && (
           <div id="awards" className="mb-14 scroll-mt-28">
             <div className="flex items-center justify-between gap-4 mb-6">
               <h3 className="text-lg md:text-xl font-black text-slate-900 uppercase tracking-tight">Awards &amp; Recognition</h3>
@@ -204,6 +246,7 @@ export default async function CelebrationZone() {
           </div>
         )}
 
+        {showSocial && (
         <div id="social-zone" className="scroll-mt-28">
           <div className="flex items-center justify-between gap-4 mb-6">
             <h3 className="text-lg md:text-xl font-black text-slate-900 uppercase tracking-tight">Social Zone</h3>
@@ -275,6 +318,7 @@ export default async function CelebrationZone() {
             ))}
           </div>
         </div>
+        )}
       </div>
     </section>
   );
