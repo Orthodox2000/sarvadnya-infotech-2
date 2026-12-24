@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
-import { getModules, getNews } from '@/lib/mongodb-utils';
+import { getModules, getNews, getCelebrations } from '@/lib/mongodb-utils';
 import { parseDateIso } from '@/lib/news-utils';
 // CHANGE: 2026-10-22 — the /tally-insights lesson pages are now listed in the sitemap.
 // WHY: the owner asked for the new guides to be submitted for indexing in Google Search
@@ -173,5 +173,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...moduleEntries, ...sectionEntries, ...lessonEntries, ...guideEntries, ...articleEntries];
+  // CHANGE: 2026-12-24 — every award / story / social post in the About Celebration Zone gets
+  // its own indexable URL (/celebrations/<slug>), generated from the same cached getCelebrations()
+  // source that renders the zone and the detail pages, so the sitemap cannot list a dead slug.
+  let celebrationEntries: MetadataRoute.Sitemap = [];
+  try {
+    const celebrations = await getCelebrations();
+    celebrationEntries = celebrations
+      .filter((c) => c.slug)
+      .map((c) => ({
+        url: `${baseUrl}/celebrations/${c.slug}`,
+        lastModified: coerceDate(c.updatedAt) ?? coerceDate(c.dateIso),
+        changeFrequency: 'monthly' as const,
+        priority: c.kind === 'award' ? 0.8 : 0.7,
+      }));
+  } catch (e) {
+    console.error('Sitemap: failed to fetch celebrations', e);
+  }
+
+  return [...staticEntries, ...moduleEntries, ...sectionEntries, ...lessonEntries, ...guideEntries, ...articleEntries, ...celebrationEntries];
 }

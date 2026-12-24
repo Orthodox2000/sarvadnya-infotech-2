@@ -35,3 +35,9 @@ export const PUBLIC_TUTORIALS_API_CACHE = 'public, s-maxage=21600, stale-while-r
 // copy within ~5 minutes, while repeat hits still cost 0 ms at the edge. Keep in
 // sync with next.config.js PUBLIC_SOCIAL_LINKS_API_CACHE.
 export const PUBLIC_SOCIAL_LINKS_API_CACHE = 'public, s-maxage=300, stale-while-revalidate=86400';
+
+// CHANGE: 2026-12-24 — Celebration Zone / Social Zone feed. Owner chose a long TTL only
+// (no cross-repo revalidation webhook), so the CDN cache, the unstable_cache entry and the
+// /about + /celebrations/[slug] ISR windows all sit at 24 hours. Keep in sync with
+// next.config.js PUBLIC_CELEBRATIONS_API_CACHE.
+export const PUBLIC_CELEBRATIONS_API_CACHE = 'public, s-maxage=86400, stale-while-revalidate=86400';

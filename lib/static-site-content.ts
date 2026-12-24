@@ -36,6 +36,14 @@ export type TickerNews = Pick<NewsItem, 'title' | 'description' | 'slug' | 'date
 // this snapshot, not the DB. Titles must stay byte-identical to scripts/seed_news.mjs - the
 // read-only verifier compares them.
 export const STATIC_NEWS: TickerNews[] = [
+    // CHANGE: 2026-12-24 — 2027 flagship article leads the ticker; title/description byte-identical
+    // to scripts/seed_news.mjs (verified by npm run test:news-verify).
+    {
+        slug: 'best-tally-settings-2027',
+        title: 'What Are the Best Tally Settings for 2027? A Complete Setup Checklist',
+        date: 'December 24, 2026',
+        description: 'Best Tally settings for 2027: company features, F12 configuration, security, GST and e-Invoice readiness, TSS, backup and reporting checks.',
+    },
     {
         slug: 'free-trial-tally-on-mobile',
         title: 'How to Start the Free 7-Day Trial of Tally on Your Mobile Phone',
@@ -73,22 +81,25 @@ export const STATIC_NEWS: TickerNews[] = [
         description: 'How a Tally TDL module fits around transport, container handling, clearing and forwarding, and warehousing - and when it beats a spreadsheet.',
     },
     {
+        // CHANGE: 2026-12-24 — 2027 title/description synced with scripts/seed_news.mjs.
         slug: 'tallyprime-silver-gold-server-difference',
-        title: 'Which TallyPrime Edition Fits Your Team: Silver, Gold or Server?',
+        title: 'Which TallyPrime Edition Fits Your Team in 2027: Silver, Gold or Server?',
         date: 'October 26, 2026',
-        description: 'TallyPrime Silver, Gold and Server compared: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
+        description: 'TallyPrime Silver, Gold and Server compared for 2027: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
     },
     {
+        // CHANGE: 2026-12-24 — 2027 title/description synced with scripts/seed_news.mjs.
         slug: 'tally-prime-rental-vs-perpetual-licence',
-        title: 'Which TallyPrime Licence Should You Buy: Rental or Perpetual?',
+        title: 'Which TallyPrime Licence Should You Buy in 2027: Rental or Perpetual?',
         date: 'October 26, 2026',
-        description: 'Perpetual or rental TallyPrime licence: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
+        description: 'Perpetual or rental TallyPrime licence in 2027: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
     },
     {
+        // CHANGE: 2026-12-24 — 2027 title/description synced with scripts/seed_news.mjs.
         slug: 'document-management-system-for-tally',
-        title: 'How to Find Documents in Seconds in TallyPrime',
+        title: 'How to Find Documents in Seconds in TallyPrime in 2027',
         date: 'October 23, 2026',
-        description: 'Attach, open and email any document inside TallyPrime. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
+        description: 'Attach, open and email any document inside TallyPrime in 2027. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
     },
     {
         slug: 'how-to-renew-tally-tss-offline',
@@ -122,16 +133,18 @@ export const STATIC_NEWS: TickerNews[] = [
         description: 'A domestic Indian TallyPrime license is not designed to keep working abroad; a permanent move needs an international edition. Options by region.',
     },
     {
+        // CHANGE: 2026-12-24 — 2027 title/description synced with scripts/seed_news.mjs.
         slug: 'bank-statement-import-tallyprime',
-        title: 'How to Import a Bank Statement into TallyPrime',
+        title: 'How to Import a Bank Statement into TallyPrime in 2027',
         date: 'November 28, 2026',
-        description: 'Bring a bank statement into TallyPrime, match receipts and payments, and finish reconciliation without typing each line twice.',
+        description: 'Bring a bank statement into TallyPrime in 2027, match receipts and payments, and finish the reconciliation without typing each line twice.',
     },
     {
+        // CHANGE: 2026-12-24 — 2027 title/description synced with scripts/seed_news.mjs.
         slug: 'excel-to-tally-import-vouchers-masters',
-        title: 'How to Import Vouchers and Masters from Excel into TallyPrime',
+        title: 'How to Import Vouchers and Masters from Excel into TallyPrime in 2027',
         date: 'November 28, 2026',
-        description: 'Load the masters first, import voucher rows, and validate a small batch before moving a whole spreadsheet into TallyPrime.',
+        description: 'A practical guide to Excel to Tally import in 2027: which masters to load first, how voucher rows become entries, and where the ready-made importers live.',
     },
     {
         slug: 'tally-tss-expiry-meaning',

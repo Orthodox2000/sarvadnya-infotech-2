@@ -41,7 +41,9 @@ const csp = [
   // play press produces a blocked frame. youtube-nocookie is the privacy-enhanced host.
   // CHANGE: 2026-11-23 — GTM Preview mode renders tagmanager.google.com /
   // googletagmanager.com surfaces; allow them so preview does not throw frame CSP errors.
-  `frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://*.razorpay.com https://news.google.com https://accounts.google.com https://www.googletagmanager.com https://tagmanager.google.com`,
+  // CHANGE: 2026-12-24 — https://www.instagram.com added for the Instagram post/reel embeds
+  // on the Social Zone detail pages (/celebrations/<slug>).
+  `frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com https://*.razorpay.com https://news.google.com https://accounts.google.com https://www.googletagmanager.com https://tagmanager.google.com`,
   `object-src 'none'`,
   `base-uri 'self'`,
   `form-action 'self'`,
@@ -60,6 +62,9 @@ const PUBLIC_MODULES_API_CACHE = 'public, s-maxage=86400, stale-while-revalidate
 // CHANGE: 2026-11-26 — social links for email templates; keep in sync with
 // lib/api-cache.ts PUBLIC_SOCIAL_LINKS_API_CACHE. 5 min so admin edits propagate.
 const PUBLIC_SOCIAL_LINKS_API_CACHE = 'public, s-maxage=300, stale-while-revalidate=86400';
+// CHANGE: 2026-12-24 — Celebration Zone / Social Zone feed (long TTL only). Keep in sync with
+// lib/api-cache.ts PUBLIC_CELEBRATIONS_API_CACHE.
+const PUBLIC_CELEBRATIONS_API_CACHE = 'public, s-maxage=86400, stale-while-revalidate=86400';
 
 const nextConfig = {
   // CHANGE: 2026-08-21 — Single worker for page-data collection/type steps: this machine has 7.5GB RAM
@@ -342,6 +347,11 @@ const nextConfig = {
       {
         source: '/api/modules',
         headers: [{ key: 'Cache-Control', value: PUBLIC_MODULES_API_CACHE }],
+      },
+      // CHANGE: 2026-12-24 — Celebration Zone / Social Zone feed, 24h edge cache (long TTL only).
+      {
+        source: '/api/celebrations',
+        headers: [{ key: 'Cache-Control', value: PUBLIC_CELEBRATIONS_API_CACHE }],
       },
       // CHANGE: 2026-11-25 — 6-hour edge cache for the learning feed (was no-store/5 min).
       // Placed last so it overrides the blanket /api/:path* no-store rule.

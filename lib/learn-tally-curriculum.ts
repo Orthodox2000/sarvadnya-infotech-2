@@ -189,8 +189,10 @@ export const SECTIONS: Section[] = [
     description:
       'Step-by-step guidance to create companies, ledgers, groups and maintain clean masters.',
     seoTitle: 'Tally Company Setup & Masters',
+    // CHANGE: 2026-12-24 — 2027 intent added to the section description/keywords for the
+    // "best Tally settings 2027" cluster (new lesson below).
     seoDescription:
-      'Create a company in TallyPrime, build clean ledgers and groups and set up a chart of accounts that stays audit-ready.',
+      'Create a company in TallyPrime, build clean ledgers and groups and apply the best Tally settings for 2027 with a chart of accounts that stays audit-ready.',
     keywords: [
       'how to create company in tally',
       'tally ledgers and groups',
@@ -198,7 +200,9 @@ export const SECTIONS: Section[] = [
       'tallyprime company setup',
       'ledger master in tally prime',
       'tally master',
-      'ledger master'
+      'ledger master',
+      'best tally settings 2027',
+      'tally settings for 2027'
     ]
   },
   {
@@ -484,6 +488,8 @@ export const LESSONS: Lesson[] = [
     seoDescription:
       'Difference between Tally ERP 9 and Tally Prime: interface, Go To navigation, Switch To, reporting, licensing, TSS and the upgrade path, plus what stays same.',
     keywords: [
+      // CHANGE: 2026-12-24 — 2027 intent keyword.
+      'tally erp 9 vs tally prime 2027',
       'difference between tally erp 9 and tally prime',
       'tally prime vs tally erp 9',
       'tally erp 9 vs tally prime',
@@ -613,6 +619,9 @@ We install and validate the update, keep your data on a verified backup, and che
       { title: 'TSS, licensing and cloud basics', href: '/tally-insights/tss-licensing-cloud/tss-licensing-upgrades-cloud' },
     ],
     keywords: [
+      // CHANGE: 2026-12-24 — 2027 intent keywords.
+      'tally prime 2027',
+      'latest tallyprime 2027',
       'latest version of tally',
       'latest version of tally prime',
       'tally prime latest version',
@@ -682,7 +691,8 @@ We install and validate the update, keep your data on a verified backup, and che
     sectionId: 'shortcuts-cheat-sheet',
     sectionTitle: 'Tally Prime Shortcuts',
     order: 1,
-    title: 'Tally Prime Shortcut Keys: Complete List',
+    // CHANGE: 2026-12-24 — 2027 framing added (seoTitle stays query-matched; slug unchanged).
+    title: 'Tally Prime Shortcut Keys: Complete List for 2027',
     intro:
       'This is the complete Tally Prime shortcut keys list for TallyPrime 7.2: F1 to F12 function keys, voucher keys, navigation, report shortcuts and a printable cheat sheet to speed up data entry.',
     bodyMd:
@@ -714,6 +724,9 @@ We install and validate the update, keep your data on a verified backup, and che
       { title: 'TallyPrime 7.2 features and upgrade steps', href: '/tally-insights/tallyprime-releases/latest-version-of-tally-prime' },
     ],
     keywords: [
+      // CHANGE: 2026-12-24 — 2027 intent keywords.
+      'tally prime shortcut keys 2027',
+      'tally shortcut keys 2027',
       'tally prime shortcut keys pdf',
       'tally prime shortcut keys list pdf',
       'tally shortcut keys list pdf',
@@ -956,7 +969,8 @@ We install and validate the update, keep your data on a verified backup, and che
     sectionId: 'company-masters',
     sectionTitle: 'Company Setup, Masters & Chart of Accounts',
     order: 1,
-    title: 'How to Create a Company in Tally Prime',
+    // CHANGE: 2026-12-24 — 2027 framing added (seoTitle stays query-matched; slug unchanged).
+    title: 'How to Create a Company in Tally Prime (2027 Guide)',
     intro:
       'Set up your company in TallyPrime step by step with the right financial year, base currency, GST details and security settings from the first screen.',
     // CHANGE: 2026-10-26 — every path in this body used Alt+F3, which is the Select Company
@@ -1119,6 +1133,125 @@ We install and validate the update, keep your data on a verified backup, and che
     }
   },
   {
+    // CHANGE: 2026-12-24 — 2027-focused flagship guide ("best Tally settings in 2027").
+    // Every fact is from the published on-page/Tally documentation already used across this
+    // site: F11/F12 menus, the user-access and back-dated controls in the lock-data article,
+    // TallyPrime 7.2.1 RCM/IMPS e-Invoice dates (voluntary 15-Dec-2026, mandatory 1-Jan-2027
+    // for eligible purchase transactions), native payroll under Maintain Payroll, and the pinned
+    // TSS facts (F1 > Settings > License > Manage License, Alt+R when renewal is due, 1 or 2
+    // years, no advertised discount, ERP 9 TSS closed 16 August 2026). ASCII-only.
+    id: 'best-tally-settings-2027',
+    slug: 'best-tally-settings-2027',
+    sectionId: 'company-masters',
+    sectionTitle: 'Company Setup, Masters & Chart of Accounts',
+    order: 3,
+    title: 'Best Tally Settings for 2027: The Complete Setup Checklist',
+    intro:
+      'The best Tally settings for 2027 keep TallyPrime compliant, secure and fast for the way your team works. Use this checklist for company features, F12 configuration, user access, GST and e-Invoice readiness, TSS, backup and reports.',
+    bodyMd: `The best Tally settings for 2027 are the ones that keep TallyPrime compliant, secure and quick for the way your team actually works. You do not need to change every option. You need a small set of deliberate choices that hold up through the year.
+
+This checklist covers the settings we review first on a TallyPrime company: company features, F12 configuration, security, GST and e-Invoice readiness, TSS, backup and reporting.
+
+## 1. Turn on only the features your business uses (F11)
+
+Press **F11 (Company Features)** and enable what the business actually needs: accounting, GST, e-Invoice and e-Way Bill where they apply, TDS/TCS if you deduct or collect it, inventory if you hold stock, and payroll if you pay salaries.
+
+Payroll is native to TallyPrime. Press **F11**, press **F11** again on that screen to **Show more features**, and set **Maintain Payroll** to **Yes**. Extra features add screens and choices your team has to skip every day.
+
+## 2. Standardise F12 configuration across users
+
+**F12 (Configure)** controls the current screen or report. Set a consistent pattern for voucher entry, voucher numbering, date format, printing and report columns, and make sure every user works from the same pattern. Standard settings reduce entry mistakes and make reports comparable month to month.
+
+## 3. Lock down access and back-dated entries
+
+Open **Alt+K (Company) > Alter**, select the company, and set **Control User Access to Company Data** to **Yes**. If the option is not visible, press **F12** on that screen and set **Use User Access Control** to **Yes**.
+
+Then open **Alt+K > User Roles** and set **Days Allowed for Back Dated Vouchers** and **Cut-off Date for Back Dated Vouchers** for each role. If both are set, TallyPrime applies whichever is more restrictive.
+
+## 4. Get GST and e-Invoice ready for 2027
+
+Check that GST is enabled with the correct GSTIN, state and HSN/SAC details on ledgers and stock items, and that e-Invoice and e-Way Bill features are enabled where your business needs them.
+
+For 2027, one Tally release note matters: **TallyPrime 7.2.1** supports e-Invoice generation for purchases from unregistered dealers under **RCM and IMPS**, with voluntary availability from **15-Dec-2026** and mandatory e-Invoice generation for eligible purchase transactions from **1-Jan-2027**. Test the flow on a copy of data before the deadline.
+
+## 5. Keep TSS active and update from a backup
+
+Press **F1 (Help) > Settings > License > Manage License** to see your licence and TSS coverage end date. **Alt+R (Manage TSS Renewal)** appears on the Gateway of Tally when renewal is due.
+
+TSS renewal is for **1 or 2 years**, there is **no advertised discount**, and the licence must be updated before the new date shows. Tally.ERP 9 TSS renewal closed for all customers on **16 August 2026**, so any ERP 9 user still planning the move should upgrade to TallyPrime first.
+
+## 6. Make backup a setting, not an afterthought
+
+Take a readable backup of every company and keep it outside the data folder, on a second location or cloud storage. Test that the backup restores before you need it. Before any TallyPrime update, take a fresh backup and update one computer first.
+
+## 7. Check reports and printing before year-end
+
+Open the **Balance Sheet**, **Profit and Loss**, **Day Book** and **GST reports** and confirm the columns, date format and print layout your team expects. Set the print and export preferences once so invoices, reports and returns look the same every time.
+
+## 2027 Tally settings checklist
+
+- **F11:** only the features the business uses (GST, e-Invoice/e-Way Bill, TDS/TCS, inventory, payroll if needed)
+- **F12:** consistent voucher entry, numbering, date format, printing and report columns
+- **Security:** user access control on, user roles and back-dated cut-off set
+- **GST:** correct GSTIN, state and HSN/SAC; RCM/IMPS e-Invoice tested before 1-Jan-2027
+- **TSS:** checked in F1 > Settings > License > Manage License; renew 1 or 2 years as needed
+- **Backup:** readable backup outside the data folder, restore tested, update one machine first
+- **Reports:** Balance Sheet, Profit and Loss, Day Book and GST reports verified
+
+## Need help applying the 2027 settings?
+
+As a Tally Certified Partner since 2008, Sarvadnya Infotech can review your company features, security roles, GST setup, TSS status and backup plan on a working copy before your team moves.
+
+**[Talk to our team](/contact?service=Tally%20Upgradation)**`,
+    seoTitle: 'Best Tally Settings for 2027',
+    seoDescription:
+      'Best Tally settings for 2027: F11 features, F12 configuration, security, GST and e-Invoice readiness, TSS, backup and reporting checks.',
+    quickAnswer:
+      'The best Tally settings for 2027 start with only the features your business uses in F11, a consistent F12 configuration, security control with user roles and a back-dated voucher cut-off, GST and e-Invoice readiness, an active TSS and a tested backup.',
+    keywords: [
+      'best tally settings 2027',
+      'tally settings for 2027',
+      'tallyprime settings 2027',
+      'tally configuration 2027',
+      'tally gst settings 2027',
+      'tally security settings',
+      'tally e-invoice 2027',
+      'tally tss 2027',
+      'best settings in tally prime',
+      'tallyprime setup checklist'
+    ],
+    faqs: [
+      {
+        q: 'What are the best Tally settings for 2027?',
+        a: 'Start with only the features your business uses in F11 (Company Features), a consistent F12 configuration, security control with user roles and a back-dated voucher cut-off, GST and e-Invoice readiness, an active TSS and a tested backup.'
+      },
+      {
+        q: 'Which Tally settings matter most for GST and e-Invoice in 2027?',
+        a: 'Keep GST enabled with the right GSTIN, state and HSN/SAC details, make sure e-Invoice and e-Way Bill are enabled where they apply, and note that TallyPrime 7.2.1 supports e-Invoice generation for RCM/IMPS purchases - voluntary from 15-Dec-2026 and mandatory for eligible purchase transactions from 1-Jan-2027.'
+      },
+      {
+        q: 'Where do I check TSS before changing Tally settings?',
+        a: 'Press F1 (Help) > Settings > License > Manage License. That screen shows your licence and TSS coverage end date; Alt+R (Manage TSS Renewal) appears on the Gateway of Tally when renewal is due. Renewal is for 1 or 2 years, and the licence must be updated before the new date shows.'
+      },
+      {
+        q: 'Do I need to change every F12 option?',
+        a: 'No. Change the settings your team uses every day - voucher entry, numbering, printing and report columns - then standardise them across users. A few deliberate settings beat a long list nobody follows.'
+      }
+    ],
+    relatedLinks: [
+      { title: 'How to create a company in Tally Prime', href: '/tally-insights/company-masters/how-to-create-company-in-tally' },
+      { title: 'GST in Tally Prime: setup and reports', href: '/tally-insights/gst-compliance/tally-gst' },
+      { title: 'TSS, licensing and cloud access', href: '/tally-insights/tss-licensing-cloud/tss-licensing-upgrades-cloud' },
+      { title: 'TallyPrime 7.2.1 release notes', href: '/tally-insights/tallyprime-releases/tallyprime-7-2-1-release-notes' }
+    ],
+    modulePromo: {
+      title: 'Get Your 2027 Tally Setup Reviewed',
+      body: 'We check company features, security roles, GST setup, TSS status and backup so your team starts 2027 on a clean TallyPrime setup.',
+      productUrl: '/contact?service=Tally%20Upgradation',
+      badge: 'Setup Review'
+    }
+  },
+  {
     id: 'vouchers-types-contra',
     slug: 'vouchers-types-contra',
     sectionId: 'vouchers-contra',
@@ -1266,7 +1399,8 @@ We install and validate the update, keep your data on a verified backup, and che
     bodyMd: '## What you will learn\n- How to enable inventory features in TallyPrime\n- How to create and manage Units of Measure\n- How to create Stock Groups and Stock Items\n- How to create Godowns/Locations for multi-location tracking\n- How to create and use a Bill of Materials (BOM) for assembly/manufacturing\n- How to review stock reports for better control\n\n## 1. Enable Inventory Features\nBefore creating any stock masters, enable inventory in your company.\n\n1. Press F11 (Company Features) > Inventory Features.\n2. Set Maintain Inventory to Yes.\n3. Set other options (Batches, Godowns, BOM) as per your business requirement.\n4. Accept with Ctrl+A.\n\n## 2. Units of Measure\nEvery Stock Item must be linked to a Unit of Measure (UOM). You can create simple units (Nos, Pcs, Kg) or compound units as needed.\n\n1. Go To (Alt+G) > Create Master > Unit of Measure (or Inventory Info > Units of Measure > Create).\n2. Select the type (Simple/Compound).\n3. Enter the unit symbol and formal name.\n4. Accept with Ctrl+A.\n\n## 3. Stock Groups\nStock Groups help classify similar Stock Items for better reporting.\n\n1. Go To (Alt+G) > Create Master > Stock Group (or Inventory Info > Stock Groups > Create).\n2. Enter the Group Name (e.g., Raw Materials, Finished Goods).\n3. Under which group - select Primary if it is a top-level group, else select the parent group.\n4. Accept with Ctrl+A.\n\n## 4. Stock Items\nStock Items are the actual products you buy/sell or manufacture.\n\n1. Go To (Alt+G) > Create Master > Stock Item (or Inventory Info > Stock Items > Create).\n2. Enter the Stock Item Name.\n3. Select the Stock Group.\n4. Select the Unit of Measure.\n5. Set GST details (HSN/SAC) if applicable.\n6. Set opening balance if needed (Quantity, Rate, Value).\n7. Accept with Ctrl+A.\n\n**Tip:** Always create Units of Measure first, then Stock Groups, then Stock Items. This avoids errors while creating Stock Items.\n\n## 5. Godowns/Locations\nGodowns (also called Locations) help track stock across multiple warehouses, stores or godowns.\n\n1. Go To (Alt+G) > Create Master > Godown (or Inventory Info > Godowns > Create).\n2. Enter the Godown Name (e.g., Main Godown, Branch Store).\n3. Under - select Primary or a parent godown if you want sub-locations.\n4. Accept with Ctrl+A.\n\nWhen recording purchase/sales vouchers, you can specify the godown to track stock movement accurately.\n\n## 6. Bill of Materials (BOM)\nA Bill of Materials (BOM) is used in manufacturing/assembly. It defines the list of raw materials/components required to produce one unit of a finished good, along with their quantities.\n\n**When to use BOM:** Use BOM only when you manufacture/assemble a finished item from raw materials. For trading (buy/sell as-is), BOM is not required.\n\n### Create a BOM\n1. Go To (Alt+G) > Create Master > Stock Item and create/open the finished goods Stock Item.\n2. Set "Set components (Bill of Materials)" to Yes.\n3. In the BOM screen, add each raw material/component, its Unit of Measure and Quantity required to make 1 unit of the finished item.\n4. Accept with Ctrl+A.\n\n### Use BOM in Stock Journal (Manufacturing Entry)\nTo record production using BOM:\n1. Press Alt+F7 (Stock Journal) or Go To (Alt+G) > Create Voucher > Stock Journal.\n2. In the Source column, select the raw materials/components and enter quantities consumed.\n3. In the Destination column, select the finished goods item. TallyPrime will pick components from the BOM (or you can enter manually).\n4. Accept with Ctrl+A.\n\n## 7. Key Inventory Reports to Review\n| Report | Path | Purpose |\n| :-- | :-- | :-- |\n| Stock Summary | Display > Inventory Reports > Stock Summary | Overall stock position by Stock Group/Item |\n| Stock Item Ledger | Display > Inventory Reports > Stock Item > Stock Item Ledger | Movement of a single Stock Item (receipts/issues) |\n| Godown Summary | Display > Inventory Reports > Godown Summary | Stock position per godown/location |\n| Stock Aging Analysis | Display > Inventory Reports > Movement Analysis > Stock Aging | Identify slow/old stock |\n\n## Quick Tips\n- Use Go To (Alt+G) for faster access to any master or report in TallyPrime.\n- Keep your Stock Groups logical (Raw Materials, Semi-Finished, Finished Goods) for cleaner reports.\n- If you track by batches/expiry, enable Batches in F11 > Inventory Features.\n- Always verify stock reports after entries to catch quantity/rate issues early.',
     seoTitle: 'TallyPrime Inventory, Godowns & BOM',
     seoDescription: 'Create Stock Items, Units of Measure, Stock Groups, Godowns and Bill of Materials (BOM) in TallyPrime with step-by-step instructions and reports to check.',
-    keywords: ['tally prime inventory', 'stock items in tally prime', 'units of measure in tally prime', 'godown in tally prime', 'bill of materials in tally prime', 'bom in tally prime'],
+    // CHANGE: 2026-12-24 — 2027 intent keyword added.
+    keywords: ['tally prime inventory', 'tally inventory 2027', 'stock items in tally prime', 'units of measure in tally prime', 'godown in tally prime', 'bill of materials in tally prime', 'bom in tally prime'],
     faqs: [
       { q: 'How to enable inventory in TallyPrime?', a: 'Press F11 (Company Features) > Inventory Features and set Maintain Inventory to Yes. Accept with Ctrl+A.' },
       { q: 'What is the difference between Stock Group and Stock Item?', a: 'A Stock Group is a classification (e.g., Raw Materials), while a Stock Item is the actual product/item you buy, sell or manufacture.' },
@@ -1286,7 +1420,8 @@ We install and validate the update, keep your data on a verified backup, and che
     sectionId: 'gst-compliance',
     sectionTitle: 'GST in Tally Prime',
     order: 1,
-    title: 'GST in Tally Prime: Setup, Invoicing and GST Reports',
+    // CHANGE: 2026-12-24 — 2027 framing added (slug unchanged).
+    title: 'GST in Tally Prime: Setup, Invoicing and GST Reports (2027)',
     intro:
       'Enable GST in TallyPrime 7.2, set GSTIN, HSN/SAC and tax ledgers, raise a GST invoice and generate or export GSTR-1, GSTR-3B and GST reports step by step.',
     bodyMd:
@@ -1299,7 +1434,8 @@ We install and validate the update, keep your data on a verified backup, and che
     // CHANGE: 2026-12-21 — GSC 16-month report: 3,073 impressions, 8 clicks (0.26%), position 6.9.
     // Title now names GSTR-3B (the query people type) and the description spells out the
     // enable -> ledger -> invoice -> report path with the actual export key.
-    seoTitle: 'GST in Tally Prime: Setup & GSTR-3B',
+    // CHANGE: 2026-12-24 — 2027 keyword added to the SERP title (24 chars + brand suffix).
+    seoTitle: 'GST in Tally Prime 2027',
     seoDescription:
       'Enable GST in TallyPrime, set GSTIN, HSN/SAC and tax ledgers, raise a GST invoice and generate or export GSTR-1 and GSTR-3B from GST Reports with Alt+E.',
     quickAnswer:
@@ -1311,6 +1447,9 @@ We install and validate the update, keep your data on a verified backup, and che
       { title: 'TallyPrime shortcut keys', href: '/tally-insights/shortcuts-cheat-sheet/tally-prime-shortcuts-complete-list' },
     ],
     keywords: [
+      // CHANGE: 2026-12-24 — 2027 intent keywords.
+      'gst in tally prime 2027',
+      'tally gst setup 2027',
       'gst in tally prime',
       'how to enable gst in tally prime',
       'gstr 1 in tally prime',
@@ -1379,6 +1518,9 @@ We install and validate the update, keep your data on a verified backup, and che
     seoDescription:
       "Payroll in TallyPrime is built in, not an add-on. Enable Maintain Payroll, set up pay heads, run salary vouchers and get payslips, PF, ESI and TDS reports.",
     keywords: [
+      // CHANGE: 2026-12-24 — 2027 intent keywords.
+      'tally payroll 2027',
+      'tally hrms 2027',
       'payroll in tally prime',
       'tally prime payroll module',
       'maintain payroll in tally prime',
@@ -1422,7 +1564,8 @@ We install and validate the update, keep your data on a verified backup, and che
     sectionId: 'reports-analysis',
     sectionTitle: 'Reports, Analysis & Audit Readiness',
     order: 1,
-    title: 'TallyPrime Reports: Balance Sheet, Profit and Loss, Cash Flow and Audit Readiness',
+    // CHANGE: 2026-12-24 — 2027 framing added (slug unchanged).
+    title: 'TallyPrime Reports: Balance Sheet, Profit and Loss, Cash Flow and Audit Readiness (2027)',
     intro:
       'A practical map of the TallyPrime 7.2 report suite - how to reach every report, what it answers, and how to use the reports to close the books audit-ready.',
     bodyMd:
@@ -1432,6 +1575,9 @@ We install and validate the update, keep your data on a verified backup, and che
     seoDescription:
       'TallyPrime reports guide: balance sheet, profit and loss, cash flow, trial balance, daybook, GST and TDS, plus a month-end audit routine and export tips.',
     keywords: [
+      // CHANGE: 2026-12-24 — 2027 intent keywords.
+      'tally reports 2027',
+      'tally prime reports 2027',
       'tally prime reports',
       'how to check balance sheet in tally',
       'cash flow statement in tally prime',
@@ -1479,6 +1625,9 @@ We install and validate the update, keep your data on a verified backup, and che
     seoDescription:
       'Import Excel into TallyPrime without the rejected-row surprises. Excel import limits, XML API, ODBC and Power Query explained by a Tally Certified Partner.',
     keywords: [
+      // CHANGE: 2026-12-24 — 2027 intent keywords.
+      'tally integration 2027',
+      'tally excel import 2027',
       'tally prime integration',
       'tally xml api',
       'import data from excel to tally',
@@ -1563,7 +1712,8 @@ We install and validate the update, keep your data on a verified backup, and che
     sectionId: 'tss-licensing-cloud',
     sectionTitle: 'TSS, Licensing, Upgrades & Tally Cloud Access',
     order: 1,
-    title: 'TSS, Licensing, ERP 9 to Prime Upgrades and Tally Cloud Access',
+    // CHANGE: 2026-12-24 — 2027 framing added (slug unchanged).
+    title: 'TSS, Licensing, ERP 9 to Prime Upgrades and Tally Cloud Access (2027)',
     intro:
       'What Tally Software Services (TSS) is, which TallyPrime licence your business needs, how an ERP 9 upgrade works and what Tally Cloud Access gives you.',
     bodyMd:
@@ -1575,6 +1725,9 @@ We install and validate the update, keep your data on a verified backup, and che
     seoDescription:
       'TSS full form is Tally Software Services. What TSS unlocks, how to verify TSS status in Manage License, which TallyPrime licence fits and Tally Cloud Access.',
     keywords: [
+      // CHANGE: 2026-12-24 — 2027 intent keywords.
+      'tss renewal 2027',
+      'tally tss 2027',
       'tally prime tss',
       'tally software services',
       'tally erp 9 to tally prime upgrade',

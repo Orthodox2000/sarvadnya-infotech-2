@@ -1193,11 +1193,12 @@ Need help with TSS renewal? Contact Sarvadnya Infotech LLP at https://sarvadnyai
     // 3.1 — strong ranking, weak click-through. seoTitle trimmed to the head query so the brand
     // suffix is not truncated, and the description names previous year, monthly and GST locks.
     slug: 'how-to-lock-data-in-tallyprime',
-    title: 'How to Lock Data in TallyPrime (Company, Users and Back-Dated Entries)',
+    // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    title: 'How to Lock Data in TallyPrime in 2027 (Company, Users and Back-Dated Entries)',
     seoTitle: 'How to Lock Data in TallyPrime',
     date: 'November 3, 2026',
     category: 'Tally Prime',
-    description: 'How to lock Tally data for a previous year, financial year or month in TallyPrime: user access control, user roles, cut-off date for back-dated entries, GST and e-invoice locks.',
+    description: 'How to lock Tally data for a previous year, financial year or month in TallyPrime in 2027: user access control, user roles, cut-off date for back-dated entries, GST and e-invoice locks.',
     tags: ['how to lock data in tally prime', 'how to lock tally prime', 'user access control in tally prime', 'user roles in tally prime', 'lock back dated vouchers tally', 'tallyvault', 'edit log in tally prime', 'lock gst data in tally', 'e invoice lock in tally'],
     link: '/services/amc',
     author: 'Sarvadnya Infotech LLP',
@@ -1417,11 +1418,12 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. If 
   },
   {
     slug: 'document-management-system-for-tally',
-    title: 'How to Find Documents in Seconds in TallyPrime',
+    // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    title: 'How to Find Documents in Seconds in TallyPrime in 2027',
     seoTitle: 'How to Find Documents in TallyPrime',
     date: 'October 23, 2026',
     category: 'Tally Add-ons',
-    description: 'Attach, open and email any document inside TallyPrime. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
+    description: 'Attach, open and email any document inside TallyPrime in 2027. Bills, challans and certificates stay linked to their voucher or master, audit-ready in one click.',
     tags: ['document management software companies', 'document management system for tally', 'document management system in tallyprime', 'document management software for tally', 'attach documents in tallyprime', 'attach and email documents in tallyprime', 'tally document management add on', 'tdl dms for tally', 'find documents in seconds', 'paperless documentation tally'],
     link: '/addons',
     author: 'Sarvadnya Infotech LLP',
@@ -1524,11 +1526,12 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
   // next.config.js, so nothing already indexed turns into a 404.
   {
     slug: 'tally-prime-rental-vs-perpetual-licence',
-    title: 'Which TallyPrime Licence Should You Buy: Rental or Perpetual?',
+    // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    title: 'Which TallyPrime Licence Should You Buy in 2027: Rental or Perpetual?',
     seoTitle: 'Rental or Perpetual TallyPrime?',
     date: 'October 26, 2026',
     category: 'Tally Prime',
-    description: 'Perpetual or rental TallyPrime licence: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
+    description: 'Perpetual or rental TallyPrime licence in 2027: what each one buys, what happens when the term ends, and where TSS fits in. A plain comparison for Indian businesses.',
     tags: ['tally prime license', 'tally prime on rent', 'tally prime rental', 'tally prime perpetual license', 'tally prime subscription', 'tally license renewal'],
     link: '/products',
     author: 'Sarvadnya Infotech LLP',
@@ -1583,11 +1586,12 @@ Sarvadnya Infotech handles TallyPrime licence purchases, TSS renewals and editio
   },
   {
     slug: 'tallyprime-silver-gold-server-difference',
-    title: 'Which TallyPrime Edition Fits Your Team: Silver, Gold or Server?',
+    // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    title: 'Which TallyPrime Edition Fits Your Team in 2027: Silver, Gold or Server?',
     seoTitle: 'Which TallyPrime Edition Fits You?',
     date: 'October 26, 2026',
     category: 'Tally Prime',
-    description: 'TallyPrime Silver, Gold and Server compared: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
+    description: 'TallyPrime Silver, Gold and Server compared for 2027: single user, multi-user on a local network, and client-server - so you buy the edition your team will actually use.',
     tags: ['tally prime silver vs gold', 'tally prime gold vs server', 'tally prime editions', 'tally prime multi user', 'tally prime single user', 'tally prime server'],
     link: '/products',
     author: 'Sarvadnya Infotech LLP',
@@ -2025,11 +2029,12 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // CHANGE: 2026-11-28 — new task-based post for the bank-import query cluster. Links to the
     // existing shop deep link; no tool page is invented. ASCII-only per house rule.
     slug: 'bank-statement-import-tallyprime',
-    title: 'How to Import a Bank Statement into TallyPrime',
+    // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    title: 'How to Import a Bank Statement into TallyPrime in 2027',
     seoTitle: 'How to Import Bank Statements in TallyPrime',
     date: 'November 28, 2026',
     category: 'How To',
-    description: 'Bring a bank statement into TallyPrime, match receipts and payments, and finish the reconciliation without typing each line twice.',
+    description: 'Bring a bank statement into TallyPrime in 2027, match receipts and payments, and finish the reconciliation without typing each line twice.',
     tags: ['bank statement import', 'bank import tally', 'auto bank reconciliation', 'tallyprime banking', 'brs in tallyprime'],
     link: '/shop#excel-bank-statement-import',
     author: 'Sarvadnya Infotech LLP',
@@ -2079,11 +2084,12 @@ Sarvadnya Infotech is a Tally certified partner in CBD Belapur, Navi Mumbai. We 
     // CHANGE: 2026-11-28 — new task-based post for the Excel-to-Tally query cluster. Links to the
     // existing grouped shop view; no second catalogue is declared here. ASCII-only.
     slug: 'excel-to-tally-import-vouchers-masters',
-    title: 'How to Import Vouchers and Masters from Excel into TallyPrime',
+    // CHANGE: 2026-12-24 — 2027-focused title/description (slug unchanged).
+    title: 'How to Import Vouchers and Masters from Excel into TallyPrime in 2027',
     seoTitle: 'How to Import Excel into TallyPrime',
     date: 'November 28, 2026',
     category: 'How To',
-    description: 'A practical guide to Excel to Tally import: which masters to load first, how voucher rows become entries, and where the ready-made importers live.',
+    description: 'A practical guide to Excel to Tally import in 2027: which masters to load first, how voucher rows become entries, and where the ready-made importers live.',
     tags: ['excel to tally import', 'excel to tally', 'bulk voucher import', 'tally data import', 'import masters in tallyprime'],
     link: '/shop?group=excel',
     author: 'Sarvadnya Infotech LLP',
@@ -2168,6 +2174,84 @@ AMC remains our priority-support plan: a 15-minute response commitment, unlimite
 Talk to a human today
 
 Send a WhatsApp message to +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. You can also read the full priority-support detail on [[AMC Support|/services/amc]]. Sarvadnya Infotech has been a Tally Certified Partner since 2008, serving 1,500+ businesses from CBD Belapur, Navi Mumbai, with support across Mumbai, Navi Mumbai and India.`,
+  },
+  {
+    // CHANGE: 2026-12-24 — 2027-focused flagship article: "best tally settings in 2027".
+    // Facts are limited to on-page/Tally-published behaviour: F11/F12 menus, the user-access and
+    // back-dated controls documented in the lock-data article, the TallyPrime 7.2.1 RCM/IMPS
+    // e-Invoice dates (voluntary 15-Dec-2026, mandatory 1-Jan-2027 for eligible purchases) and
+    // the pinned TSS facts (F1 > Settings > License > Manage License, Alt+R when renewal is due,
+    // 1 or 2 years, no advertised discount, ERP 9 TSS closed 16 Aug 2026). ASCII-only.
+    slug: 'best-tally-settings-2027',
+    title: 'What Are the Best Tally Settings for 2027? A Complete Setup Checklist',
+    seoTitle: 'Best Tally Settings for 2027',
+    date: 'December 24, 2026',
+    category: 'TallyPrime Setup',
+    description: 'Best Tally settings for 2027: company features, F12 configuration, security, GST and e-Invoice readiness, TSS, backup and reporting checks.',
+    tags: ['best tally settings 2027', 'tally settings for 2027', 'tallyprime settings 2027', 'tally configuration 2027', 'tally gst settings 2027', 'tally security settings', 'tally e-invoice 2027', 'tally tss 2027'],
+    link: '/contact?service=Tally%20Upgradation',
+    author: 'Sarvadnya Infotech LLP',
+    faqs: [
+      {
+        q: 'What are the best Tally settings for 2027?',
+        a: 'Start with only the features your business uses in F11 (Company Features), a consistent F12 configuration, security control with user roles and a back-dated voucher cut-off, GST and e-Invoice readiness, an active TSS and a tested backup.',
+      },
+      {
+        q: 'Which Tally settings matter most for GST and e-Invoice in 2027?',
+        a: 'Keep GST enabled with the right GSTIN, state and HSN/SAC details, make sure e-Invoice and e-Way Bill are enabled where they apply, and note that TallyPrime 7.2.1 supports e-Invoice generation for RCM/IMPS purchases - voluntary from 15-Dec-2026 and mandatory for eligible purchase transactions from 1-Jan-2027.',
+      },
+      {
+        q: 'Where do I check TSS before changing Tally settings?',
+        a: 'Press F1 (Help) > Settings > License > Manage License. That screen shows your licence and TSS coverage end date; Alt+R (Manage TSS Renewal) appears on the Gateway of Tally when renewal is due. Renewal is for 1 or 2 years, and the licence must be updated before the new date shows.',
+      },
+      {
+        q: 'Do I need to change every F12 option?',
+        a: 'No. Change the settings your team uses every day - voucher entry, numbering, printing and report columns - then standardise them across users. A few deliberate settings beat a long list nobody follows.',
+      },
+    ],
+    content: `The best Tally settings for 2027 are the ones that keep TallyPrime compliant, secure and quick for the way your team actually works. You do not need to change everything. You need a small set of deliberate choices in company features, configuration, security, GST and backup that hold up through the year.
+
+Here is the 2027 setup checklist we use when reviewing a TallyPrime company.
+
+1. Turn on only the features your business uses (F11)
+
+Press F11 (Company Features) and enable what the business actually needs: accounting, GST, e-Invoice and e-Way Bill where they apply, TDS/TCS if you deduct or collect it, inventory if you hold stock, and payroll if you pay salaries. Payroll is native to TallyPrime: press F11, press F11 again to Show more features, and set Maintain Payroll to Yes. Extra features add screens and choices your team has to skip every day.
+
+2. Standardise F12 configuration across users
+
+F12 (Configure) controls the current screen or report. Set a consistent pattern for voucher entry, voucher numbering, date format, printing and report columns, and make sure every user works from the same pattern. Standard settings reduce entry mistakes and make reports comparable month to month.
+
+3. Lock down access and back-dated entries
+
+Open Alt+K (Company) > Alter, select the company and set Control User Access to Company Data to Yes. If the option is not visible, press F12 on that screen and set Use User Access Control to Yes. Then open Alt+K > User Roles and set Days Allowed for Back Dated Vouchers and Cut-off Date for Back Dated Vouchers for each role. If both are set, TallyPrime applies whichever is more restrictive.
+
+4. Get GST and e-Invoice ready for 2027
+
+Check that GST is enabled with the correct GSTIN, state and HSN/SAC details on ledgers and stock items, and that e-Invoice and e-Way Bill features are enabled where your business needs them. For 2027, one Tally release note matters: TallyPrime 7.2.1 supports e-Invoice generation for purchases from unregistered dealers under RCM and IMPS, with voluntary availability from 15-Dec-2026 and mandatory e-Invoice generation for eligible purchase transactions from 1-Jan-2027. Test the flow on a copy of data before the deadline.
+
+5. Keep TSS active and update from a backup
+
+Press F1 (Help) > Settings > License > Manage License to see your licence and TSS coverage end date. Alt+R (Manage TSS Renewal) appears on the Gateway of Tally when renewal is due. TSS renewal is for 1 or 2 years, there is no advertised discount, and the licence must be updated before the new date shows. Tally.ERP 9 TSS renewal closed for all customers on 16 August 2026, so any ERP 9 user still planning the move should upgrade to TallyPrime first.
+
+6. Make backup a setting, not an afterthought
+
+Take a readable backup of every company and keep it outside the data folder, on a second location or cloud storage. Test that the backup restores before you need it. Before any TallyPrime update, take a fresh backup and update one computer first.
+
+7. Check reports and printing before year-end
+
+Open the Balance Sheet, Profit and Loss, Day Book and GST reports and confirm the columns, date format and print layout your team expects. Set the print and export preferences once so invoices, reports and returns look the same every time.
+
+2027 Tally settings checklist
+
+- F11: only the features the business uses (GST, e-Invoice/e-Way Bill, TDS/TCS, inventory, payroll if needed)
+- F12: consistent voucher entry, numbering, date format, printing and report columns
+- Security: user access control on, user roles and back-dated cut-off set
+- GST: correct GSTIN, state and HSN/SAC; RCM/IMPS e-Invoice tested before 1-Jan-2027
+- TSS: checked in F1 > Settings > License > Manage License; renew 1 or 2 years as needed
+- Backup: readable backup outside the data folder, restore tested, update one machine first
+- Reports: Balance Sheet, Profit and Loss, Day Book and GST reports verified
+
+Need help applying these settings to your company? Send a WhatsApp message to +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. Sarvadnya Infotech has been a Tally Certified Partner since 2008, serving 1,500+ businesses from CBD Belapur, Navi Mumbai, with support across Mumbai, Navi Mumbai and India.`,
   },
 ];
 

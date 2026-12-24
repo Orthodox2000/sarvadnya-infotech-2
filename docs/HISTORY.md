@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-24 — About Celebration Zone + Social Zone: first Tally award post from `sarvadnya award.jpg` with dedicated `/celebrations/<slug>` SEO pages, admin CRUD + chunked media uploads, 24h cache (long TTL only), sitemap entries; 9 owner-supplied Instagram posts added to the Social Zone (one-off oEmbed captions, downloaded local thumbnails, fully local detail rendering with original-post link, Tally on Mobile CTA; no runtime Instagram fetch); 2027 news/insights SEO pass adds `best-tally-settings-2027` article + lesson, 6 retitled news posts and 2027 keywords; live seeds + full revalidation green](history/2026-12-24-celebration-social-zone-2027-seo.md)
+
 - [2026-12-23 — Christmas promo popup image optimised (2560×1280 / 2.0 MB → 1920×960 WebP / 188 KB) and pinned first in the carousel rotation via `alwaysFirst: true`; the other slides still shuffle behind it](history/2026-12-23-christmas-popup-first.md)
 
 - [2026-12-21 — GSC 16-month report pass: GSTR-3B slide removed from popup rotation only; SEO titles/descriptions/content updated on Tally Insights shortcut/voucher/GST/ledger/company/TSS pages, cloud + TSS checker; 6 news articles updated in seed + live DB (25 total) with ticker sync; careers SEO/job copy synced to DB (6 roles incl. Application Support Executive, CRE renamed); careers sign-in polished, duplicate-application guard added with "Already applied / Edit submission" flow, forgot/reset password polished; contact page redesigned for all widths; report Excel deleted after use](history/2026-12-21-gsc-seo-careers-contact.md)

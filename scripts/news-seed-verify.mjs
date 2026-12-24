@@ -150,9 +150,10 @@ try {
   }
 
   // CHANGE: 2026-10-23 — DMS post rewritten from the owner's brochure copy.
+  // CHANGE: 2026-12-24 — DMS title gained 2027 framing in the 2027 pass; pin the new title.
   check(
     'DMS post carries the answer-form title',
-    !!dms && dms.title === 'How to Find Documents in Seconds in TallyPrime',
+    !!dms && dms.title === 'How to Find Documents in Seconds in TallyPrime in 2027',
     dms ? dms.title : 'missing'
   );
   check('DMS post has 7 faqs', !!dms && Array.isArray(dms.faqs) && dms.faqs.length === 7, dms && dms.faqs ? `${dms.faqs.length} faqs` : 'missing');

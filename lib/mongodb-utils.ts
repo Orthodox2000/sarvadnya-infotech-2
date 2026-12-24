@@ -4,6 +4,10 @@ import { unstable_cache } from 'next/cache';
 import { staticPartners } from './partners';
 import { enrichNews, RETIRED_NEWS_SLUGS } from './news-utils';
 import type { NewsItem } from './news';
+// CHANGE: 2026-12-24 — Celebration Zone + Social Zone data (awards, stories, social/video/audio posts).
+import { enrichCelebration, sortCelebrations } from './celebrations';
+import type { CelebrationItem } from './celebrations';
+import { DEFAULT_CELEBRATIONS } from './celebrations-defaults';
 // CHANGE: 2026-11-23 — news and modules are read on every page/render but change only when
 // the owner edits them in the admin. Cache the SERIALISED results in Vercel's Data Cache so a
 // cold function or an ISR revalidation never re-scans either collection.
@@ -16,6 +20,11 @@ const CACHED_CONTENT_SECONDS = 60 * 60 * 6;
 // CHANGE: 2026-11-24 — modules are rarely updated; keep them cached longer to reduce CPU/DB.
 // Admin/manual updates must trigger POST /api/revalidate (tag: modules) for immediate freshness.
 const CACHED_MODULE_SECONDS = 60 * 60 * 24;
+// CHANGE: 2026-12-24 — Celebration Zone / Social Zone. Owner chose a LONG TTL ONLY (no
+// cross-repo revalidation webhook), so the route, the data cache and the API all use 24 hours.
+// Admin edits appear after the cache expires; the tag 'celebrations' is still available for a
+// future manual POST /api/revalidate without changing this layer.
+const CACHED_CELEBRATION_SECONDS = 60 * 60 * 24;
 
 export async function getDb() {
   const client = await clientPromise;
@@ -448,6 +457,37 @@ export async function getRelatedNews(excludeSlug: string, limit = 3): Promise<Pa
     console.error('Related news lookup failed:', error);
     return [];
   }
+}
+
+// Celebration Zone helpers
+// CHANGE: 2026-12-24 — single cached source for the /about zone, /celebrations/[slug] pages,
+// /api/celebrations and sitemap.xml. One unstable_cache entry (24h, tag 'celebrations') so a
+// cold function never rescans the collection per request. Falls back to the committed first
+// award (DEFAULT_CELEBRATIONS) only while the collection is empty or the DB read fails; once
+// seeded, the DB is the source of truth so admin edits and deletes work normally.
+async function fetchCelebrations(): Promise<CelebrationItem[]> {
+  try {
+    const col = await getCollection('celebrations');
+    const data = await col.find({}).toArray();
+    if (data.length > 0) {
+      return sortCelebrations(data.map((d) => enrichCelebration(serializeData(d))).filter((i) => i.slug && i.title));
+    }
+  } catch (error) {
+    console.error('Celebrations fetch failed, using default award:', error);
+  }
+  return sortCelebrations(DEFAULT_CELEBRATIONS.map((d) => enrichCelebration(d)));
+}
+
+export const getCelebrations = unstable_cache(
+  async () => fetchCelebrations(),
+  ['public-celebrations-v1'],
+  { revalidate: CACHED_CELEBRATION_SECONDS, tags: ['celebrations'] }
+);
+
+export async function getCelebrationBySlug(slug: string) {
+  if (!slug) return null;
+  const items = await getCelebrations();
+  return items.find((item) => item.slug === slug) || null;
 }
 
 export async function addNews(data: any) {
