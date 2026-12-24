@@ -114,9 +114,14 @@ test('ConversionTracker is mounted once and pushes conversion_click events', () 
   assert(/conversion_click/.test(tracker));
   assert(/tel:/.test(tracker) && /wa\.me/.test(tracker) && /\.pdf/.test(tracker));
 });
+// CHANGE: 2026-12-24 — MarkdownBody now uses a per-image dimension map with the original
+// 1122x1402 release-note fallback, so wide TallyPrime UI screenshots reserve their real ratio.
 test('markdown images carry intrinsic width/height (CLS protection)', () => {
   const md = read('app/components/TallyInsights/MarkdownBody.tsx');
-  assert(/width=\{1122\}/.test(md) && /height=\{1402\}/.test(md));
+  assert(/DEFAULT_IMAGE_DIMENSIONS\s*=\s*\{\s*width:\s*1122,\s*height:\s*1402\s*\}/.test(md));
+  assert(/width=\{dims\.width\}/.test(md) && /height=\{dims\.height\}/.test(md));
+  assert(md.includes("'/images/insights/tally-edit-log-screen.webp'") && md.includes('width: 1183, height: 345'));
+  assert(md.includes("'/images/insights/tally-edit-log-reports.webp'") && md.includes('width: 982, height: 351'));
 });
 
 console.log(`\n${failed === 0 ? '✅' : '❌'} SEO/CTA: ${passed} passed, ${failed} failed\n`);

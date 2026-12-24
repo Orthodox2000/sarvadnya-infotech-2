@@ -19,6 +19,8 @@
 
 ### 2026-12
 
+- [2026-12-24 — New Tally Insights guide "TallyPrime Edit Log vs Regular TallyPrime" with MCA audit-trail explainer, 3 examples and TallyPrime Edit Log screenshots; short companion news article seeded live (27 news docs), Sara catalogue updated to 18 lessons; per-image markdown dimensions; checks and build green](history/2026-12-24-edit-log-vs-tallyprime.md)
+
 - [2026-12-24 — About Celebration Zone + Social Zone: first Tally award post from `sarvadnya award.jpg` with dedicated `/celebrations/<slug>` SEO pages, admin CRUD + chunked media uploads, 24h cache (long TTL only), sitemap entries; 9 owner-supplied Instagram posts added to the Social Zone (one-off oEmbed captions, downloaded local thumbnails, fully local detail rendering with original-post link, Tally on Mobile CTA; no runtime Instagram fetch); 2027 news/insights SEO pass adds `best-tally-settings-2027` article + lesson, 6 retitled news posts and 2027 keywords; live seeds + full revalidation green](history/2026-12-24-celebration-social-zone-2027-seo.md)
 
 - [2026-12-23 — Christmas promo popup image optimised (2560×1280 / 2.0 MB → 1920×960 WebP / 188 KB) and pinned first in the carousel rotation via `alwaysFirst: true`; the other slides still shuffle behind it](history/2026-12-23-christmas-popup-first.md)

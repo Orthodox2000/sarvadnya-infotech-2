@@ -15,6 +15,15 @@ import { parseMarkdownBlocks, type MdBlock } from "@/lib/markdown-blocks";
 const INLINE_TOKEN =
   /(\*\*[^*]+\*\*|`[^`]+`|!\[[^\]]*\]\([^)\s]+\)|\[[^\]]+\]\([^)\s]+\)|\*[^*\n]+\*)/g;
 
+// CHANGE: 2026-12-24 — per-image intrinsic dimensions so wide TallyPrime UI screenshots do not
+// reserve the portrait release-note ratio (1122x1402) and jump after load. Unknown images keep
+// the original release-note default.
+const DEFAULT_IMAGE_DIMENSIONS = { width: 1122, height: 1402 };
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/insights/tally-edit-log-screen.webp': { width: 1183, height: 345 },
+  '/images/insights/tally-edit-log-reports.webp': { width: 982, height: 351 },
+};
+
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   const parts = String(text || "").split(INLINE_TOKEN);
@@ -55,14 +64,15 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     const img = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(part);
     if (img) {
       const src = img[2];
+      const dims = IMAGE_DIMENSIONS[src] || DEFAULT_IMAGE_DIMENSIONS;
       nodes.push(
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={key}
           src={src}
           alt={img[1]}
-          width={1122}
-          height={1402}
+          width={dims.width}
+          height={dims.height}
           loading="lazy"
           decoding="async"
           className="my-4 w-full max-w-3xl rounded-xl border border-slate-200 shadow-sm h-auto"

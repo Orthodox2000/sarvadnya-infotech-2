@@ -44,6 +44,14 @@ export const STATIC_NEWS: TickerNews[] = [
         date: 'December 24, 2026',
         description: 'Best Tally settings for 2027: company features, F12 configuration, security, GST and e-Invoice readiness, TSS, backup and reporting checks.',
     },
+    // CHANGE: 2026-12-24 — Edit Log vs regular TallyPrime companion article; title/description
+    // byte-identical to scripts/seed_news.mjs (verified by npm run test:news-verify).
+    {
+        slug: 'tallyprime-edit-log-or-regular-which-release',
+        title: 'TallyPrime Edit Log or Regular TallyPrime: Which Release Do You Need?',
+        date: 'December 24, 2026',
+        description: 'TallyPrime Edit Log vs regular TallyPrime: Edit Log keeps the audit trail on with no disable option for MCA compliance; regular TallyPrime can toggle it.',
+    },
     {
         slug: 'free-trial-tally-on-mobile',
         title: 'How to Start the Free 7-Day Trial of Tally on Your Mobile Phone',

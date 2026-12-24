@@ -2253,6 +2253,56 @@ Open the Balance Sheet, Profit and Loss, Day Book and GST reports and confirm th
 
 Need help applying these settings to your company? Send a WhatsApp message to +91 93210 28664, call 022 49647959 or 022 49742200, or email info@sarvadnyainfotech.com. Sarvadnya Infotech has been a Tally Certified Partner since 2008, serving 1,500+ businesses from CBD Belapur, Navi Mumbai, with support across Mumbai, Navi Mumbai and India.`,
   },
+  {
+    // CHANGE: 2026-12-24 — short companion news article for the new Tally Insights guide
+    // "TallyPrime Edit Log vs Regular TallyPrime". Facts are from the owner-supplied Tally
+    // audit-trail page content: edit log always on in the Edit Log Release, toggleable in
+    // regular TallyPrime, MCA applicability from 1 April 2023, same features and licence.
+    // ASCII-only. Links to the full lesson via `link`.
+    slug: 'tallyprime-edit-log-or-regular-which-release',
+    title: 'TallyPrime Edit Log or Regular TallyPrime: Which Release Do You Need?',
+    seoTitle: 'Edit Log or Regular TallyPrime?',
+    date: 'December 24, 2026',
+    category: 'TallyPrime Release',
+    description: 'TallyPrime Edit Log vs regular TallyPrime: Edit Log keeps the audit trail on with no disable option for MCA compliance; regular TallyPrime can toggle it.',
+    tags: ['tallyprime edit log', 'tallyprime edit log vs regular tallyprime', 'audit trail in tallyprime', 'mca audit trail', 'tallyprime edit log release', 'tallyprime compliance'],
+    link: '/tally-insights/tallyprime-releases/tallyprime-edit-log-vs-regular-tallyprime',
+    author: 'Sarvadnya Infotech LLP',
+    faqs: [
+      {
+        q: 'What is the difference between TallyPrime Edit Log and regular TallyPrime?',
+        a: 'TallyPrime Edit Log has the edit log enabled by default with no option to disable it. Regular TallyPrime has the edit log off by default and lets you enable or disable it when needed. All features and capabilities are the same, and both use the same TallyPrime license at no extra software cost.',
+      },
+      {
+        q: 'Who needs TallyPrime Edit Log?',
+        a: 'Companies governed by the MCA need it for audit trail compliance: Private Limited Companies, Public Limited Companies, One Person Companies (OPCs), Section 8 (Not-for-Profit) Companies, Government Companies and Nidhi Companies. Sole Proprietorships, Partnership Firms and LLPs are outside the MCA mandate and can use regular TallyPrime or choose the Edit Log release.',
+      },
+      {
+        q: 'How do I enable the edit log in regular TallyPrime?',
+        a: 'Press Alt+K (Company) > Alter, press F12 (Configure), enable Set Edit Log Applicability, then set Enable Edit Log to Yes in the company alteration screen. In the TallyPrime Edit Log Release the edit log is already on and cannot be disabled.',
+      },
+    ],
+    content: `The core difference between TallyPrime Edit Log and regular TallyPrime is whether the edit log feature can be turned off. The TallyPrime Edit Log Release has the edit log enabled by default with no option to disable it. Regular TallyPrime keeps the edit log off by default and lets you enable or disable it whenever the business needs it. All features and capabilities of both releases are the same, and both use the same TallyPrime license at no extra software cost.
+
+What the edit log tracks
+
+TallyPrime's edit log maintains an edit log for each transaction with the date and time of each change, the user name who made the change, and deleted transactions. It also tracks changes to accounting ledgers, accounting groups, stock item masters and company masters. You can compare a modified transaction with its previous version and filter altered or deleted vouchers in reports such as the Day Book and voucher registers.
+
+Which release is for you
+
+- TallyPrime Edit Log: for businesses regulated by the MCA - Private Limited Companies, Public Limited Companies, One Person Companies (OPCs), Section 8 (Not-for-Profit) Companies, Government Companies and Nidhi Companies. Under MCA rules, using accounting software where the audit trail can be disabled is a violation. The MCA audit trail mandate applies from 1 April 2023.
+- Regular TallyPrime: for businesses outside the MCA mandate, such as Sole Proprietorships, Partnership Firms and LLPs, that want the flexibility to track changes internally without permanently locking the feature on.
+
+Example: a private limited company alters a sales invoice after filing GST. With TallyPrime Edit Log, the voucher keeps every version with the user name and timestamp, and the trail cannot be switched off. An LLP outside the MCA mandate can use regular TallyPrime, enable the edit log for an internal review and disable it later.
+
+How to enable the edit log in regular TallyPrime
+
+Open Alt+K (Company) > Alter, press F12 (Configure), enable Set Edit Log Applicability, then set Enable Edit Log to Yes in the company alteration screen. In the TallyPrime Edit Log Release, the edit log is already on and captures edits automatically once you install it and load your company data.
+
+One migration note: moving to TallyPrime Edit Log switches automatic voucher numbering to Automatic (Manual Override) so inserting or deleting a backdated voucher does not trigger cascading edit logs across later vouchers. Company data also grows faster because every modification creates a new version history.
+
+Read the full comparison guide on our website: TallyPrime Edit Log vs Regular TallyPrime.`,
+  },
 ];
 
 // CHANGE: 2026-11-28 — the filter is the single retirement switch. Maintenance scripts import

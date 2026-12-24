@@ -126,10 +126,10 @@ test('TSS is in the catalogue and names both renewal paths', () => {
 
 // ─── The free learning guides (Tally Insights) ──────────────────────────────
 console.log('📚 Tally Insights guides');
-// CHANGE: 2026-12-24 — 17 lessons after adding best-tally-settings-2027.
-test('the hub and 17 lessons are present', () => {
-  assert(LEARNING_LESSONS.length === 17, `expected 17 lessons, got ${LEARNING_LESSONS.length}`);
-  assert(LEARNING_SECTIONS.length === 13, `expected 13 sections, got ${LEARNING_SECTIONS.length}`);
+// CHANGE: 2026-12-24 — 18 lessons / 14 sections after adding Edit Log vs TallyPrime.
+test('the hub and 18 lessons are present', () => {
+  assert(LEARNING_LESSONS.length === 18, `expected 18 lessons, got ${LEARNING_LESSONS.length}`);
+  assert(LEARNING_SECTIONS.length === 14, `expected 14 sections, got ${LEARNING_SECTIONS.length}`);
   assert(INSIGHTS_HUB.url === '/tally-insights', 'hub url changed');
 });
 test('every lesson url points at a real section and slug', () => {
