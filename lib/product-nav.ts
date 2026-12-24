@@ -187,12 +187,9 @@ export const productItems: ProductItem[] = [
         href: "/tally-insights/fundamentals-version-transitions",
         description: "Section-wise guides focused on solving business challenges.",
       },
-      {
-        id: "l-sara",
-        label: "Learn from Sara",
-        href: "/learn-sara",
-        description: "Ask questions and learn Tally interactively.",
-      },
+      // CHANGE: 2026-12-24 — removed the duplicate "Learn from Sara" entry: /learn-sara is
+      // already linked once in the AI & Learning panel (Learn with Sara) and repeating it
+      // under Learning showed two Sara learning entries.
       {
         id: "l-video",
         label: "Video Learning",
@@ -222,6 +219,19 @@ export const productItems: ProductItem[] = [
         label: "About Us",
         href: "/about",
         description: "Our story, mission, vision and what drives us forward.",
+      },
+      // CHANGE: 2026-12-24 — direct navbar access to the About page Celebration Zone sections.
+      {
+        id: "c-awards",
+        label: "Awards & Recognition",
+        href: "/about#awards",
+        description: "Tally awards, recognition and milestones.",
+      },
+      {
+        id: "c-social",
+        label: "Social Zone",
+        href: "/about#social-zone",
+        description: "Videos, reels, stories and updates from our social channels.",
       },
       {
         id: "c-team",

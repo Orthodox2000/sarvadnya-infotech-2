@@ -134,7 +134,7 @@ export default async function CelebrationZone() {
         </div>
 
         {featuredAward && (
-          <div className="mb-14">
+          <div id="awards" className="mb-14 scroll-mt-28">
             <div className="flex items-center justify-between gap-4 mb-6">
               <h3 className="text-lg md:text-xl font-black text-slate-900 uppercase tracking-tight">Awards &amp; Recognition</h3>
               <span className="hidden sm:inline-block h-px flex-1 bg-[#B8DEDE]" aria-hidden="true" />
@@ -204,7 +204,7 @@ export default async function CelebrationZone() {
           </div>
         )}
 
-        <div>
+        <div id="social-zone" className="scroll-mt-28">
           <div className="flex items-center justify-between gap-4 mb-6">
             <h3 className="text-lg md:text-xl font-black text-slate-900 uppercase tracking-tight">Social Zone</h3>
             <span className="hidden sm:inline-block h-px flex-1 bg-[#B8DEDE]" aria-hidden="true" />
